@@ -1,0 +1,19 @@
+Start testing: Dec 06 03:55 AEST
+----------------------------------------------------------
+1/1 Testing: ring_buffer
+1/1 Test: ring_buffer
+Command: "/Users/joshareshua/Documents/projects/static-flow/build/test_ring_buffer"
+Directory: /Users/joshareshua/Documents/projects/static-flow/build
+"ring_buffer" start time: Dec 06 03:55 AEST
+Output:
+----------------------------------------------------------
+all ring_buffer tests passed
+<end of output>
+Test time =   0.23 sec
+----------------------------------------------------------
+Test Passed.
+"ring_buffer" end time: Dec 06 03:55 AEST
+"ring_buffer" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 06 03:55 AEST
