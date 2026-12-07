@@ -1,0 +1,37 @@
+Start testing: Dec 07 01:33 AEST
+----------------------------------------------------------
+1/2 Testing: ring_buffer
+1/2 Test: ring_buffer
+Command: "/Users/joshareshua/Documents/projects/static-flow/build-tsan/test_ring_buffer"
+Directory: /Users/joshareshua/Documents/projects/static-flow/build-tsan
+"ring_buffer" start time: Dec 07 01:33 AEST
+Output:
+----------------------------------------------------------
+all ring_buffer tests passed
+<end of output>
+Test time =   1.28 sec
+----------------------------------------------------------
+Test Passed.
+"ring_buffer" end time: Dec 07 01:33 AEST
+"ring_buffer" time elapsed: 00:00:01
+----------------------------------------------------------
+
+2/2 Testing: mutex_queue
+2/2 Test: mutex_queue
+Command: "/Users/joshareshua/Documents/projects/static-flow/build-tsan/test_mutex_queue"
+Directory: /Users/joshareshua/Documents/projects/static-flow/build-tsan
+"mutex_queue" start time: Dec 07 01:33 AEST
+Output:
+----------------------------------------------------------
+spsc storage 2 usable 1 transferred 1000000 in 9312 ms
+spsc storage 64 usable 63 transferred 1000000 in 2405 ms
+all mutex_queue tests passed
+<end of output>
+Test time =  12.21 sec
+----------------------------------------------------------
+Test Passed.
+"mutex_queue" end time: Dec 07 01:33 AEST
+"mutex_queue" time elapsed: 00:00:12
+----------------------------------------------------------
+
+End testing: Dec 07 01:33 AEST

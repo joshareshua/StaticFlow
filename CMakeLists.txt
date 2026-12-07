@@ -17,19 +17,23 @@ if(NOT MSVC)
     endforeach()
 endif()
 
+set(STATICFLOW_WARNINGS -Wall -Wextra -Wpedantic -Werror -UNDEBUG)
+
 add_library(staticflow INTERFACE)
 target_include_directories(staticflow INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/include)
 target_compile_features(staticflow INTERFACE cxx_std_20)
 
+find_package(Threads REQUIRED)
+
 add_executable(test_ring_buffer tests/test_ring_buffer.cpp)
 target_link_libraries(test_ring_buffer PRIVATE staticflow)
-target_compile_options(test_ring_buffer PRIVATE
-    -Wall
-    -Wextra
-    -Wpedantic
-    -Werror
-    -UNDEBUG
-)
+target_compile_options(test_ring_buffer PRIVATE ${STATICFLOW_WARNINGS})
+
+add_executable(test_mutex_queue tests/test_mutex_queue.cpp)
+target_link_libraries(test_mutex_queue PRIVATE staticflow Threads::Threads)
+target_compile_options(test_mutex_queue PRIVATE ${STATICFLOW_WARNINGS})
 
 enable_testing()
 add_test(NAME ring_buffer COMMAND test_ring_buffer)
+add_test(NAME mutex_queue COMMAND test_mutex_queue)
+set_tests_properties(mutex_queue PROPERTIES TIMEOUT 180)

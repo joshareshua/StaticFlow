@@ -1,4 +1,5 @@
 /Users/joshareshua/Documents/projects/static-flow/build/CMakeFiles/test_ring_buffer.dir
+/Users/joshareshua/Documents/projects/static-flow/build/CMakeFiles/test_mutex_queue.dir
 /Users/joshareshua/Documents/projects/static-flow/build/CMakeFiles/test.dir
 /Users/joshareshua/Documents/projects/static-flow/build/CMakeFiles/edit_cache.dir
 /Users/joshareshua/Documents/projects/static-flow/build/CMakeFiles/rebuild_cache.dir

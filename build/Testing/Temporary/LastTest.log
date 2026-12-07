@@ -1,19 +1,37 @@
-Start testing: Dec 06 03:55 AEST
+Start testing: Dec 07 01:33 AEST
 ----------------------------------------------------------
-1/1 Testing: ring_buffer
-1/1 Test: ring_buffer
+1/2 Testing: ring_buffer
+1/2 Test: ring_buffer
 Command: "/Users/joshareshua/Documents/projects/static-flow/build/test_ring_buffer"
 Directory: /Users/joshareshua/Documents/projects/static-flow/build
-"ring_buffer" start time: Dec 06 03:55 AEST
+"ring_buffer" start time: Dec 07 01:33 AEST
 Output:
 ----------------------------------------------------------
 all ring_buffer tests passed
 <end of output>
-Test time =   0.23 sec
+Test time =   0.00 sec
 ----------------------------------------------------------
 Test Passed.
-"ring_buffer" end time: Dec 06 03:55 AEST
+"ring_buffer" end time: Dec 07 01:33 AEST
 "ring_buffer" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-End testing: Dec 06 03:55 AEST
+2/2 Testing: mutex_queue
+2/2 Test: mutex_queue
+Command: "/Users/joshareshua/Documents/projects/static-flow/build/test_mutex_queue"
+Directory: /Users/joshareshua/Documents/projects/static-flow/build
+"mutex_queue" start time: Dec 07 01:33 AEST
+Output:
+----------------------------------------------------------
+spsc storage 2 usable 1 transferred 1000000 in 731 ms
+spsc storage 64 usable 63 transferred 1000000 in 175 ms
+all mutex_queue tests passed
+<end of output>
+Test time =   1.20 sec
+----------------------------------------------------------
+Test Passed.
+"mutex_queue" end time: Dec 07 01:33 AEST
+"mutex_queue" time elapsed: 00:00:01
+----------------------------------------------------------
+
+End testing: Dec 07 01:33 AEST
