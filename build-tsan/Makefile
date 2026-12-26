@@ -178,6 +178,32 @@ test_spsc_queue_acq_rel/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_queue_acq_rel.dir/build.make CMakeFiles/test_spsc_queue_acq_rel.dir/build
 .PHONY : test_spsc_queue_acq_rel/fast
 
+#=============================================================================
+# Target rules for targets named test_spsc_queue_padded
+
+# Build rule for target.
+test_spsc_queue_padded: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_spsc_queue_padded
+.PHONY : test_spsc_queue_padded
+
+# fast build rule for target.
+test_spsc_queue_padded/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_queue_padded.dir/build.make CMakeFiles/test_spsc_queue_padded.dir/build
+.PHONY : test_spsc_queue_padded/fast
+
+#=============================================================================
+# Target rules for targets named test_spsc_queue_cached
+
+# Build rule for target.
+test_spsc_queue_cached: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_spsc_queue_cached
+.PHONY : test_spsc_queue_cached
+
+# fast build rule for target.
+test_spsc_queue_cached/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_queue_cached.dir/build.make CMakeFiles/test_spsc_queue_cached.dir/build
+.PHONY : test_spsc_queue_cached/fast
+
 tests/test_mutex_queue.o: tests/test_mutex_queue.cpp.o
 .PHONY : tests/test_mutex_queue.o
 
@@ -250,6 +276,54 @@ tests/test_spsc_queue_acq_rel.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_queue_acq_rel.dir/build.make CMakeFiles/test_spsc_queue_acq_rel.dir/tests/test_spsc_queue_acq_rel.cpp.s
 .PHONY : tests/test_spsc_queue_acq_rel.cpp.s
 
+tests/test_spsc_queue_cached.o: tests/test_spsc_queue_cached.cpp.o
+.PHONY : tests/test_spsc_queue_cached.o
+
+# target to build an object file
+tests/test_spsc_queue_cached.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_queue_cached.dir/build.make CMakeFiles/test_spsc_queue_cached.dir/tests/test_spsc_queue_cached.cpp.o
+.PHONY : tests/test_spsc_queue_cached.cpp.o
+
+tests/test_spsc_queue_cached.i: tests/test_spsc_queue_cached.cpp.i
+.PHONY : tests/test_spsc_queue_cached.i
+
+# target to preprocess a source file
+tests/test_spsc_queue_cached.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_queue_cached.dir/build.make CMakeFiles/test_spsc_queue_cached.dir/tests/test_spsc_queue_cached.cpp.i
+.PHONY : tests/test_spsc_queue_cached.cpp.i
+
+tests/test_spsc_queue_cached.s: tests/test_spsc_queue_cached.cpp.s
+.PHONY : tests/test_spsc_queue_cached.s
+
+# target to generate assembly for a file
+tests/test_spsc_queue_cached.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_queue_cached.dir/build.make CMakeFiles/test_spsc_queue_cached.dir/tests/test_spsc_queue_cached.cpp.s
+.PHONY : tests/test_spsc_queue_cached.cpp.s
+
+tests/test_spsc_queue_padded.o: tests/test_spsc_queue_padded.cpp.o
+.PHONY : tests/test_spsc_queue_padded.o
+
+# target to build an object file
+tests/test_spsc_queue_padded.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_queue_padded.dir/build.make CMakeFiles/test_spsc_queue_padded.dir/tests/test_spsc_queue_padded.cpp.o
+.PHONY : tests/test_spsc_queue_padded.cpp.o
+
+tests/test_spsc_queue_padded.i: tests/test_spsc_queue_padded.cpp.i
+.PHONY : tests/test_spsc_queue_padded.i
+
+# target to preprocess a source file
+tests/test_spsc_queue_padded.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_queue_padded.dir/build.make CMakeFiles/test_spsc_queue_padded.dir/tests/test_spsc_queue_padded.cpp.i
+.PHONY : tests/test_spsc_queue_padded.cpp.i
+
+tests/test_spsc_queue_padded.s: tests/test_spsc_queue_padded.cpp.s
+.PHONY : tests/test_spsc_queue_padded.s
+
+# target to generate assembly for a file
+tests/test_spsc_queue_padded.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_queue_padded.dir/build.make CMakeFiles/test_spsc_queue_padded.dir/tests/test_spsc_queue_padded.cpp.s
+.PHONY : tests/test_spsc_queue_padded.cpp.s
+
 tests/test_spsc_queue_seq_cst.o: tests/test_spsc_queue_seq_cst.cpp.o
 .PHONY : tests/test_spsc_queue_seq_cst.o
 
@@ -286,6 +360,8 @@ help:
 	@echo "... test_mutex_queue"
 	@echo "... test_ring_buffer"
 	@echo "... test_spsc_queue_acq_rel"
+	@echo "... test_spsc_queue_cached"
+	@echo "... test_spsc_queue_padded"
 	@echo "... test_spsc_queue_seq_cst"
 	@echo "... tests/test_mutex_queue.o"
 	@echo "... tests/test_mutex_queue.i"
@@ -296,6 +372,12 @@ help:
 	@echo "... tests/test_spsc_queue_acq_rel.o"
 	@echo "... tests/test_spsc_queue_acq_rel.i"
 	@echo "... tests/test_spsc_queue_acq_rel.s"
+	@echo "... tests/test_spsc_queue_cached.o"
+	@echo "... tests/test_spsc_queue_cached.i"
+	@echo "... tests/test_spsc_queue_cached.s"
+	@echo "... tests/test_spsc_queue_padded.o"
+	@echo "... tests/test_spsc_queue_padded.i"
+	@echo "... tests/test_spsc_queue_padded.s"
 	@echo "... tests/test_spsc_queue_seq_cst.o"
 	@echo "... tests/test_spsc_queue_seq_cst.i"
 	@echo "... tests/test_spsc_queue_seq_cst.s"

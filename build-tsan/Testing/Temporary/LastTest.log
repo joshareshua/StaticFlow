@@ -1,89 +1,123 @@
-Start testing: Dec 26 23:54 AEDT
+Start testing: Dec 27 00:39 AEDT
 ----------------------------------------------------------
-1/4 Testing: ring_buffer
-1/4 Test: ring_buffer
+1/6 Testing: ring_buffer
+1/6 Test: ring_buffer
 Command: "/Users/joshareshua/Documents/projects/static-flow/build-tsan/test_ring_buffer"
 Directory: /Users/joshareshua/Documents/projects/static-flow/build-tsan
-"ring_buffer" start time: Dec 26 23:54 AEDT
+"ring_buffer" start time: Dec 27 00:39 AEDT
 Output:
 ----------------------------------------------------------
 all ring_buffer tests passed
 <end of output>
-Test time =   0.91 sec
+Test time =   0.82 sec
 ----------------------------------------------------------
 Test Passed.
-"ring_buffer" end time: Dec 26 23:54 AEDT
+"ring_buffer" end time: Dec 27 00:39 AEDT
 "ring_buffer" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-2/4 Testing: mutex_queue
-2/4 Test: mutex_queue
+2/6 Testing: mutex_queue
+2/6 Test: mutex_queue
 Command: "/Users/joshareshua/Documents/projects/static-flow/build-tsan/test_mutex_queue"
 Directory: /Users/joshareshua/Documents/projects/static-flow/build-tsan
-"mutex_queue" start time: Dec 26 23:54 AEDT
+"mutex_queue" start time: Dec 27 00:39 AEDT
 Output:
 ----------------------------------------------------------
-spsc storage 2 usable 1 transferred 1000000 in 12595 ms
-spsc storage 64 usable 63 transferred 1000000 in 1482 ms
+spsc storage 2 usable 1 transferred 1000000 in 13047 ms
+spsc storage 64 usable 63 transferred 1000000 in 1512 ms
 all mutex_queue tests passed
 <end of output>
-Test time =  14.25 sec
+Test time =  14.73 sec
 ----------------------------------------------------------
 Test Passed.
-"mutex_queue" end time: Dec 26 23:54 AEDT
+"mutex_queue" end time: Dec 27 00:40 AEDT
 "mutex_queue" time elapsed: 00:00:14
 ----------------------------------------------------------
 
-3/4 Testing: spsc_queue_seq_cst
-3/4 Test: spsc_queue_seq_cst
+3/6 Testing: spsc_queue_seq_cst
+3/6 Test: spsc_queue_seq_cst
 Command: "/Users/joshareshua/Documents/projects/static-flow/build-tsan/test_spsc_queue_seq_cst"
 Directory: /Users/joshareshua/Documents/projects/static-flow/build-tsan
-"spsc_queue_seq_cst" start time: Dec 26 23:54 AEDT
+"spsc_queue_seq_cst" start time: Dec 27 00:40 AEDT
 Output:
 ----------------------------------------------------------
 atomic<size_t> is_always_lock_free=1 is_lock_free=1
-spsc seq_cst ints storage 2 usable 1 transferred 1000000 in 840 ms
-spsc seq_cst ints storage 2 usable 1 transferred 1000000 in 727 ms
-spsc seq_cst ints storage 2 usable 1 transferred 1000000 in 817 ms
-spsc seq_cst ints storage 3 usable 2 transferred 1000000 in 729 ms
-spsc seq_cst ints storage 5 usable 4 transferred 1000000 in 598 ms
-spsc seq_cst ints storage 64 usable 63 transferred 1000000 in 489 ms
-spsc seq_cst ints storage 1024 usable 1023 transferred 1000000 in 522 ms
-spsc seq_cst payload storage 64 transferred 1000000 in 406 ms
+spsc seq_cst ints storage 2 usable 1 transferred 1000000 in 778 ms
+spsc seq_cst ints storage 2 usable 1 transferred 1000000 in 765 ms
+spsc seq_cst ints storage 2 usable 1 transferred 1000000 in 789 ms
+spsc seq_cst ints storage 3 usable 2 transferred 1000000 in 759 ms
+spsc seq_cst ints storage 5 usable 4 transferred 1000000 in 603 ms
+spsc seq_cst ints storage 64 usable 63 transferred 1000000 in 545 ms
+spsc seq_cst ints storage 1024 usable 1023 transferred 1000000 in 549 ms
+spsc seq_cst payload storage 64 transferred 1000000 in 405 ms
 spsc seq_cst strings transferred 100000
 all spsc_queue_seq_cst tests passed
 <end of output>
-Test time =   5.74 sec
+Test time =   5.59 sec
 ----------------------------------------------------------
 Test Passed.
-"spsc_queue_seq_cst" end time: Dec 26 23:54 AEDT
+"spsc_queue_seq_cst" end time: Dec 27 00:40 AEDT
 "spsc_queue_seq_cst" time elapsed: 00:00:05
 ----------------------------------------------------------
 
-4/4 Testing: spsc_queue_acq_rel
-4/4 Test: spsc_queue_acq_rel
+4/6 Testing: spsc_queue_acq_rel
+4/6 Test: spsc_queue_acq_rel
 Command: "/Users/joshareshua/Documents/projects/static-flow/build-tsan/test_spsc_queue_acq_rel"
 Directory: /Users/joshareshua/Documents/projects/static-flow/build-tsan
-"spsc_queue_acq_rel" start time: Dec 26 23:54 AEDT
+"spsc_queue_acq_rel" start time: Dec 27 00:40 AEDT
 Output:
 ----------------------------------------------------------
 atomic<size_t> is_always_lock_free=1 is_lock_free=1
-spsc acq_rel ints storage 2 usable 1 transferred 1000000 in 1028 ms
-spsc acq_rel ints storage 2 usable 1 transferred 1000000 in 952 ms
-spsc acq_rel ints storage 2 usable 1 transferred 1000000 in 1116 ms
-spsc acq_rel ints storage 3 usable 2 transferred 1000000 in 525 ms
-spsc acq_rel ints storage 5 usable 4 transferred 1000000 in 486 ms
-spsc acq_rel ints storage 64 usable 63 transferred 1000000 in 440 ms
-spsc acq_rel ints storage 1024 usable 1023 transferred 1000000 in 479 ms
-spsc acq_rel payload storage 64 transferred 1000000 in 494 ms
+spsc acq_rel ints storage 2 usable 1 transferred 1000000 in 1926 ms
+spsc acq_rel ints storage 2 usable 1 transferred 1000000 in 1718 ms
+spsc acq_rel ints storage 2 usable 1 transferred 1000000 in 1972 ms
+spsc acq_rel ints storage 3 usable 2 transferred 1000000 in 781 ms
+spsc acq_rel ints storage 5 usable 4 transferred 1000000 in 613 ms
+spsc acq_rel ints storage 64 usable 63 transferred 1000000 in 444 ms
+spsc acq_rel ints storage 1024 usable 1023 transferred 1000000 in 461 ms
+spsc acq_rel payload storage 64 transferred 1000000 in 487 ms
 spsc acq_rel strings transferred 100000
 all spsc_queue_acq_rel tests passed
 <end of output>
-Test time =   6.06 sec
+Test time =   8.94 sec
 ----------------------------------------------------------
 Test Passed.
-"spsc_queue_acq_rel" end time: Dec 26 23:54 AEDT
-"spsc_queue_acq_rel" time elapsed: 00:00:06
+"spsc_queue_acq_rel" end time: Dec 27 00:40 AEDT
+"spsc_queue_acq_rel" time elapsed: 00:00:08
 ----------------------------------------------------------
 
-End testing: Dec 26 23:54 AEDT
+5/6 Testing: spsc_queue_padded
+5/6 Test: spsc_queue_padded
+Command: "/Users/joshareshua/Documents/projects/static-flow/build-tsan/test_spsc_queue_padded"
+Directory: /Users/joshareshua/Documents/projects/static-flow/build-tsan
+"spsc_queue_padded" start time: Dec 27 00:40 AEDT
+Output:
+----------------------------------------------------------
+padded layout alignof=128 sizeof=512 buffer=0 head=256 tail=384 head_addr=6157913856 tail_addr=6157913984 default_align=128 library_interference=64
+all spsc_queue_padded tests passed
+<end of output>
+Test time =   5.40 sec
+----------------------------------------------------------
+Test Passed.
+"spsc_queue_padded" end time: Dec 27 00:40 AEDT
+"spsc_queue_padded" time elapsed: 00:00:05
+----------------------------------------------------------
+
+6/6 Testing: spsc_queue_cached
+6/6 Test: spsc_queue_cached
+Command: "/Users/joshareshua/Documents/projects/static-flow/build-tsan/test_spsc_queue_cached"
+Directory: /Users/joshareshua/Documents/projects/static-flow/build-tsan
+"spsc_queue_cached" start time: Dec 27 00:40 AEDT
+Output:
+----------------------------------------------------------
+cached layout alignof=128 sizeof=512 buffer=0 head=256 cached_tail=264 tail=384 cached_head=392 head_addr=6094393088 tail_addr=6094393216 consumer_state_size=128 producer_state_size=128 default_align=128 library_interference=64
+all spsc_queue_cached tests passed
+<end of output>
+Test time =   4.46 sec
+----------------------------------------------------------
+Test Passed.
+"spsc_queue_cached" end time: Dec 27 00:40 AEDT
+"spsc_queue_cached" time elapsed: 00:00:04
+----------------------------------------------------------
+
+End testing: Dec 27 00:40 AEDT
