@@ -165,6 +165,19 @@ test_spsc_queue_seq_cst/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_queue_seq_cst.dir/build.make CMakeFiles/test_spsc_queue_seq_cst.dir/build
 .PHONY : test_spsc_queue_seq_cst/fast
 
+#=============================================================================
+# Target rules for targets named test_spsc_queue_acq_rel
+
+# Build rule for target.
+test_spsc_queue_acq_rel: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_spsc_queue_acq_rel
+.PHONY : test_spsc_queue_acq_rel
+
+# fast build rule for target.
+test_spsc_queue_acq_rel/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_queue_acq_rel.dir/build.make CMakeFiles/test_spsc_queue_acq_rel.dir/build
+.PHONY : test_spsc_queue_acq_rel/fast
+
 tests/test_mutex_queue.o: tests/test_mutex_queue.cpp.o
 .PHONY : tests/test_mutex_queue.o
 
@@ -213,6 +226,30 @@ tests/test_ring_buffer.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_ring_buffer.dir/build.make CMakeFiles/test_ring_buffer.dir/tests/test_ring_buffer.cpp.s
 .PHONY : tests/test_ring_buffer.cpp.s
 
+tests/test_spsc_queue_acq_rel.o: tests/test_spsc_queue_acq_rel.cpp.o
+.PHONY : tests/test_spsc_queue_acq_rel.o
+
+# target to build an object file
+tests/test_spsc_queue_acq_rel.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_queue_acq_rel.dir/build.make CMakeFiles/test_spsc_queue_acq_rel.dir/tests/test_spsc_queue_acq_rel.cpp.o
+.PHONY : tests/test_spsc_queue_acq_rel.cpp.o
+
+tests/test_spsc_queue_acq_rel.i: tests/test_spsc_queue_acq_rel.cpp.i
+.PHONY : tests/test_spsc_queue_acq_rel.i
+
+# target to preprocess a source file
+tests/test_spsc_queue_acq_rel.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_queue_acq_rel.dir/build.make CMakeFiles/test_spsc_queue_acq_rel.dir/tests/test_spsc_queue_acq_rel.cpp.i
+.PHONY : tests/test_spsc_queue_acq_rel.cpp.i
+
+tests/test_spsc_queue_acq_rel.s: tests/test_spsc_queue_acq_rel.cpp.s
+.PHONY : tests/test_spsc_queue_acq_rel.s
+
+# target to generate assembly for a file
+tests/test_spsc_queue_acq_rel.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_queue_acq_rel.dir/build.make CMakeFiles/test_spsc_queue_acq_rel.dir/tests/test_spsc_queue_acq_rel.cpp.s
+.PHONY : tests/test_spsc_queue_acq_rel.cpp.s
+
 tests/test_spsc_queue_seq_cst.o: tests/test_spsc_queue_seq_cst.cpp.o
 .PHONY : tests/test_spsc_queue_seq_cst.o
 
@@ -248,6 +285,7 @@ help:
 	@echo "... test"
 	@echo "... test_mutex_queue"
 	@echo "... test_ring_buffer"
+	@echo "... test_spsc_queue_acq_rel"
 	@echo "... test_spsc_queue_seq_cst"
 	@echo "... tests/test_mutex_queue.o"
 	@echo "... tests/test_mutex_queue.i"
@@ -255,6 +293,9 @@ help:
 	@echo "... tests/test_ring_buffer.o"
 	@echo "... tests/test_ring_buffer.i"
 	@echo "... tests/test_ring_buffer.s"
+	@echo "... tests/test_spsc_queue_acq_rel.o"
+	@echo "... tests/test_spsc_queue_acq_rel.i"
+	@echo "... tests/test_spsc_queue_acq_rel.s"
 	@echo "... tests/test_spsc_queue_seq_cst.o"
 	@echo "... tests/test_spsc_queue_seq_cst.i"
 	@echo "... tests/test_spsc_queue_seq_cst.s"
