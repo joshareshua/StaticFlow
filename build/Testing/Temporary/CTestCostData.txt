@@ -1,2 +1,4 @@
-ring_buffer 1 0.228185
+ring_buffer 7 0.000511137
+mutex_queue 3 0.230158
+spsc_queue_seq_cst 1 2.30373
 ---

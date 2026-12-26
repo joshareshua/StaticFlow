@@ -139,6 +139,56 @@ test_ring_buffer/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_ring_buffer.dir/build.make CMakeFiles/test_ring_buffer.dir/build
 .PHONY : test_ring_buffer/fast
 
+#=============================================================================
+# Target rules for targets named test_mutex_queue
+
+# Build rule for target.
+test_mutex_queue: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_mutex_queue
+.PHONY : test_mutex_queue
+
+# fast build rule for target.
+test_mutex_queue/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_mutex_queue.dir/build.make CMakeFiles/test_mutex_queue.dir/build
+.PHONY : test_mutex_queue/fast
+
+#=============================================================================
+# Target rules for targets named test_spsc_queue_seq_cst
+
+# Build rule for target.
+test_spsc_queue_seq_cst: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_spsc_queue_seq_cst
+.PHONY : test_spsc_queue_seq_cst
+
+# fast build rule for target.
+test_spsc_queue_seq_cst/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_queue_seq_cst.dir/build.make CMakeFiles/test_spsc_queue_seq_cst.dir/build
+.PHONY : test_spsc_queue_seq_cst/fast
+
+tests/test_mutex_queue.o: tests/test_mutex_queue.cpp.o
+.PHONY : tests/test_mutex_queue.o
+
+# target to build an object file
+tests/test_mutex_queue.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_mutex_queue.dir/build.make CMakeFiles/test_mutex_queue.dir/tests/test_mutex_queue.cpp.o
+.PHONY : tests/test_mutex_queue.cpp.o
+
+tests/test_mutex_queue.i: tests/test_mutex_queue.cpp.i
+.PHONY : tests/test_mutex_queue.i
+
+# target to preprocess a source file
+tests/test_mutex_queue.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_mutex_queue.dir/build.make CMakeFiles/test_mutex_queue.dir/tests/test_mutex_queue.cpp.i
+.PHONY : tests/test_mutex_queue.cpp.i
+
+tests/test_mutex_queue.s: tests/test_mutex_queue.cpp.s
+.PHONY : tests/test_mutex_queue.s
+
+# target to generate assembly for a file
+tests/test_mutex_queue.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_mutex_queue.dir/build.make CMakeFiles/test_mutex_queue.dir/tests/test_mutex_queue.cpp.s
+.PHONY : tests/test_mutex_queue.cpp.s
+
 tests/test_ring_buffer.o: tests/test_ring_buffer.cpp.o
 .PHONY : tests/test_ring_buffer.o
 
@@ -163,6 +213,30 @@ tests/test_ring_buffer.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_ring_buffer.dir/build.make CMakeFiles/test_ring_buffer.dir/tests/test_ring_buffer.cpp.s
 .PHONY : tests/test_ring_buffer.cpp.s
 
+tests/test_spsc_queue_seq_cst.o: tests/test_spsc_queue_seq_cst.cpp.o
+.PHONY : tests/test_spsc_queue_seq_cst.o
+
+# target to build an object file
+tests/test_spsc_queue_seq_cst.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_queue_seq_cst.dir/build.make CMakeFiles/test_spsc_queue_seq_cst.dir/tests/test_spsc_queue_seq_cst.cpp.o
+.PHONY : tests/test_spsc_queue_seq_cst.cpp.o
+
+tests/test_spsc_queue_seq_cst.i: tests/test_spsc_queue_seq_cst.cpp.i
+.PHONY : tests/test_spsc_queue_seq_cst.i
+
+# target to preprocess a source file
+tests/test_spsc_queue_seq_cst.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_queue_seq_cst.dir/build.make CMakeFiles/test_spsc_queue_seq_cst.dir/tests/test_spsc_queue_seq_cst.cpp.i
+.PHONY : tests/test_spsc_queue_seq_cst.cpp.i
+
+tests/test_spsc_queue_seq_cst.s: tests/test_spsc_queue_seq_cst.cpp.s
+.PHONY : tests/test_spsc_queue_seq_cst.s
+
+# target to generate assembly for a file
+tests/test_spsc_queue_seq_cst.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_queue_seq_cst.dir/build.make CMakeFiles/test_spsc_queue_seq_cst.dir/tests/test_spsc_queue_seq_cst.cpp.s
+.PHONY : tests/test_spsc_queue_seq_cst.cpp.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -172,10 +246,18 @@ help:
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
 	@echo "... test"
+	@echo "... test_mutex_queue"
 	@echo "... test_ring_buffer"
+	@echo "... test_spsc_queue_seq_cst"
+	@echo "... tests/test_mutex_queue.o"
+	@echo "... tests/test_mutex_queue.i"
+	@echo "... tests/test_mutex_queue.s"
 	@echo "... tests/test_ring_buffer.o"
 	@echo "... tests/test_ring_buffer.i"
 	@echo "... tests/test_ring_buffer.s"
+	@echo "... tests/test_spsc_queue_seq_cst.o"
+	@echo "... tests/test_spsc_queue_seq_cst.i"
+	@echo "... tests/test_spsc_queue_seq_cst.s"
 .PHONY : help
 
 
