@@ -33,7 +33,13 @@ add_executable(test_mutex_queue tests/test_mutex_queue.cpp)
 target_link_libraries(test_mutex_queue PRIVATE staticflow Threads::Threads)
 target_compile_options(test_mutex_queue PRIVATE ${STATICFLOW_WARNINGS})
 
+add_executable(test_spsc_queue_seq_cst tests/test_spsc_queue_seq_cst.cpp)
+target_link_libraries(test_spsc_queue_seq_cst PRIVATE staticflow Threads::Threads)
+target_compile_options(test_spsc_queue_seq_cst PRIVATE ${STATICFLOW_WARNINGS})
+
 enable_testing()
 add_test(NAME ring_buffer COMMAND test_ring_buffer)
 add_test(NAME mutex_queue COMMAND test_mutex_queue)
+add_test(NAME spsc_queue_seq_cst COMMAND test_spsc_queue_seq_cst)
 set_tests_properties(mutex_queue PROPERTIES TIMEOUT 180)
+set_tests_properties(spsc_queue_seq_cst PROPERTIES TIMEOUT 300)

@@ -1,1 +1,1 @@
-2:mutex_queue
+3:spsc_queue_seq_cst

@@ -58,4 +58,5 @@ set(CMAKE_MAKEFILE_PRODUCTS
 set(CMAKE_DEPEND_INFO_FILES
   "CMakeFiles/test_ring_buffer.dir/DependInfo.cmake"
   "CMakeFiles/test_mutex_queue.dir/DependInfo.cmake"
+  "CMakeFiles/test_spsc_queue_seq_cst.dir/DependInfo.cmake"
   )
