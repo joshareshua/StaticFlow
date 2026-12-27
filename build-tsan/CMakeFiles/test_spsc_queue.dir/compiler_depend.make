@@ -978,6 +978,7 @@ CMakeFiles/test_spsc_queue.dir/tests/test_spsc_queue.cpp.o: /Users/joshareshua/D
   /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/17/include/stddef.h \
   /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/17/include/stdint.h \
   /Users/joshareshua/Documents/projects/static-flow/include/staticflow/cache_alignment.hpp \
+  /Users/joshareshua/Documents/projects/static-flow/include/staticflow/detail/index_state.hpp \
   /Users/joshareshua/Documents/projects/static-flow/include/staticflow/detail/policy_traits.hpp \
   /Users/joshareshua/Documents/projects/static-flow/include/staticflow/policies.hpp \
   /Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue.hpp \
@@ -987,6 +988,8 @@ CMakeFiles/test_spsc_queue.dir/tests/test_spsc_queue.cpp.o: /Users/joshareshua/D
 /Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue.hpp:
 
 /Users/joshareshua/Documents/projects/static-flow/include/staticflow/detail/policy_traits.hpp:
+
+/Users/joshareshua/Documents/projects/static-flow/include/staticflow/detail/index_state.hpp:
 
 /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/17/include/stdint.h:
 

@@ -979,6 +979,7 @@ CMakeFiles/test_spsc_queue_stage6.dir/tests/test_spsc_queue_stage6.cpp.o: /Users
   /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/17/include/stdint.h \
   /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/17/share/asan_ignorelist.txt \
   /Users/joshareshua/Documents/projects/static-flow/include/staticflow/cache_alignment.hpp \
+  /Users/joshareshua/Documents/projects/static-flow/include/staticflow/detail/index_state.hpp \
   /Users/joshareshua/Documents/projects/static-flow/include/staticflow/detail/policy_traits.hpp \
   /Users/joshareshua/Documents/projects/static-flow/include/staticflow/policies.hpp \
   /Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue_acq_rel.hpp \
@@ -998,6 +999,8 @@ CMakeFiles/test_spsc_queue_stage6.dir/tests/test_spsc_queue_stage6.cpp.o: /Users
 /Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue_acq_rel.hpp:
 
 /Users/joshareshua/Documents/projects/static-flow/include/staticflow/detail/policy_traits.hpp:
+
+/Users/joshareshua/Documents/projects/static-flow/include/staticflow/detail/index_state.hpp:
 
 /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/17/share/asan_ignorelist.txt:
 

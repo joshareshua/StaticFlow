@@ -218,6 +218,19 @@ test_spsc_queue_stage6/fast:
 .PHONY : test_spsc_queue_stage6/fast
 
 #=============================================================================
+# Target rules for targets named test_spsc_queue_stage7
+
+# Build rule for target.
+test_spsc_queue_stage7: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_spsc_queue_stage7
+.PHONY : test_spsc_queue_stage7
+
+# fast build rule for target.
+test_spsc_queue_stage7/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_queue_stage7.dir/build.make CMakeFiles/test_spsc_queue_stage7.dir/build
+.PHONY : test_spsc_queue_stage7/fast
+
+#=============================================================================
 # Target rules for targets named test_spsc_queue
 
 # Build rule for target.
@@ -422,6 +435,30 @@ tests/test_spsc_queue_stage6.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_queue_stage6.dir/build.make CMakeFiles/test_spsc_queue_stage6.dir/tests/test_spsc_queue_stage6.cpp.s
 .PHONY : tests/test_spsc_queue_stage6.cpp.s
 
+tests/test_spsc_queue_stage7.o: tests/test_spsc_queue_stage7.cpp.o
+.PHONY : tests/test_spsc_queue_stage7.o
+
+# target to build an object file
+tests/test_spsc_queue_stage7.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_queue_stage7.dir/build.make CMakeFiles/test_spsc_queue_stage7.dir/tests/test_spsc_queue_stage7.cpp.o
+.PHONY : tests/test_spsc_queue_stage7.cpp.o
+
+tests/test_spsc_queue_stage7.i: tests/test_spsc_queue_stage7.cpp.i
+.PHONY : tests/test_spsc_queue_stage7.i
+
+# target to preprocess a source file
+tests/test_spsc_queue_stage7.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_queue_stage7.dir/build.make CMakeFiles/test_spsc_queue_stage7.dir/tests/test_spsc_queue_stage7.cpp.i
+.PHONY : tests/test_spsc_queue_stage7.cpp.i
+
+tests/test_spsc_queue_stage7.s: tests/test_spsc_queue_stage7.cpp.s
+.PHONY : tests/test_spsc_queue_stage7.s
+
+# target to generate assembly for a file
+tests/test_spsc_queue_stage7.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_queue_stage7.dir/build.make CMakeFiles/test_spsc_queue_stage7.dir/tests/test_spsc_queue_stage7.cpp.s
+.PHONY : tests/test_spsc_queue_stage7.cpp.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -439,6 +476,7 @@ help:
 	@echo "... test_spsc_queue_padded"
 	@echo "... test_spsc_queue_seq_cst"
 	@echo "... test_spsc_queue_stage6"
+	@echo "... test_spsc_queue_stage7"
 	@echo "... tests/test_mutex_queue.o"
 	@echo "... tests/test_mutex_queue.i"
 	@echo "... tests/test_mutex_queue.s"
@@ -463,6 +501,9 @@ help:
 	@echo "... tests/test_spsc_queue_stage6.o"
 	@echo "... tests/test_spsc_queue_stage6.i"
 	@echo "... tests/test_spsc_queue_stage6.s"
+	@echo "... tests/test_spsc_queue_stage7.o"
+	@echo "... tests/test_spsc_queue_stage7.i"
+	@echo "... tests/test_spsc_queue_stage7.s"
 .PHONY : help
 
 

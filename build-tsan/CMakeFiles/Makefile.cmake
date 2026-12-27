@@ -63,5 +63,6 @@ set(CMAKE_DEPEND_INFO_FILES
   "CMakeFiles/test_spsc_queue_padded.dir/DependInfo.cmake"
   "CMakeFiles/test_spsc_queue_cached.dir/DependInfo.cmake"
   "CMakeFiles/test_spsc_queue_stage6.dir/DependInfo.cmake"
+  "CMakeFiles/test_spsc_queue_stage7.dir/DependInfo.cmake"
   "CMakeFiles/test_spsc_queue.dir/DependInfo.cmake"
   )

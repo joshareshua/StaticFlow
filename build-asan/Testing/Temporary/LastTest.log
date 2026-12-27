@@ -1,10 +1,518 @@
-Start testing: Dec 27 19:06 AEDT
+Start testing: Dec 27 19:21 AEDT
 ----------------------------------------------------------
-20/21 Testing: spsc_queue_stage6
-20/21 Test: spsc_queue_stage6
+1/24 Testing: reject_capacity_too_small
+1/24 Test: reject_capacity_too_small
+Command: "/usr/bin/c++" "-std=c++20" "-fsyntax-only" "-I/Users/joshareshua/Documents/projects/static-flow/include" "/Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/capacity_too_small.cpp"
+Directory: /Users/joshareshua/Documents/projects/static-flow/build-asan
+"reject_capacity_too_small" start time: Dec 27 19:21 AEDT
+Output:
+----------------------------------------------------------
+In file included from /Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/capacity_too_small.cpp:1:
+/Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue.hpp:68:19: error: static assertion failed due to requirement 'policy_traits<staticflow::capacity<1>>::storage >= 2': spsc_queue: capacity is the storage size and must be at least 2
+   68 |     static_assert(traits::storage >= 2,
+      |                   ^~~~~~~~~~~~~~~~~~~~
+/Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/capacity_too_small.cpp:3:54: note: in instantiation of template class 'staticflow::spsc_queue<int, staticflow::capacity<1>>' requested here
+    3 | staticflow::spsc_queue<int, staticflow::capacity<1>> queue;
+      |                                                      ^
+/Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue.hpp:68:35: note: expression evaluates to '1 >= 2'
+   68 |     static_assert(traits::storage >= 2,
+      |                   ~~~~~~~~~~~~~~~~^~~~
+1 error generated.
+<end of output>
+Test time =   0.26 sec
+----------------------------------------------------------
+Test Passed.
+"reject_capacity_too_small" end time: Dec 27 19:21 AEDT
+"reject_capacity_too_small" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/24 Testing: reject_capacity_zero
+2/24 Test: reject_capacity_zero
+Command: "/usr/bin/c++" "-std=c++20" "-fsyntax-only" "-I/Users/joshareshua/Documents/projects/static-flow/include" "/Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/capacity_zero.cpp"
+Directory: /Users/joshareshua/Documents/projects/static-flow/build-asan
+"reject_capacity_zero" start time: Dec 27 19:21 AEDT
+Output:
+----------------------------------------------------------
+In file included from /Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/capacity_zero.cpp:1:
+/Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue.hpp:68:19: error: static assertion failed due to requirement 'policy_traits<staticflow::capacity<0>>::storage >= 2': spsc_queue: capacity is the storage size and must be at least 2
+   68 |     static_assert(traits::storage >= 2,
+      |                   ^~~~~~~~~~~~~~~~~~~~
+/Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/capacity_zero.cpp:3:54: note: in instantiation of template class 'staticflow::spsc_queue<int, staticflow::capacity<0>>' requested here
+    3 | staticflow::spsc_queue<int, staticflow::capacity<0>> queue;
+      |                                                      ^
+/Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue.hpp:68:35: note: expression evaluates to '0 >= 2'
+   68 |     static_assert(traits::storage >= 2,
+      |                   ~~~~~~~~~~~~~~~~^~~~
+1 error generated.
+<end of output>
+Test time =   0.24 sec
+----------------------------------------------------------
+Test Passed.
+"reject_capacity_zero" end time: Dec 27 19:21 AEDT
+"reject_capacity_zero" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/24 Testing: reject_alignment_not_power_of_two
+3/24 Test: reject_alignment_not_power_of_two
+Command: "/usr/bin/c++" "-std=c++20" "-fsyntax-only" "-I/Users/joshareshua/Documents/projects/static-flow/include" "/Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/alignment_not_power_of_two.cpp"
+Directory: /Users/joshareshua/Documents/projects/static-flow/build-asan
+"reject_alignment_not_power_of_two" start time: Dec 27 19:21 AEDT
+Output:
+----------------------------------------------------------
+In file included from /Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/alignment_not_power_of_two.cpp:1:
+/Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue.hpp:70:19: error: static assertion failed due to requirement '!policy_traits<staticflow::capacity<8>, staticflow::cache_aligned<3>>::padded || policy_traits<staticflow::capacity<8>, staticflow::cache_aligned<3>>::alignment_is_power_of_two': spsc_queue: cache alignment must be a power of two
+   70 |     static_assert(!traits::padded || traits::alignment_is_power_of_two,
+      |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/alignment_not_power_of_two.cpp:3:84: note: in instantiation of template class 'staticflow::spsc_queue<int, staticflow::capacity<8>, staticflow::cache_aligned<3>>' requested here
+    3 | staticflow::spsc_queue<int, staticflow::capacity<8>, staticflow::cache_aligned<3>> queue;
+      |                                                                                    ^
+1 error generated.
+<end of output>
+Test time =   0.25 sec
+----------------------------------------------------------
+Test Passed.
+"reject_alignment_not_power_of_two" end time: Dec 27 19:21 AEDT
+"reject_alignment_not_power_of_two" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/24 Testing: reject_alignment_too_small
+4/24 Test: reject_alignment_too_small
+Command: "/usr/bin/c++" "-std=c++20" "-fsyntax-only" "-I/Users/joshareshua/Documents/projects/static-flow/include" "/Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/alignment_too_small.cpp"
+Directory: /Users/joshareshua/Documents/projects/static-flow/build-asan
+"reject_alignment_too_small" start time: Dec 27 19:21 AEDT
+Output:
+----------------------------------------------------------
+In file included from /Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/alignment_too_small.cpp:1:
+/Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue.hpp:72:19: error: static assertion failed due to requirement '!policy_traits<staticflow::capacity<8>, staticflow::cache_aligned<1>>::padded || policy_traits<staticflow::capacity<8>, staticflow::cache_aligned<1>>::alignment >= alignof(std::atomic<unsigned long>)': spsc_queue: cache alignment is smaller than the atomic index alignment
+   72 |     static_assert(!traits::padded
+      |                   ^~~~~~~~~~~~~~~
+   73 |             || traits::alignment >= alignof(std::atomic<std::size_t>),
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/alignment_too_small.cpp:3:84: note: in instantiation of template class 'staticflow::spsc_queue<int, staticflow::capacity<8>, staticflow::cache_aligned<1>>' requested here
+    3 | staticflow::spsc_queue<int, staticflow::capacity<8>, staticflow::cache_aligned<1>> queue;
+      |                                                                                    ^
+1 error generated.
+<end of output>
+Test time =   0.27 sec
+----------------------------------------------------------
+Test Passed.
+"reject_alignment_too_small" end time: Dec 27 19:21 AEDT
+"reject_alignment_too_small" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/24 Testing: reject_duplicate_layout
+5/24 Test: reject_duplicate_layout
+Command: "/usr/bin/c++" "-std=c++20" "-fsyntax-only" "-I/Users/joshareshua/Documents/projects/static-flow/include" "/Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/duplicate_layout.cpp"
+Directory: /Users/joshareshua/Documents/projects/static-flow/build-asan
+"reject_duplicate_layout" start time: Dec 27 19:21 AEDT
+Output:
+----------------------------------------------------------
+In file included from /Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/duplicate_layout.cpp:1:
+/Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue.hpp:60:19: error: static assertion failed due to requirement 'policy_traits<staticflow::capacity<8>, staticflow::padded, staticflow::cache_aligned<128>>::layout_count <= 1': spsc_queue: duplicate or conflicting layout policy
+   60 |     static_assert(traits::layout_count <= 1,
+      |                   ^~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/duplicate_layout.cpp:6:37: note: in instantiation of template class 'staticflow::spsc_queue<int, staticflow::capacity<8>, staticflow::padded, staticflow::cache_aligned<128>>' requested here
+    6 |     staticflow::cache_aligned<128>> queue;
+      |                                     ^
+/Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue.hpp:60:40: note: expression evaluates to '2 <= 1'
+   60 |     static_assert(traits::layout_count <= 1,
+      |                   ~~~~~~~~~~~~~~~~~~~~~^~~~
+1 error generated.
+<end of output>
+Test time =   0.25 sec
+----------------------------------------------------------
+Test Passed.
+"reject_duplicate_layout" end time: Dec 27 19:21 AEDT
+"reject_duplicate_layout" time elapsed: 00:00:00
+----------------------------------------------------------
+
+6/24 Testing: reject_duplicate_capacity
+6/24 Test: reject_duplicate_capacity
+Command: "/usr/bin/c++" "-std=c++20" "-fsyntax-only" "-I/Users/joshareshua/Documents/projects/static-flow/include" "/Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/duplicate_capacity.cpp"
+Directory: /Users/joshareshua/Documents/projects/static-flow/build-asan
+"reject_duplicate_capacity" start time: Dec 27 19:21 AEDT
+Output:
+----------------------------------------------------------
+In file included from /Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/duplicate_capacity.cpp:1:
+/Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue.hpp:56:19: error: static assertion failed due to requirement 'policy_traits<staticflow::capacity<8>, staticflow::capacity<16>>::capacity_count <= 1': spsc_queue: duplicate capacity policy
+   56 |     static_assert(traits::capacity_count <= 1,
+      |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/duplicate_capacity.cpp:3:80: note: in instantiation of template class 'staticflow::spsc_queue<int, staticflow::capacity<8>, staticflow::capacity<16>>' requested here
+    3 | staticflow::spsc_queue<int, staticflow::capacity<8>, staticflow::capacity<16>> queue;
+      |                                                                                ^
+/Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue.hpp:56:42: note: expression evaluates to '2 <= 1'
+   56 |     static_assert(traits::capacity_count <= 1,
+      |                   ~~~~~~~~~~~~~~~~~~~~~~~^~~~
+1 error generated.
+<end of output>
+Test time =   0.24 sec
+----------------------------------------------------------
+Test Passed.
+"reject_duplicate_capacity" end time: Dec 27 19:22 AEDT
+"reject_duplicate_capacity" time elapsed: 00:00:00
+----------------------------------------------------------
+
+7/24 Testing: reject_conflicting_index
+7/24 Test: reject_conflicting_index
+Command: "/usr/bin/c++" "-std=c++20" "-fsyntax-only" "-I/Users/joshareshua/Documents/projects/static-flow/include" "/Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/conflicting_index.cpp"
+Directory: /Users/joshareshua/Documents/projects/static-flow/build-asan
+"reject_conflicting_index" start time: Dec 27 19:22 AEDT
+Output:
+----------------------------------------------------------
+In file included from /Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/conflicting_index.cpp:1:
+/Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue.hpp:58:19: error: static assertion failed due to requirement 'policy_traits<staticflow::capacity<8>, staticflow::cached_index, staticflow::uncached_index>::index_count <= 1': spsc_queue: duplicate or conflicting index policy
+   58 |     static_assert(traits::index_count <= 1,
+      |                   ^~~~~~~~~~~~~~~~~~~~~~~~
+/Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/conflicting_index.cpp:6:33: note: in instantiation of template class 'staticflow::spsc_queue<int, staticflow::capacity<8>, staticflow::cached_index, staticflow::uncached_index>' requested here
+    6 |     staticflow::uncached_index> queue;
+      |                                 ^
+/Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue.hpp:58:39: note: expression evaluates to '2 <= 1'
+   58 |     static_assert(traits::index_count <= 1,
+      |                   ~~~~~~~~~~~~~~~~~~~~^~~~
+1 error generated.
+<end of output>
+Test time =   0.33 sec
+----------------------------------------------------------
+Test Passed.
+"reject_conflicting_index" end time: Dec 27 19:22 AEDT
+"reject_conflicting_index" time elapsed: 00:00:00
+----------------------------------------------------------
+
+8/24 Testing: reject_conflicting_layout
+8/24 Test: reject_conflicting_layout
+Command: "/usr/bin/c++" "-std=c++20" "-fsyntax-only" "-I/Users/joshareshua/Documents/projects/static-flow/include" "/Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/conflicting_layout.cpp"
+Directory: /Users/joshareshua/Documents/projects/static-flow/build-asan
+"reject_conflicting_layout" start time: Dec 27 19:22 AEDT
+Output:
+----------------------------------------------------------
+In file included from /Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/conflicting_layout.cpp:1:
+/Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue.hpp:60:19: error: static assertion failed due to requirement 'policy_traits<staticflow::capacity<8>, staticflow::unpadded, staticflow::cache_aligned<128>>::layout_count <= 1': spsc_queue: duplicate or conflicting layout policy
+   60 |     static_assert(traits::layout_count <= 1,
+      |                   ^~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/conflicting_layout.cpp:6:37: note: in instantiation of template class 'staticflow::spsc_queue<int, staticflow::capacity<8>, staticflow::unpadded, staticflow::cache_aligned<128>>' requested here
+    6 |     staticflow::cache_aligned<128>> queue;
+      |                                     ^
+/Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue.hpp:60:40: note: expression evaluates to '2 <= 1'
+   60 |     static_assert(traits::layout_count <= 1,
+      |                   ~~~~~~~~~~~~~~~~~~~~~^~~~
+1 error generated.
+<end of output>
+Test time =   0.26 sec
+----------------------------------------------------------
+Test Passed.
+"reject_conflicting_layout" end time: Dec 27 19:22 AEDT
+"reject_conflicting_layout" time elapsed: 00:00:00
+----------------------------------------------------------
+
+9/24 Testing: reject_conflicting_order
+9/24 Test: reject_conflicting_order
+Command: "/usr/bin/c++" "-std=c++20" "-fsyntax-only" "-I/Users/joshareshua/Documents/projects/static-flow/include" "/Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/conflicting_order.cpp"
+Directory: /Users/joshareshua/Documents/projects/static-flow/build-asan
+"reject_conflicting_order" start time: Dec 27 19:22 AEDT
+Output:
+----------------------------------------------------------
+In file included from /Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/conflicting_order.cpp:1:
+/Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue.hpp:62:19: error: static assertion failed due to requirement 'policy_traits<staticflow::capacity<8>, staticflow::acquire_release, staticflow::sequential_consistency>::order_count <= 1': spsc_queue: duplicate or conflicting memory-order policy
+   62 |     static_assert(traits::order_count <= 1,
+      |                   ^~~~~~~~~~~~~~~~~~~~~~~~
+/Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/conflicting_order.cpp:6:41: note: in instantiation of template class 'staticflow::spsc_queue<int, staticflow::capacity<8>, staticflow::acquire_release, staticflow::sequential_consistency>' requested here
+    6 |     staticflow::sequential_consistency> queue;
+      |                                         ^
+/Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue.hpp:62:39: note: expression evaluates to '2 <= 1'
+   62 |     static_assert(traits::order_count <= 1,
+      |                   ~~~~~~~~~~~~~~~~~~~~^~~~
+1 error generated.
+<end of output>
+Test time =   0.27 sec
+----------------------------------------------------------
+Test Passed.
+"reject_conflicting_order" end time: Dec 27 19:22 AEDT
+"reject_conflicting_order" time elapsed: 00:00:00
+----------------------------------------------------------
+
+10/24 Testing: reject_unknown_policy
+10/24 Test: reject_unknown_policy
+Command: "/usr/bin/c++" "-std=c++20" "-fsyntax-only" "-I/Users/joshareshua/Documents/projects/static-flow/include" "/Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/unknown_policy.cpp"
+Directory: /Users/joshareshua/Documents/projects/static-flow/build-asan
+"reject_unknown_policy" start time: Dec 27 19:22 AEDT
+Output:
+----------------------------------------------------------
+In file included from /Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/unknown_policy.cpp:1:
+/Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue.hpp:54:19: error: static assertion failed due to requirement 'policy_traits<staticflow::capacity<8>, not_a_policy>::unknown_count == 0': spsc_queue: unknown policy type
+   54 |     static_assert(traits::unknown_count == 0,
+      |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/unknown_policy.cpp:5:68: note: in instantiation of template class 'staticflow::spsc_queue<int, staticflow::capacity<8>, not_a_policy>' requested here
+    5 | staticflow::spsc_queue<int, staticflow::capacity<8>, not_a_policy> queue;
+      |                                                                    ^
+/Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue.hpp:54:41: note: expression evaluates to '1 == 0'
+   54 |     static_assert(traits::unknown_count == 0,
+      |                   ~~~~~~~~~~~~~~~~~~~~~~^~~~
+1 error generated.
+<end of output>
+Test time =   0.25 sec
+----------------------------------------------------------
+Test Passed.
+"reject_unknown_policy" end time: Dec 27 19:22 AEDT
+"reject_unknown_policy" time elapsed: 00:00:00
+----------------------------------------------------------
+
+11/24 Testing: reject_not_copy_assignable
+11/24 Test: reject_not_copy_assignable
+Command: "/usr/bin/c++" "-std=c++20" "-fsyntax-only" "-I/Users/joshareshua/Documents/projects/static-flow/include" "/Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/not_copy_assignable.cpp"
+Directory: /Users/joshareshua/Documents/projects/static-flow/build-asan
+"reject_not_copy_assignable" start time: Dec 27 19:22 AEDT
+Output:
+----------------------------------------------------------
+In file included from /Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/not_copy_assignable.cpp:1:
+/Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue_stage6.hpp:60:19: error: static assertion failed due to requirement 'std::is_copy_assignable_v<std::unique_ptr<int, std::default_delete<int>>>': spsc_queue_stage6: T must be copy assignable
+   60 |     static_assert(std::is_copy_assignable_v<T>,
+      |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/not_copy_assignable.cpp:5:78: note: in instantiation of template class 'staticflow::spsc_queue_stage6<std::unique_ptr<int>, staticflow::capacity<8>>' requested here
+    5 | staticflow::spsc_queue_stage6<std::unique_ptr<int>, staticflow::capacity<8>> queue;
+      |                                                                              ^
+1 error generated.
+<end of output>
+Test time =   0.33 sec
+----------------------------------------------------------
+Test Passed.
+"reject_not_copy_assignable" end time: Dec 27 19:22 AEDT
+"reject_not_copy_assignable" time elapsed: 00:00:00
+----------------------------------------------------------
+
+12/24 Testing: reject_throwing_destructor
+12/24 Test: reject_throwing_destructor
+Command: "/usr/bin/c++" "-std=c++20" "-fsyntax-only" "-I/Users/joshareshua/Documents/projects/static-flow/include" "/Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/throwing_destructor.cpp"
+Directory: /Users/joshareshua/Documents/projects/static-flow/build-asan
+"reject_throwing_destructor" start time: Dec 27 19:22 AEDT
+Output:
+----------------------------------------------------------
+In file included from /Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/throwing_destructor.cpp:1:
+/Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue.hpp:79:19: error: static assertion failed due to requirement 'std::is_nothrow_destructible_v<Bad>': spsc_queue: T must have a non-throwing destructor
+   79 |     static_assert(std::is_nothrow_destructible_v<T>,
+      |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/throwing_destructor.cpp:7:54: note: in instantiation of template class 'staticflow::spsc_queue<Bad, staticflow::capacity<4>>' requested here
+    7 | staticflow::spsc_queue<Bad, staticflow::capacity<4>> queue;
+      |                                                      ^
+1 error generated.
+<end of output>
+Test time =   0.24 sec
+----------------------------------------------------------
+Test Passed.
+"reject_throwing_destructor" end time: Dec 27 19:22 AEDT
+"reject_throwing_destructor" time elapsed: 00:00:00
+----------------------------------------------------------
+
+13/24 Testing: reject_copy_push_move_only
+13/24 Test: reject_copy_push_move_only
+Command: "/usr/bin/c++" "-std=c++20" "-fsyntax-only" "-I/Users/joshareshua/Documents/projects/static-flow/include" "/Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/copy_push_move_only.cpp"
+Directory: /Users/joshareshua/Documents/projects/static-flow/build-asan
+"reject_copy_push_move_only" start time: Dec 27 19:22 AEDT
+Output:
+----------------------------------------------------------
+/Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/copy_push_move_only.cpp:8:11: error: no matching member function for call to 'try_push'
+    8 |     queue.try_push(value);
+      |     ~~~~~~^~~~~~~~
+/Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue.hpp:287:10: note: candidate function not viable: expects an rvalue for 1st argument
+  287 |     bool try_push(T&& value)
+      |          ^        ~~~~~~~~~
+/Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue.hpp:281:10: note: candidate function not viable: constraints not satisfied
+  281 |     bool try_push(const T& value)
+      |          ^
+/Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue.hpp:282:18: note: because 'std::unique_ptr<int>' does not satisfy 'copy_constructible'
+  282 |         requires std::copy_constructible<T>
+      |                  ^
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__concepts/constructible.h:46:5: note: because 'constructible_from<std::unique_ptr<int>, std::unique_ptr<int> &>' evaluated to false
+   46 |     constructible_from<_Tp, _Tp&> && convertible_to<_Tp&, _Tp> &&
+      |     ^
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__concepts/constructible.h:27:51: note: because 'is_constructible_v<std::unique_ptr<int>, std::unique_ptr<int> &>' evaluated to false
+   27 | concept constructible_from = destructible<_Tp> && is_constructible_v<_Tp, _Args...>;
+      |                                                   ^
+1 error generated.
+<end of output>
+Test time =   0.24 sec
+----------------------------------------------------------
+Test Passed.
+"reject_copy_push_move_only" end time: Dec 27 19:22 AEDT
+"reject_copy_push_move_only" time elapsed: 00:00:00
+----------------------------------------------------------
+
+14/24 Testing: reject_batch_zero
+14/24 Test: reject_batch_zero
+Command: "/usr/bin/c++" "-std=c++20" "-fsyntax-only" "-I/Users/joshareshua/Documents/projects/static-flow/include" "/Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/batch_zero.cpp"
+Directory: /Users/joshareshua/Documents/projects/static-flow/build-asan
+"reject_batch_zero" start time: Dec 27 19:22 AEDT
+Output:
+----------------------------------------------------------
+In file included from /Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/batch_zero.cpp:1:
+/Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue.hpp:66:19: error: static assertion failed due to requirement 'policy_traits<staticflow::batch<0>>::batch >= 1': spsc_queue: batch size must be at least 1
+   66 |     static_assert(traits::batch >= 1,
+      |                   ^~~~~~~~~~~~~~~~~~
+/Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/batch_zero.cpp:3:51: note: in instantiation of template class 'staticflow::spsc_queue<int, staticflow::batch<0>>' requested here
+    3 | staticflow::spsc_queue<int, staticflow::batch<0>> queue;
+      |                                                   ^
+/Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue.hpp:66:33: note: expression evaluates to '0 >= 1'
+   66 |     static_assert(traits::batch >= 1,
+      |                   ~~~~~~~~~~~~~~^~~~
+1 error generated.
+<end of output>
+Test time =   0.24 sec
+----------------------------------------------------------
+Test Passed.
+"reject_batch_zero" end time: Dec 27 19:22 AEDT
+"reject_batch_zero" time elapsed: 00:00:00
+----------------------------------------------------------
+
+15/24 Testing: reject_duplicate_batch
+15/24 Test: reject_duplicate_batch
+Command: "/usr/bin/c++" "-std=c++20" "-fsyntax-only" "-I/Users/joshareshua/Documents/projects/static-flow/include" "/Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/duplicate_batch.cpp"
+Directory: /Users/joshareshua/Documents/projects/static-flow/build-asan
+"reject_duplicate_batch" start time: Dec 27 19:22 AEDT
+Output:
+----------------------------------------------------------
+In file included from /Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/duplicate_batch.cpp:1:
+/Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue.hpp:64:19: error: static assertion failed due to requirement 'policy_traits<staticflow::batch<8>, staticflow::batch<16>>::batch_count <= 1': spsc_queue: duplicate batch policy
+   64 |     static_assert(traits::batch_count <= 1,
+      |                   ^~~~~~~~~~~~~~~~~~~~~~~~
+/Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/duplicate_batch.cpp:3:74: note: in instantiation of template class 'staticflow::spsc_queue<int, staticflow::batch<8>, staticflow::batch<16>>' requested here
+    3 | staticflow::spsc_queue<int, staticflow::batch<8>, staticflow::batch<16>> queue;
+      |                                                                          ^
+/Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue.hpp:64:39: note: expression evaluates to '2 <= 1'
+   64 |     static_assert(traits::batch_count <= 1,
+      |                   ~~~~~~~~~~~~~~~~~~~~^~~~
+1 error generated.
+<end of output>
+Test time =   0.24 sec
+----------------------------------------------------------
+Test Passed.
+"reject_duplicate_batch" end time: Dec 27 19:22 AEDT
+"reject_duplicate_batch" time elapsed: 00:00:00
+----------------------------------------------------------
+
+16/24 Testing: ring_buffer
+16/24 Test: ring_buffer
+Command: "/Users/joshareshua/Documents/projects/static-flow/build-asan/test_ring_buffer"
+Directory: /Users/joshareshua/Documents/projects/static-flow/build-asan
+"ring_buffer" start time: Dec 27 19:22 AEDT
+Output:
+----------------------------------------------------------
+all ring_buffer tests passed
+<end of output>
+Test time =   0.06 sec
+----------------------------------------------------------
+Test Passed.
+"ring_buffer" end time: Dec 27 19:22 AEDT
+"ring_buffer" time elapsed: 00:00:00
+----------------------------------------------------------
+
+17/24 Testing: mutex_queue
+17/24 Test: mutex_queue
+Command: "/Users/joshareshua/Documents/projects/static-flow/build-asan/test_mutex_queue"
+Directory: /Users/joshareshua/Documents/projects/static-flow/build-asan
+"mutex_queue" start time: Dec 27 19:22 AEDT
+Output:
+----------------------------------------------------------
+spsc storage 2 usable 1 transferred 1000000 in 1377 ms
+spsc storage 64 usable 63 transferred 1000000 in 286 ms
+all mutex_queue tests passed
+<end of output>
+Test time =   1.72 sec
+----------------------------------------------------------
+Test Passed.
+"mutex_queue" end time: Dec 27 19:22 AEDT
+"mutex_queue" time elapsed: 00:00:01
+----------------------------------------------------------
+
+18/24 Testing: spsc_queue_seq_cst
+18/24 Test: spsc_queue_seq_cst
+Command: "/Users/joshareshua/Documents/projects/static-flow/build-asan/test_spsc_queue_seq_cst"
+Directory: /Users/joshareshua/Documents/projects/static-flow/build-asan
+"spsc_queue_seq_cst" start time: Dec 27 19:22 AEDT
+Output:
+----------------------------------------------------------
+atomic<size_t> is_always_lock_free=1 is_lock_free=1
+spsc seq_cst ints storage 2 usable 1 transferred 1000000 in 844 ms
+spsc seq_cst ints storage 2 usable 1 transferred 1000000 in 783 ms
+spsc seq_cst ints storage 2 usable 1 transferred 1000000 in 837 ms
+spsc seq_cst ints storage 3 usable 2 transferred 1000000 in 348 ms
+spsc seq_cst ints storage 5 usable 4 transferred 1000000 in 189 ms
+spsc seq_cst ints storage 64 usable 63 transferred 1000000 in 130 ms
+spsc seq_cst ints storage 1024 usable 1023 transferred 1000000 in 114 ms
+spsc seq_cst payload storage 64 transferred 1000000 in 118 ms
+spsc seq_cst strings transferred 100000
+all spsc_queue_seq_cst tests passed
+<end of output>
+Test time =   3.61 sec
+----------------------------------------------------------
+Test Passed.
+"spsc_queue_seq_cst" end time: Dec 27 19:22 AEDT
+"spsc_queue_seq_cst" time elapsed: 00:00:03
+----------------------------------------------------------
+
+19/24 Testing: spsc_queue_acq_rel
+19/24 Test: spsc_queue_acq_rel
+Command: "/Users/joshareshua/Documents/projects/static-flow/build-asan/test_spsc_queue_acq_rel"
+Directory: /Users/joshareshua/Documents/projects/static-flow/build-asan
+"spsc_queue_acq_rel" start time: Dec 27 19:22 AEDT
+Output:
+----------------------------------------------------------
+atomic<size_t> is_always_lock_free=1 is_lock_free=1
+spsc acq_rel ints storage 2 usable 1 transferred 1000000 in 1187 ms
+spsc acq_rel ints storage 2 usable 1 transferred 1000000 in 940 ms
+spsc acq_rel ints storage 2 usable 1 transferred 1000000 in 852 ms
+spsc acq_rel ints storage 3 usable 2 transferred 1000000 in 505 ms
+spsc acq_rel ints storage 5 usable 4 transferred 1000000 in 216 ms
+spsc acq_rel ints storage 64 usable 63 transferred 1000000 in 123 ms
+spsc acq_rel ints storage 1024 usable 1023 transferred 1000000 in 100 ms
+spsc acq_rel payload storage 64 transferred 1000000 in 100 ms
+spsc acq_rel strings transferred 100000
+all spsc_queue_acq_rel tests passed
+<end of output>
+Test time =   4.24 sec
+----------------------------------------------------------
+Test Passed.
+"spsc_queue_acq_rel" end time: Dec 27 19:22 AEDT
+"spsc_queue_acq_rel" time elapsed: 00:00:04
+----------------------------------------------------------
+
+20/24 Testing: spsc_queue_padded
+20/24 Test: spsc_queue_padded
+Command: "/Users/joshareshua/Documents/projects/static-flow/build-asan/test_spsc_queue_padded"
+Directory: /Users/joshareshua/Documents/projects/static-flow/build-asan
+"spsc_queue_padded" start time: Dec 27 19:22 AEDT
+Output:
+----------------------------------------------------------
+padded layout alignof=128 sizeof=512 buffer=0 head=256 tail=384 head_addr=6169464064 tail_addr=6169464192 default_align=128 library_interference=64
+all spsc_queue_padded tests passed
+<end of output>
+Test time =   3.03 sec
+----------------------------------------------------------
+Test Passed.
+"spsc_queue_padded" end time: Dec 27 19:22 AEDT
+"spsc_queue_padded" time elapsed: 00:00:03
+----------------------------------------------------------
+
+21/24 Testing: spsc_queue_cached
+21/24 Test: spsc_queue_cached
+Command: "/Users/joshareshua/Documents/projects/static-flow/build-asan/test_spsc_queue_cached"
+Directory: /Users/joshareshua/Documents/projects/static-flow/build-asan
+"spsc_queue_cached" start time: Dec 27 19:22 AEDT
+Output:
+----------------------------------------------------------
+cached layout alignof=128 sizeof=512 buffer=0 head=256 cached_tail=264 tail=384 cached_head=392 head_addr=6121803008 tail_addr=6121803136 consumer_state_size=128 producer_state_size=128 default_align=128 library_interference=64
+all spsc_queue_cached tests passed
+<end of output>
+Test time =   2.96 sec
+----------------------------------------------------------
+Test Passed.
+"spsc_queue_cached" end time: Dec 27 19:22 AEDT
+"spsc_queue_cached" time elapsed: 00:00:02
+----------------------------------------------------------
+
+22/24 Testing: spsc_queue_stage6
+22/24 Test: spsc_queue_stage6
 Command: "/Users/joshareshua/Documents/projects/static-flow/build-asan/test_spsc_queue_stage6"
 Directory: /Users/joshareshua/Documents/projects/static-flow/build-asan
-"spsc_queue_stage6" start time: Dec 27 19:06 AEDT
+"spsc_queue_stage6" start time: Dec 27 19:22 AEDT
 Output:
 ----------------------------------------------------------
 sizeof acq_rel=272 policy_acq=272 seq_cst=272 policy_seq=272 padded=512 policy_padded=512 cached=512 policy_cached=512 default=272
@@ -20,28 +528,45 @@ policy padded layout buffer=0 head=256 tail=384 alignof=128
 policy cached layout buffer=0 head=256 cached_tail=264 tail=384 cached_head=392 alignof=128
 all spsc_queue_stage6 tests passed
 <end of output>
-Test time =   2.57 sec
+Test time =   1.53 sec
 ----------------------------------------------------------
 Test Passed.
-"spsc_queue_stage6" end time: Dec 27 19:06 AEDT
-"spsc_queue_stage6" time elapsed: 00:00:02
+"spsc_queue_stage6" end time: Dec 27 19:22 AEDT
+"spsc_queue_stage6" time elapsed: 00:00:01
 ----------------------------------------------------------
 
-21/21 Testing: spsc_queue
-21/21 Test: spsc_queue
+23/24 Testing: spsc_queue_stage7
+23/24 Test: spsc_queue_stage7
+Command: "/Users/joshareshua/Documents/projects/static-flow/build-asan/test_spsc_queue_stage7"
+Directory: /Users/joshareshua/Documents/projects/static-flow/build-asan
+"spsc_queue_stage7" start time: Dec 27 19:22 AEDT
+Output:
+----------------------------------------------------------
+sizeof default=272 padded=512 cached=512 slot_stride=4
+all spsc_queue_stage7 tests passed
+<end of output>
+Test time =   0.92 sec
+----------------------------------------------------------
+Test Passed.
+"spsc_queue_stage7" end time: Dec 27 19:22 AEDT
+"spsc_queue_stage7" time elapsed: 00:00:00
+----------------------------------------------------------
+
+24/24 Testing: spsc_queue
+24/24 Test: spsc_queue
 Command: "/Users/joshareshua/Documents/projects/static-flow/build-asan/test_spsc_queue"
 Directory: /Users/joshareshua/Documents/projects/static-flow/build-asan
-"spsc_queue" start time: Dec 27 19:06 AEDT
+"spsc_queue" start time: Dec 27 19:22 AEDT
 Output:
 ----------------------------------------------------------
 sizeof default=272 padded=512 cached=512 slot_stride=4
 all spsc_queue tests passed
 <end of output>
-Test time =   1.47 sec
+Test time =   0.66 sec
 ----------------------------------------------------------
 Test Passed.
-"spsc_queue" end time: Dec 27 19:06 AEDT
-"spsc_queue" time elapsed: 00:00:01
+"spsc_queue" end time: Dec 27 19:22 AEDT
+"spsc_queue" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-End testing: Dec 27 19:06 AEDT
+End testing: Dec 27 19:22 AEDT
