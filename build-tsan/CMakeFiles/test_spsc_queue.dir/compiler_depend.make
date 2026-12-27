@@ -980,6 +980,7 @@ CMakeFiles/test_spsc_queue.dir/tests/test_spsc_queue.cpp.o: /Users/joshareshua/D
   /Users/joshareshua/Documents/projects/static-flow/include/staticflow/cache_alignment.hpp \
   /Users/joshareshua/Documents/projects/static-flow/include/staticflow/detail/index_state.hpp \
   /Users/joshareshua/Documents/projects/static-flow/include/staticflow/detail/policy_traits.hpp \
+  /Users/joshareshua/Documents/projects/static-flow/include/staticflow/detail/raw_storage.hpp \
   /Users/joshareshua/Documents/projects/static-flow/include/staticflow/policies.hpp \
   /Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue.hpp \
   /Users/joshareshua/Documents/projects/static-flow/tests/spsc_queue_checks.hpp
@@ -2140,6 +2141,8 @@ CMakeFiles/test_spsc_queue.dir/tests/test_spsc_queue.cpp.o: /Users/joshareshua/D
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__atomic/contention_t.h:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__debug_utils/randomize_range.h:
+
+/Users/joshareshua/Documents/projects/static-flow/include/staticflow/detail/raw_storage.hpp:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__algorithm/ranges_sort_heap.h:
 
