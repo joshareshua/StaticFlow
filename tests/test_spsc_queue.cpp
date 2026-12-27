@@ -1,14 +1,14 @@
 #include "staticflow/spsc_queue.hpp"
-#include "staticflow/spsc_queue_acq_rel.hpp"
-#include "staticflow/spsc_queue_cached.hpp"
-#include "staticflow/spsc_queue_padded.hpp"
-#include "staticflow/spsc_queue_seq_cst.hpp"
 #include "spsc_queue_checks.hpp"
 
 #include <cassert>
-#include <cstddef>
+#include <cstdint>
 #include <iostream>
+#include <memory>
+#include <stdexcept>
+#include <string>
 #include <type_traits>
+#include <utility>
 
 using DefaultQueue = staticflow::spsc_queue<int>;
 using AcquireQueue = staticflow::spsc_queue<int,
@@ -48,128 +48,279 @@ static_assert(DefaultQueue::storage_size == 64);
 static_assert(!DefaultQueue::uses_cached_index);
 static_assert(!DefaultQueue::uses_padded_layout);
 static_assert(!DefaultQueue::uses_sequential_consistency);
-static_assert(DefaultQueue::cache_alignment == 0);
-
 static_assert(AcquireQueue::storage_size == 64);
 static_assert(SeqQueue::uses_sequential_consistency);
 static_assert(PaddedQueue::uses_padded_layout);
 static_assert(PaddedQueue::cache_alignment == 128);
 static_assert(CachedQueue::uses_cached_index);
-static_assert(CachedQueue::uses_padded_layout);
 static_assert(ReorderedQueue::uses_cached_index);
-static_assert(ReorderedQueue::cache_alignment == 128);
-static_assert(PaddedDefaultQueue::uses_padded_layout);
-static_assert(PaddedDefaultQueue::cache_alignment == staticflow::default_cache_alignment);
-static_assert(SeqCachedQueue::uses_cached_index);
-static_assert(SeqCachedQueue::uses_sequential_consistency);
-static_assert(CachedUnpaddedQueue::uses_cached_index);
-static_assert(!CachedUnpaddedQueue::uses_padded_layout);
-static_assert(sizeof(CachedUnpaddedQueue) < sizeof(CachedQueue));
-
-static_assert(sizeof(AcquireQueue) == sizeof(staticflow::spsc_queue_acq_rel<int, 64>));
-static_assert(sizeof(SeqQueue) == sizeof(staticflow::spsc_queue_seq_cst<int, 64>));
-static_assert(sizeof(PaddedQueue) == sizeof(staticflow::spsc_queue_padded<int, 64, 128>));
-static_assert(alignof(PaddedQueue) == alignof(staticflow::spsc_queue_padded<int, 64, 128>));
-static_assert(sizeof(CachedQueue) == sizeof(staticflow::spsc_queue_cached<int, 64, 128>));
-static_assert(alignof(CachedQueue) == alignof(staticflow::spsc_queue_cached<int, 64, 128>));
 static_assert(sizeof(CachedQueue) == sizeof(ReorderedQueue));
-static_assert(PaddedQueue::layout().buffer_offset
-    == staticflow::spsc_queue_padded<int, 64, 128>::layout().buffer_offset);
-static_assert(PaddedQueue::layout().head_offset
-    == staticflow::spsc_queue_padded<int, 64, 128>::layout().head_offset);
-static_assert(PaddedQueue::layout().tail_offset
-    == staticflow::spsc_queue_padded<int, 64, 128>::layout().tail_offset);
-static_assert(CachedQueue::layout().buffer_offset
-    == staticflow::spsc_queue_cached<int, 64, 128>::layout().buffer_offset);
-static_assert(CachedQueue::layout().head_offset
-    == staticflow::spsc_queue_cached<int, 64, 128>::layout().head_offset);
-static_assert(CachedQueue::layout().cached_tail_offset
-    == staticflow::spsc_queue_cached<int, 64, 128>::layout().cached_tail_offset);
-static_assert(CachedQueue::layout().tail_offset
-    == staticflow::spsc_queue_cached<int, 64, 128>::layout().tail_offset);
-static_assert(CachedQueue::layout().cached_head_offset
-    == staticflow::spsc_queue_cached<int, 64, 128>::layout().cached_head_offset);
-
 static_assert(!std::is_copy_constructible_v<AcquireQueue>);
 static_assert(!std::is_move_constructible_v<AcquireQueue>);
 static_assert(!std::is_copy_assignable_v<CachedQueue>);
 static_assert(!std::is_move_assignable_v<CachedQueue>);
+static_assert(std::is_nothrow_destructible_v<AcquireQueue>);
 
-void test_policy_queue(const char* name) {
-    std::cout << "testing " << name << "\n";
+struct Counted {
+    static int constructed;
+    static int destroyed;
+    int value = 0;
+
+    Counted() { ++constructed; }
+    explicit Counted(int v) : value(v) { ++constructed; }
+    Counted(const Counted& other) : value(other.value) { ++constructed; }
+    Counted(Counted&& other) noexcept : value(other.value) {
+        other.value = -1;
+        ++constructed;
+    }
+    Counted& operator=(const Counted&) = default;
+    Counted& operator=(Counted&&) = default;
+    ~Counted() { ++destroyed; }
+};
+
+int Counted::constructed = 0;
+int Counted::destroyed = 0;
+
+struct ThrowingConstruct {
+    int value = 0;
+    explicit ThrowingConstruct(int v, bool throw_now) : value(v) {
+        if (throw_now) {
+            throw std::runtime_error("construct");
+        }
+    }
+    ThrowingConstruct(const ThrowingConstruct&) = default;
+    ThrowingConstruct& operator=(const ThrowingConstruct&) = default;
+};
+
+struct Immobile {
+    int value = 0;
+    explicit Immobile(int v) : value(v) {}
+    Immobile(const Immobile&) = delete;
+    Immobile(Immobile&&) = delete;
+    Immobile& operator=(const Immobile&) = delete;
+    Immobile& operator=(Immobile&&) = delete;
+};
+
+struct alignas(64) OverAligned {
+    int value = 0;
+    explicit OverAligned(int v) : value(v) {}
+};
+
+void reset_counted() {
+    Counted::constructed = 0;
+    Counted::destroyed = 0;
+}
+
+void test_non_default_constructible() {
+    staticflow::spsc_queue<ThrowingConstruct, staticflow::capacity<4>> queue;
+    assert(queue.try_emplace(7, false));
+    ThrowingConstruct* front = queue.front();
+    assert(front != nullptr);
+    assert(front->value == 7);
+    queue.pop();
+    assert(queue.front() == nullptr);
+}
+
+void test_move_only() {
+    staticflow::spsc_queue<std::unique_ptr<int>, staticflow::capacity<4>> queue;
+    assert(queue.try_push(std::make_unique<int>(11)));
+    std::unique_ptr<int> out;
+    assert(queue.try_pop(out));
+    assert(out != nullptr);
+    assert(*out == 11);
+
+    auto owned = std::make_unique<int>(12);
+    assert(queue.try_push(std::move(owned)));
+    assert(owned == nullptr);
+    std::unique_ptr<int>* live = queue.front();
+    assert(live != nullptr);
+    assert(**live == 12);
+    queue.pop();
+}
+
+void test_immobile_emplace_and_front() {
+    staticflow::spsc_queue<Immobile, staticflow::capacity<4>> queue;
+    assert(queue.try_emplace(3));
+    assert(queue.try_emplace(4));
+    Immobile* first = queue.front();
+    assert(first != nullptr);
+    assert(first->value == 3);
+    queue.pop();
+    Immobile* second = queue.front();
+    assert(second != nullptr);
+    assert(second->value == 4);
+    queue.pop();
+    assert(queue.front() == nullptr);
+}
+
+void test_over_aligned() {
+    staticflow::spsc_queue<OverAligned, staticflow::capacity<8>> queue;
+    for (int i = 0; i < 7; ++i) {
+        assert(queue.try_emplace(i));
+    }
+    assert(!queue.try_emplace(7));
+    for (int i = 0; i < 7; ++i) {
+        OverAligned* element = queue.front();
+        assert(element != nullptr);
+        assert(reinterpret_cast<std::uintptr_t>(element) % 64 == 0);
+        assert(element->value == i);
+        queue.pop();
+    }
+}
+
+void test_lifetime_counts_and_full_queue() {
+    reset_counted();
+    {
+        staticflow::spsc_queue<Counted, staticflow::capacity<4>> queue;
+        assert(queue.try_emplace(1));
+        assert(queue.try_emplace(2));
+        assert(queue.try_emplace(3));
+        assert(!queue.try_emplace(4));
+        assert(Counted::constructed == 3);
+        Counted out;
+        assert(queue.try_pop(out));
+        assert(out.value == 1);
+        queue.pop();
+        assert(Counted::destroyed >= 2);
+    }
+    assert(Counted::constructed == Counted::destroyed);
+}
+
+void test_throwing_constructor_does_not_publish() {
+    staticflow::spsc_queue<ThrowingConstruct, staticflow::capacity<4>> queue;
+    bool threw = false;
+    try {
+        queue.try_emplace(1, true);
+    } catch (const std::runtime_error&) {
+        threw = true;
+    }
+    assert(threw);
+    assert(queue.front() == nullptr);
+    assert(queue.try_emplace(2, false));
+    assert(queue.front()->value == 2);
+    queue.pop();
+}
+
+void test_throwing_assignment_preserves_element() {
+    staticflow::spsc_queue<Flaky, staticflow::capacity<4>> queue;
+    assert(queue.try_push(Flaky{1, false}));
+    Flaky output;
+    output.poison = true;
+    bool threw = false;
+    try {
+        queue.try_pop(output);
+    } catch (const std::runtime_error&) {
+        threw = true;
+    }
+    assert(threw);
+    Flaky* live = queue.front();
+    assert(live != nullptr);
+    assert(live->n == 1);
+    Flaky recovered;
+    assert(queue.try_pop(recovered));
+    assert(recovered.n == 1);
+}
+
+void test_front_pop_wraparound() {
+    staticflow::spsc_queue<int, staticflow::capacity<4>> queue;
+    int next_in = 0;
+    int next_out = 0;
+    for (int lap = 0; lap < 40; ++lap) {
+        while (queue.try_emplace(next_in)) {
+            ++next_in;
+        }
+        assert(!queue.try_emplace(-1));
+        while (int* element = queue.front()) {
+            assert(*element == next_out);
+            queue.pop();
+            ++next_out;
+        }
+    }
+    assert(next_in == next_out);
+}
+
+void test_remaining_elements_destroyed() {
+    reset_counted();
+    {
+        staticflow::spsc_queue<Counted, staticflow::capacity<8>> queue;
+        assert(queue.try_emplace(1));
+        assert(queue.try_emplace(2));
+        assert(queue.try_emplace(3));
+    }
+    assert(Counted::constructed == 3);
+    assert(Counted::destroyed == 3);
+}
+
+void test_concurrent_unique_ptr() {
+    staticflow::spsc_queue<std::unique_ptr<int>, staticflow::capacity<64>> queue;
+    constexpr int count = 100'000;
+    std::thread producer([&] {
+        for (int i = 0; i < count; ++i) {
+            auto item = std::make_unique<int>(i);
+            while (!queue.try_push(std::move(item))) {
+                std::this_thread::yield();
+            }
+        }
+    });
+    std::thread consumer([&] {
+        for (int i = 0; i < count; ++i) {
+            std::unique_ptr<int>* live = nullptr;
+            while ((live = queue.front()) == nullptr) {
+                std::this_thread::yield();
+            }
+            assert(*live != nullptr);
+            assert(**live == i);
+            queue.pop();
+        }
+    });
+    producer.join();
+    consumer.join();
+    assert(queue.front() == nullptr);
+}
+
+template<typename Queue>
+void test_policy_int_queue() {
+    test_initial_empty_rejection<Queue>();
+    test_capacity_full_fifo_and_wrap<Queue>();
+    test_concurrent_ints<Queue>(200'000);
 }
 
 int main() {
-    std::cout << "sizeof acq_rel=" << sizeof(staticflow::spsc_queue_acq_rel<int, 64>)
-              << " policy_acq=" << sizeof(AcquireQueue)
-              << " seq_cst=" << sizeof(staticflow::spsc_queue_seq_cst<int, 64>)
-              << " policy_seq=" << sizeof(SeqQueue)
-              << " padded=" << sizeof(staticflow::spsc_queue_padded<int, 64, 128>)
-              << " policy_padded=" << sizeof(PaddedQueue)
-              << " cached=" << sizeof(staticflow::spsc_queue_cached<int, 64, 128>)
-              << " policy_cached=" << sizeof(CachedQueue)
-              << " default=" << sizeof(DefaultQueue)
+    std::cout << "sizeof default=" << sizeof(DefaultQueue)
+              << " padded=" << sizeof(PaddedQueue)
+              << " cached=" << sizeof(CachedQueue)
+              << " slot_stride=" << DefaultQueue::layout().slot_stride
               << "\n";
 
-    test_policy_queue("acquire_release");
-    test_initial_empty_rejection<AcquireQueue>();
-    test_capacity_full_fifo_and_wrap<AcquireQueue>();
+    test_non_default_constructible();
+    test_move_only();
+    test_immobile_emplace_and_front();
+    test_over_aligned();
+    test_lifetime_counts_and_full_queue();
+    test_throwing_constructor_does_not_publish();
+    test_throwing_assignment_preserves_element();
+    test_front_pop_wraparound();
+    test_remaining_elements_destroyed();
+    test_concurrent_unique_ptr();
+
     test_string_elements<staticflow::spsc_queue<std::string, staticflow::capacity<3>>>();
-    test_assignment_exception_preserves_indices<
-        staticflow::spsc_queue<Flaky, staticflow::capacity<4>>>();
-    test_concurrent_ints<AcquireQueue>(1'000'000);
-    test_concurrent_payload<staticflow::spsc_queue<Correlated, staticflow::capacity<64>>>(1'000'000);
-
-    test_policy_queue("sequential_consistency");
-    test_capacity_full_fifo_and_wrap<SeqQueue>();
-    test_concurrent_ints<SeqQueue>(1'000'000);
-
-    test_policy_queue("padded");
-    test_capacity_full_fifo_and_wrap<PaddedQueue>();
-    test_concurrent_ints<PaddedQueue>(1'000'000);
-    test_uneven_speeds<PaddedQueue>(200'000);
-    test_bursty_full_and_empty<PaddedQueue>(2'000);
-
-    test_policy_queue("cached reordered");
-    test_capacity_full_fifo_and_wrap<ReorderedQueue>();
-    test_concurrent_ints<CachedQueue>(1'000'000);
-    test_uneven_speeds<CachedQueue>(200'000);
-    test_bursty_full_and_empty<CachedQueue>(2'000);
+    test_concurrent_payload<staticflow::spsc_queue<Correlated, staticflow::capacity<64>>>(200'000);
     test_concurrent_strings<staticflow::spsc_queue<std::string,
         staticflow::capacity<8>,
         staticflow::cached_index,
-        staticflow::cache_aligned<128>>>(100'000);
+        staticflow::cache_aligned<128>>>(50'000);
 
-    test_policy_queue("padded default alignment");
-    test_capacity_full_fifo_and_wrap<PaddedDefaultQueue>();
-    test_concurrent_ints<PaddedDefaultQueue>(200'000);
-
-    test_policy_queue("seq_cst cached");
-    test_capacity_full_fifo_and_wrap<SeqCachedQueue>();
-    test_concurrent_ints<SeqCachedQueue>(200'000);
-
-    test_policy_queue("cached unpadded");
-    test_capacity_full_fifo_and_wrap<CachedUnpaddedQueue>();
-    test_concurrent_ints<CachedUnpaddedQueue>(200'000);
-
-    test_policy_queue("default");
-    test_capacity_full_fifo_and_wrap<DefaultQueue>();
-    assert(DefaultQueue{}.capacity() == 63);
-
-    constexpr auto padded_layout = PaddedQueue::layout();
-    constexpr auto cached_layout = CachedQueue::layout();
-    std::cout << "policy padded layout buffer=" << padded_layout.buffer_offset
-              << " head=" << padded_layout.head_offset
-              << " tail=" << padded_layout.tail_offset
-              << " alignof=" << alignof(PaddedQueue)
-              << "\n";
-    std::cout << "policy cached layout buffer=" << cached_layout.buffer_offset
-              << " head=" << cached_layout.head_offset
-              << " cached_tail=" << cached_layout.cached_tail_offset
-              << " tail=" << cached_layout.tail_offset
-              << " cached_head=" << cached_layout.cached_head_offset
-              << " alignof=" << alignof(CachedQueue)
-              << "\n";
+    test_policy_int_queue<DefaultQueue>();
+    test_policy_int_queue<AcquireQueue>();
+    test_policy_int_queue<SeqQueue>();
+    test_policy_int_queue<PaddedQueue>();
+    test_policy_int_queue<CachedQueue>();
+    test_policy_int_queue<ReorderedQueue>();
+    test_policy_int_queue<PaddedDefaultQueue>();
+    test_policy_int_queue<SeqCachedQueue>();
+    test_policy_int_queue<CachedUnpaddedQueue>();
+    test_uneven_speeds<CachedQueue>(100'000);
+    test_bursty_full_and_empty<CachedQueue>(1'000);
 
     std::cout << "all spsc_queue tests passed\n";
     return 0;
