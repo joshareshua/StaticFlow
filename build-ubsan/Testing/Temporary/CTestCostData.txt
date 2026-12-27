@@ -1,4 +1,19 @@
-ring_buffer 1 0.42044
-mutex_queue 1 1.42767
-spsc_queue_seq_cst 1 4.6969
+ring_buffer 4 0.00203191
+mutex_queue 4 0.84776
+spsc_queue_seq_cst 4 3.20531
+spsc_queue_acq_rel 3 1.61622
+spsc_queue_padded 2 1.83485
+spsc_queue_cached 2 1.87155
+reject_capacity_too_small 1 0.232704
+reject_capacity_zero 1 0.225742
+reject_alignment_not_power_of_two 1 0.22571
+reject_alignment_too_small 1 0.226788
+reject_duplicate_layout 1 0.22176
+reject_duplicate_capacity 1 0.314316
+reject_conflicting_index 1 0.322957
+reject_conflicting_layout 1 0.245193
+reject_conflicting_order 1 0.226132
+reject_unknown_policy 1 0.22596
+reject_not_copy_assignable 1 0.227023
+spsc_queue 1 1.67414
 ---

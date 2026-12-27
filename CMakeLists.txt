@@ -37,9 +37,58 @@ add_executable(test_spsc_queue_seq_cst tests/test_spsc_queue_seq_cst.cpp)
 target_link_libraries(test_spsc_queue_seq_cst PRIVATE staticflow Threads::Threads)
 target_compile_options(test_spsc_queue_seq_cst PRIVATE ${STATICFLOW_WARNINGS})
 
+add_executable(test_spsc_queue_acq_rel tests/test_spsc_queue_acq_rel.cpp)
+target_link_libraries(test_spsc_queue_acq_rel PRIVATE staticflow Threads::Threads)
+target_compile_options(test_spsc_queue_acq_rel PRIVATE ${STATICFLOW_WARNINGS})
+
+add_executable(test_spsc_queue_padded tests/test_spsc_queue_padded.cpp)
+target_link_libraries(test_spsc_queue_padded PRIVATE staticflow Threads::Threads)
+target_compile_options(test_spsc_queue_padded PRIVATE ${STATICFLOW_WARNINGS})
+target_include_directories(test_spsc_queue_padded PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/tests)
+
+add_executable(test_spsc_queue_cached tests/test_spsc_queue_cached.cpp)
+target_link_libraries(test_spsc_queue_cached PRIVATE staticflow Threads::Threads)
+target_compile_options(test_spsc_queue_cached PRIVATE ${STATICFLOW_WARNINGS})
+target_include_directories(test_spsc_queue_cached PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/tests)
+
+add_executable(test_spsc_queue tests/test_spsc_queue.cpp)
+target_link_libraries(test_spsc_queue PRIVATE staticflow Threads::Threads)
+target_compile_options(test_spsc_queue PRIVATE ${STATICFLOW_WARNINGS})
+target_include_directories(test_spsc_queue PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/tests)
+
+function(staticflow_add_compile_fail name source)
+    add_test(NAME ${name}
+        COMMAND ${CMAKE_CXX_COMPILER}
+                -std=c++20
+                -fsyntax-only
+                -I${CMAKE_CURRENT_SOURCE_DIR}/include
+                ${CMAKE_CURRENT_SOURCE_DIR}/${source})
+    set_tests_properties(${name} PROPERTIES WILL_FAIL TRUE)
+endfunction()
+
+staticflow_add_compile_fail(reject_capacity_too_small tests/compile_fail/capacity_too_small.cpp)
+staticflow_add_compile_fail(reject_capacity_zero tests/compile_fail/capacity_zero.cpp)
+staticflow_add_compile_fail(reject_alignment_not_power_of_two tests/compile_fail/alignment_not_power_of_two.cpp)
+staticflow_add_compile_fail(reject_alignment_too_small tests/compile_fail/alignment_too_small.cpp)
+staticflow_add_compile_fail(reject_duplicate_layout tests/compile_fail/duplicate_layout.cpp)
+staticflow_add_compile_fail(reject_duplicate_capacity tests/compile_fail/duplicate_capacity.cpp)
+staticflow_add_compile_fail(reject_conflicting_index tests/compile_fail/conflicting_index.cpp)
+staticflow_add_compile_fail(reject_conflicting_layout tests/compile_fail/conflicting_layout.cpp)
+staticflow_add_compile_fail(reject_conflicting_order tests/compile_fail/conflicting_order.cpp)
+staticflow_add_compile_fail(reject_unknown_policy tests/compile_fail/unknown_policy.cpp)
+staticflow_add_compile_fail(reject_not_copy_assignable tests/compile_fail/not_copy_assignable.cpp)
+
 enable_testing()
 add_test(NAME ring_buffer COMMAND test_ring_buffer)
 add_test(NAME mutex_queue COMMAND test_mutex_queue)
 add_test(NAME spsc_queue_seq_cst COMMAND test_spsc_queue_seq_cst)
+add_test(NAME spsc_queue_acq_rel COMMAND test_spsc_queue_acq_rel)
+add_test(NAME spsc_queue_padded COMMAND test_spsc_queue_padded)
+add_test(NAME spsc_queue_cached COMMAND test_spsc_queue_cached)
+add_test(NAME spsc_queue COMMAND test_spsc_queue)
 set_tests_properties(mutex_queue PROPERTIES TIMEOUT 180)
 set_tests_properties(spsc_queue_seq_cst PROPERTIES TIMEOUT 300)
+set_tests_properties(spsc_queue_acq_rel PROPERTIES TIMEOUT 300)
+set_tests_properties(spsc_queue_padded PROPERTIES TIMEOUT 300)
+set_tests_properties(spsc_queue_cached PROPERTIES TIMEOUT 300)
+set_tests_properties(spsc_queue PROPERTIES TIMEOUT 300)
