@@ -1,0 +1,12 @@
+{
+  "objective": "throughput",
+  "search_space": 84,
+  "trials_per_candidate": 2,
+  "tune_capacity": false,
+  "duration_s": 20.2657,
+  "selected": "cached_align0_seq_batch64_usable1024",
+  "selected_throughput": 3.70056e+07,
+  "selected_p99_ns": 42854.5,
+  "pareto_count": 9,
+  "pareto": ["uncached_align0_acqrel_batch1_usable1024", "uncached_align0_acqrel_batch2_usable1024", "uncached_align0_seq_batch1_usable1024", "uncached_align0_seq_batch64_usable1024", "cached_align0_seq_batch2_usable1024", "cached_align0_seq_batch64_usable1024", "cached_align64_seq_batch2_usable1024", "cached_align128_seq_batch1_usable1024", "cached_align128_seq_batch2_usable1024"]
+}

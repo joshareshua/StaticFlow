@@ -34,4 +34,11 @@ struct cache_aligned {
 struct acquire_release {};
 struct sequential_consistency {};
 
+// Default maximum size for explicit batch operations that do not take a
+// runtime count. N must be at least 1. The default is 32.
+template<std::size_t N>
+struct batch {
+    static constexpr std::size_t size = N;
+};
+
 }  // namespace staticflow

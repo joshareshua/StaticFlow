@@ -1,409 +1,518 @@
-Start testing: Dec 27 01:07 AEDT
+Start testing: Dec 27 20:09 AEDT
 ----------------------------------------------------------
-1/18 Testing: reject_capacity_too_small
-1/18 Test: reject_capacity_too_small
+1/29 Testing: reject_capacity_too_small
+1/29 Test: reject_capacity_too_small
 Command: "/usr/bin/c++" "-std=c++20" "-fsyntax-only" "-I/Users/joshareshua/Documents/projects/static-flow/include" "/Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/capacity_too_small.cpp"
 Directory: /Users/joshareshua/Documents/projects/static-flow/build-ubsan
-"reject_capacity_too_small" start time: Dec 27 01:07 AEDT
+"reject_capacity_too_small" start time: Dec 27 20:09 AEDT
 Output:
 ----------------------------------------------------------
 In file included from /Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/capacity_too_small.cpp:1:
-/Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue.hpp:83:19: error: static assertion failed due to requirement 'policy_traits<staticflow::capacity<1>>::storage >= 2': spsc_queue: capacity is the storage size and must be at least 2
-   83 |     static_assert(traits::storage >= 2,
+/Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue.hpp:68:19: error: static assertion failed due to requirement 'policy_traits<staticflow::capacity<1>>::storage >= 2': spsc_queue: capacity is the storage size and must be at least 2
+   68 |     static_assert(traits::storage >= 2,
       |                   ^~~~~~~~~~~~~~~~~~~~
 /Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/capacity_too_small.cpp:3:54: note: in instantiation of template class 'staticflow::spsc_queue<int, staticflow::capacity<1>>' requested here
     3 | staticflow::spsc_queue<int, staticflow::capacity<1>> queue;
       |                                                      ^
-/Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue.hpp:83:35: note: expression evaluates to '1 >= 2'
-   83 |     static_assert(traits::storage >= 2,
+/Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue.hpp:68:35: note: expression evaluates to '1 >= 2'
+   68 |     static_assert(traits::storage >= 2,
       |                   ~~~~~~~~~~~~~~~~^~~~
 1 error generated.
 <end of output>
-Test time =   0.23 sec
+Test time =   0.45 sec
 ----------------------------------------------------------
 Test Passed.
-"reject_capacity_too_small" end time: Dec 27 01:07 AEDT
+"reject_capacity_too_small" end time: Dec 27 20:09 AEDT
 "reject_capacity_too_small" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-2/18 Testing: reject_capacity_zero
-2/18 Test: reject_capacity_zero
+2/29 Testing: reject_capacity_zero
+2/29 Test: reject_capacity_zero
 Command: "/usr/bin/c++" "-std=c++20" "-fsyntax-only" "-I/Users/joshareshua/Documents/projects/static-flow/include" "/Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/capacity_zero.cpp"
 Directory: /Users/joshareshua/Documents/projects/static-flow/build-ubsan
-"reject_capacity_zero" start time: Dec 27 01:07 AEDT
+"reject_capacity_zero" start time: Dec 27 20:09 AEDT
 Output:
 ----------------------------------------------------------
 In file included from /Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/capacity_zero.cpp:1:
-/Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue.hpp:83:19: error: static assertion failed due to requirement 'policy_traits<staticflow::capacity<0>>::storage >= 2': spsc_queue: capacity is the storage size and must be at least 2
-   83 |     static_assert(traits::storage >= 2,
+/Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue.hpp:68:19: error: static assertion failed due to requirement 'policy_traits<staticflow::capacity<0>>::storage >= 2': spsc_queue: capacity is the storage size and must be at least 2
+   68 |     static_assert(traits::storage >= 2,
       |                   ^~~~~~~~~~~~~~~~~~~~
 /Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/capacity_zero.cpp:3:54: note: in instantiation of template class 'staticflow::spsc_queue<int, staticflow::capacity<0>>' requested here
     3 | staticflow::spsc_queue<int, staticflow::capacity<0>> queue;
       |                                                      ^
-/Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue.hpp:83:35: note: expression evaluates to '0 >= 2'
-   83 |     static_assert(traits::storage >= 2,
+/Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue.hpp:68:35: note: expression evaluates to '0 >= 2'
+   68 |     static_assert(traits::storage >= 2,
       |                   ~~~~~~~~~~~~~~~~^~~~
 1 error generated.
 <end of output>
-Test time =   0.23 sec
+Test time =   0.48 sec
 ----------------------------------------------------------
 Test Passed.
-"reject_capacity_zero" end time: Dec 27 01:07 AEDT
+"reject_capacity_zero" end time: Dec 27 20:09 AEDT
 "reject_capacity_zero" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-3/18 Testing: reject_alignment_not_power_of_two
-3/18 Test: reject_alignment_not_power_of_two
+3/29 Testing: reject_alignment_not_power_of_two
+3/29 Test: reject_alignment_not_power_of_two
 Command: "/usr/bin/c++" "-std=c++20" "-fsyntax-only" "-I/Users/joshareshua/Documents/projects/static-flow/include" "/Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/alignment_not_power_of_two.cpp"
 Directory: /Users/joshareshua/Documents/projects/static-flow/build-ubsan
-"reject_alignment_not_power_of_two" start time: Dec 27 01:07 AEDT
+"reject_alignment_not_power_of_two" start time: Dec 27 20:09 AEDT
 Output:
 ----------------------------------------------------------
 In file included from /Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/alignment_not_power_of_two.cpp:1:
-/Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue.hpp:85:19: error: static assertion failed due to requirement '!policy_traits<staticflow::capacity<8>, staticflow::cache_aligned<3>>::padded || policy_traits<staticflow::capacity<8>, staticflow::cache_aligned<3>>::alignment_is_power_of_two': spsc_queue: cache alignment must be a power of two
-   85 |     static_assert(!traits::padded || traits::alignment_is_power_of_two,
+/Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue.hpp:70:19: error: static assertion failed due to requirement '!policy_traits<staticflow::capacity<8>, staticflow::cache_aligned<3>>::padded || policy_traits<staticflow::capacity<8>, staticflow::cache_aligned<3>>::alignment_is_power_of_two': spsc_queue: cache alignment must be a power of two
+   70 |     static_assert(!traits::padded || traits::alignment_is_power_of_two,
       |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 /Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/alignment_not_power_of_two.cpp:3:84: note: in instantiation of template class 'staticflow::spsc_queue<int, staticflow::capacity<8>, staticflow::cache_aligned<3>>' requested here
     3 | staticflow::spsc_queue<int, staticflow::capacity<8>, staticflow::cache_aligned<3>> queue;
       |                                                                                    ^
 1 error generated.
 <end of output>
-Test time =   0.23 sec
+Test time =   0.45 sec
 ----------------------------------------------------------
 Test Passed.
-"reject_alignment_not_power_of_two" end time: Dec 27 01:07 AEDT
+"reject_alignment_not_power_of_two" end time: Dec 27 20:09 AEDT
 "reject_alignment_not_power_of_two" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-4/18 Testing: reject_alignment_too_small
-4/18 Test: reject_alignment_too_small
+4/29 Testing: reject_alignment_too_small
+4/29 Test: reject_alignment_too_small
 Command: "/usr/bin/c++" "-std=c++20" "-fsyntax-only" "-I/Users/joshareshua/Documents/projects/static-flow/include" "/Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/alignment_too_small.cpp"
 Directory: /Users/joshareshua/Documents/projects/static-flow/build-ubsan
-"reject_alignment_too_small" start time: Dec 27 01:07 AEDT
+"reject_alignment_too_small" start time: Dec 27 20:09 AEDT
 Output:
 ----------------------------------------------------------
 In file included from /Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/alignment_too_small.cpp:1:
-/Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue.hpp:87:19: error: static assertion failed due to requirement '!policy_traits<staticflow::capacity<8>, staticflow::cache_aligned<1>>::padded || policy_traits<staticflow::capacity<8>, staticflow::cache_aligned<1>>::alignment >= alignof(std::atomic<unsigned long>)': spsc_queue: cache alignment is smaller than the atomic index alignment
-   87 |     static_assert(!traits::padded
+/Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue.hpp:72:19: error: static assertion failed due to requirement '!policy_traits<staticflow::capacity<8>, staticflow::cache_aligned<1>>::padded || policy_traits<staticflow::capacity<8>, staticflow::cache_aligned<1>>::alignment >= alignof(std::atomic<unsigned long>)': spsc_queue: cache alignment is smaller than the atomic index alignment
+   72 |     static_assert(!traits::padded
       |                   ^~~~~~~~~~~~~~~
-   88 |             || traits::alignment >= alignof(std::atomic<std::size_t>),
+   73 |             || traits::alignment >= alignof(std::atomic<std::size_t>),
       |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 /Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/alignment_too_small.cpp:3:84: note: in instantiation of template class 'staticflow::spsc_queue<int, staticflow::capacity<8>, staticflow::cache_aligned<1>>' requested here
     3 | staticflow::spsc_queue<int, staticflow::capacity<8>, staticflow::cache_aligned<1>> queue;
       |                                                                                    ^
 1 error generated.
 <end of output>
-Test time =   0.23 sec
+Test time =   0.55 sec
 ----------------------------------------------------------
 Test Passed.
-"reject_alignment_too_small" end time: Dec 27 01:07 AEDT
+"reject_alignment_too_small" end time: Dec 27 20:09 AEDT
 "reject_alignment_too_small" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-5/18 Testing: reject_duplicate_layout
-5/18 Test: reject_duplicate_layout
+5/29 Testing: reject_duplicate_layout
+5/29 Test: reject_duplicate_layout
 Command: "/usr/bin/c++" "-std=c++20" "-fsyntax-only" "-I/Users/joshareshua/Documents/projects/static-flow/include" "/Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/duplicate_layout.cpp"
 Directory: /Users/joshareshua/Documents/projects/static-flow/build-ubsan
-"reject_duplicate_layout" start time: Dec 27 01:07 AEDT
+"reject_duplicate_layout" start time: Dec 27 20:09 AEDT
 Output:
 ----------------------------------------------------------
 In file included from /Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/duplicate_layout.cpp:1:
-/Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue.hpp:79:19: error: static assertion failed due to requirement 'policy_traits<staticflow::capacity<8>, staticflow::padded, staticflow::cache_aligned<128>>::layout_count <= 1': spsc_queue: duplicate or conflicting layout policy
-   79 |     static_assert(traits::layout_count <= 1,
+/Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue.hpp:60:19: error: static assertion failed due to requirement 'policy_traits<staticflow::capacity<8>, staticflow::padded, staticflow::cache_aligned<128>>::layout_count <= 1': spsc_queue: duplicate or conflicting layout policy
+   60 |     static_assert(traits::layout_count <= 1,
       |                   ^~~~~~~~~~~~~~~~~~~~~~~~~
 /Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/duplicate_layout.cpp:6:37: note: in instantiation of template class 'staticflow::spsc_queue<int, staticflow::capacity<8>, staticflow::padded, staticflow::cache_aligned<128>>' requested here
     6 |     staticflow::cache_aligned<128>> queue;
       |                                     ^
-/Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue.hpp:79:40: note: expression evaluates to '2 <= 1'
-   79 |     static_assert(traits::layout_count <= 1,
+/Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue.hpp:60:40: note: expression evaluates to '2 <= 1'
+   60 |     static_assert(traits::layout_count <= 1,
       |                   ~~~~~~~~~~~~~~~~~~~~~^~~~
 1 error generated.
 <end of output>
-Test time =   0.22 sec
+Test time =   0.43 sec
 ----------------------------------------------------------
 Test Passed.
-"reject_duplicate_layout" end time: Dec 27 01:07 AEDT
+"reject_duplicate_layout" end time: Dec 27 20:09 AEDT
 "reject_duplicate_layout" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-6/18 Testing: reject_duplicate_capacity
-6/18 Test: reject_duplicate_capacity
+6/29 Testing: reject_duplicate_capacity
+6/29 Test: reject_duplicate_capacity
 Command: "/usr/bin/c++" "-std=c++20" "-fsyntax-only" "-I/Users/joshareshua/Documents/projects/static-flow/include" "/Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/duplicate_capacity.cpp"
 Directory: /Users/joshareshua/Documents/projects/static-flow/build-ubsan
-"reject_duplicate_capacity" start time: Dec 27 01:07 AEDT
+"reject_duplicate_capacity" start time: Dec 27 20:09 AEDT
 Output:
 ----------------------------------------------------------
 In file included from /Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/duplicate_capacity.cpp:1:
-/Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue.hpp:75:19: error: static assertion failed due to requirement 'policy_traits<staticflow::capacity<8>, staticflow::capacity<16>>::capacity_count <= 1': spsc_queue: duplicate capacity policy
-   75 |     static_assert(traits::capacity_count <= 1,
+/Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue.hpp:56:19: error: static assertion failed due to requirement 'policy_traits<staticflow::capacity<8>, staticflow::capacity<16>>::capacity_count <= 1': spsc_queue: duplicate capacity policy
+   56 |     static_assert(traits::capacity_count <= 1,
       |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~
 /Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/duplicate_capacity.cpp:3:80: note: in instantiation of template class 'staticflow::spsc_queue<int, staticflow::capacity<8>, staticflow::capacity<16>>' requested here
     3 | staticflow::spsc_queue<int, staticflow::capacity<8>, staticflow::capacity<16>> queue;
       |                                                                                ^
-/Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue.hpp:75:42: note: expression evaluates to '2 <= 1'
-   75 |     static_assert(traits::capacity_count <= 1,
+/Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue.hpp:56:42: note: expression evaluates to '2 <= 1'
+   56 |     static_assert(traits::capacity_count <= 1,
       |                   ~~~~~~~~~~~~~~~~~~~~~~~^~~~
 1 error generated.
 <end of output>
-Test time =   0.31 sec
+Test time =   0.58 sec
 ----------------------------------------------------------
 Test Passed.
-"reject_duplicate_capacity" end time: Dec 27 01:07 AEDT
+"reject_duplicate_capacity" end time: Dec 27 20:09 AEDT
 "reject_duplicate_capacity" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-7/18 Testing: reject_conflicting_index
-7/18 Test: reject_conflicting_index
+7/29 Testing: reject_conflicting_index
+7/29 Test: reject_conflicting_index
 Command: "/usr/bin/c++" "-std=c++20" "-fsyntax-only" "-I/Users/joshareshua/Documents/projects/static-flow/include" "/Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/conflicting_index.cpp"
 Directory: /Users/joshareshua/Documents/projects/static-flow/build-ubsan
-"reject_conflicting_index" start time: Dec 27 01:07 AEDT
+"reject_conflicting_index" start time: Dec 27 20:09 AEDT
 Output:
 ----------------------------------------------------------
 In file included from /Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/conflicting_index.cpp:1:
-/Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue.hpp:77:19: error: static assertion failed due to requirement 'policy_traits<staticflow::capacity<8>, staticflow::cached_index, staticflow::uncached_index>::index_count <= 1': spsc_queue: duplicate or conflicting index policy
-   77 |     static_assert(traits::index_count <= 1,
+/Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue.hpp:58:19: error: static assertion failed due to requirement 'policy_traits<staticflow::capacity<8>, staticflow::cached_index, staticflow::uncached_index>::index_count <= 1': spsc_queue: duplicate or conflicting index policy
+   58 |     static_assert(traits::index_count <= 1,
       |                   ^~~~~~~~~~~~~~~~~~~~~~~~
 /Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/conflicting_index.cpp:6:33: note: in instantiation of template class 'staticflow::spsc_queue<int, staticflow::capacity<8>, staticflow::cached_index, staticflow::uncached_index>' requested here
     6 |     staticflow::uncached_index> queue;
       |                                 ^
-/Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue.hpp:77:39: note: expression evaluates to '2 <= 1'
-   77 |     static_assert(traits::index_count <= 1,
+/Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue.hpp:58:39: note: expression evaluates to '2 <= 1'
+   58 |     static_assert(traits::index_count <= 1,
       |                   ~~~~~~~~~~~~~~~~~~~~^~~~
 1 error generated.
 <end of output>
-Test time =   0.32 sec
+Test time =   0.94 sec
 ----------------------------------------------------------
 Test Passed.
-"reject_conflicting_index" end time: Dec 27 01:07 AEDT
+"reject_conflicting_index" end time: Dec 27 20:09 AEDT
 "reject_conflicting_index" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-8/18 Testing: reject_conflicting_layout
-8/18 Test: reject_conflicting_layout
+8/29 Testing: reject_conflicting_layout
+8/29 Test: reject_conflicting_layout
 Command: "/usr/bin/c++" "-std=c++20" "-fsyntax-only" "-I/Users/joshareshua/Documents/projects/static-flow/include" "/Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/conflicting_layout.cpp"
 Directory: /Users/joshareshua/Documents/projects/static-flow/build-ubsan
-"reject_conflicting_layout" start time: Dec 27 01:07 AEDT
+"reject_conflicting_layout" start time: Dec 27 20:09 AEDT
 Output:
 ----------------------------------------------------------
 In file included from /Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/conflicting_layout.cpp:1:
-/Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue.hpp:79:19: error: static assertion failed due to requirement 'policy_traits<staticflow::capacity<8>, staticflow::unpadded, staticflow::cache_aligned<128>>::layout_count <= 1': spsc_queue: duplicate or conflicting layout policy
-   79 |     static_assert(traits::layout_count <= 1,
+/Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue.hpp:60:19: error: static assertion failed due to requirement 'policy_traits<staticflow::capacity<8>, staticflow::unpadded, staticflow::cache_aligned<128>>::layout_count <= 1': spsc_queue: duplicate or conflicting layout policy
+   60 |     static_assert(traits::layout_count <= 1,
       |                   ^~~~~~~~~~~~~~~~~~~~~~~~~
 /Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/conflicting_layout.cpp:6:37: note: in instantiation of template class 'staticflow::spsc_queue<int, staticflow::capacity<8>, staticflow::unpadded, staticflow::cache_aligned<128>>' requested here
     6 |     staticflow::cache_aligned<128>> queue;
       |                                     ^
-/Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue.hpp:79:40: note: expression evaluates to '2 <= 1'
-   79 |     static_assert(traits::layout_count <= 1,
+/Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue.hpp:60:40: note: expression evaluates to '2 <= 1'
+   60 |     static_assert(traits::layout_count <= 1,
       |                   ~~~~~~~~~~~~~~~~~~~~~^~~~
 1 error generated.
 <end of output>
-Test time =   0.25 sec
+Test time =   3.68 sec
 ----------------------------------------------------------
 Test Passed.
-"reject_conflicting_layout" end time: Dec 27 01:07 AEDT
-"reject_conflicting_layout" time elapsed: 00:00:00
+"reject_conflicting_layout" end time: Dec 27 20:09 AEDT
+"reject_conflicting_layout" time elapsed: 00:00:03
 ----------------------------------------------------------
 
-9/18 Testing: reject_conflicting_order
-9/18 Test: reject_conflicting_order
+9/29 Testing: reject_conflicting_order
+9/29 Test: reject_conflicting_order
 Command: "/usr/bin/c++" "-std=c++20" "-fsyntax-only" "-I/Users/joshareshua/Documents/projects/static-flow/include" "/Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/conflicting_order.cpp"
 Directory: /Users/joshareshua/Documents/projects/static-flow/build-ubsan
-"reject_conflicting_order" start time: Dec 27 01:07 AEDT
+"reject_conflicting_order" start time: Dec 27 20:09 AEDT
 Output:
 ----------------------------------------------------------
 In file included from /Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/conflicting_order.cpp:1:
-/Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue.hpp:81:19: error: static assertion failed due to requirement 'policy_traits<staticflow::capacity<8>, staticflow::acquire_release, staticflow::sequential_consistency>::order_count <= 1': spsc_queue: duplicate or conflicting memory-order policy
-   81 |     static_assert(traits::order_count <= 1,
+/Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue.hpp:62:19: error: static assertion failed due to requirement 'policy_traits<staticflow::capacity<8>, staticflow::acquire_release, staticflow::sequential_consistency>::order_count <= 1': spsc_queue: duplicate or conflicting memory-order policy
+   62 |     static_assert(traits::order_count <= 1,
       |                   ^~~~~~~~~~~~~~~~~~~~~~~~
 /Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/conflicting_order.cpp:6:41: note: in instantiation of template class 'staticflow::spsc_queue<int, staticflow::capacity<8>, staticflow::acquire_release, staticflow::sequential_consistency>' requested here
     6 |     staticflow::sequential_consistency> queue;
       |                                         ^
-/Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue.hpp:81:39: note: expression evaluates to '2 <= 1'
-   81 |     static_assert(traits::order_count <= 1,
+/Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue.hpp:62:39: note: expression evaluates to '2 <= 1'
+   62 |     static_assert(traits::order_count <= 1,
       |                   ~~~~~~~~~~~~~~~~~~~~^~~~
 1 error generated.
 <end of output>
-Test time =   0.23 sec
+Test time =   3.37 sec
 ----------------------------------------------------------
 Test Passed.
-"reject_conflicting_order" end time: Dec 27 01:07 AEDT
-"reject_conflicting_order" time elapsed: 00:00:00
+"reject_conflicting_order" end time: Dec 27 20:09 AEDT
+"reject_conflicting_order" time elapsed: 00:00:03
 ----------------------------------------------------------
 
-10/18 Testing: reject_unknown_policy
-10/18 Test: reject_unknown_policy
+10/29 Testing: reject_unknown_policy
+10/29 Test: reject_unknown_policy
 Command: "/usr/bin/c++" "-std=c++20" "-fsyntax-only" "-I/Users/joshareshua/Documents/projects/static-flow/include" "/Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/unknown_policy.cpp"
 Directory: /Users/joshareshua/Documents/projects/static-flow/build-ubsan
-"reject_unknown_policy" start time: Dec 27 01:07 AEDT
+"reject_unknown_policy" start time: Dec 27 20:09 AEDT
 Output:
 ----------------------------------------------------------
 In file included from /Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/unknown_policy.cpp:1:
-/Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue.hpp:73:19: error: static assertion failed due to requirement 'policy_traits<staticflow::capacity<8>, not_a_policy>::unknown_count == 0': spsc_queue: unknown policy type
-   73 |     static_assert(traits::unknown_count == 0,
+/Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue.hpp:54:19: error: static assertion failed due to requirement 'policy_traits<staticflow::capacity<8>, not_a_policy>::unknown_count == 0': spsc_queue: unknown policy type
+   54 |     static_assert(traits::unknown_count == 0,
       |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~
 /Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/unknown_policy.cpp:5:68: note: in instantiation of template class 'staticflow::spsc_queue<int, staticflow::capacity<8>, not_a_policy>' requested here
     5 | staticflow::spsc_queue<int, staticflow::capacity<8>, not_a_policy> queue;
       |                                                                    ^
-/Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue.hpp:73:41: note: expression evaluates to '1 == 0'
-   73 |     static_assert(traits::unknown_count == 0,
+/Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue.hpp:54:41: note: expression evaluates to '1 == 0'
+   54 |     static_assert(traits::unknown_count == 0,
       |                   ~~~~~~~~~~~~~~~~~~~~~~^~~~
 1 error generated.
 <end of output>
-Test time =   0.23 sec
+Test time =   3.01 sec
 ----------------------------------------------------------
 Test Passed.
-"reject_unknown_policy" end time: Dec 27 01:07 AEDT
-"reject_unknown_policy" time elapsed: 00:00:00
+"reject_unknown_policy" end time: Dec 27 20:09 AEDT
+"reject_unknown_policy" time elapsed: 00:00:03
 ----------------------------------------------------------
 
-11/18 Testing: reject_not_copy_assignable
-11/18 Test: reject_not_copy_assignable
+11/29 Testing: reject_not_copy_assignable
+11/29 Test: reject_not_copy_assignable
 Command: "/usr/bin/c++" "-std=c++20" "-fsyntax-only" "-I/Users/joshareshua/Documents/projects/static-flow/include" "/Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/not_copy_assignable.cpp"
 Directory: /Users/joshareshua/Documents/projects/static-flow/build-ubsan
-"reject_not_copy_assignable" start time: Dec 27 01:07 AEDT
+"reject_not_copy_assignable" start time: Dec 27 20:09 AEDT
 Output:
 ----------------------------------------------------------
 In file included from /Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/not_copy_assignable.cpp:1:
-/Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue.hpp:92:19: error: static assertion failed due to requirement 'std::is_copy_assignable_v<std::unique_ptr<int, std::default_delete<int>>>': spsc_queue: T must be copy assignable
-   92 |     static_assert(std::is_copy_assignable_v<T>,
+/Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue_stage6.hpp:60:19: error: static assertion failed due to requirement 'std::is_copy_assignable_v<std::unique_ptr<int, std::default_delete<int>>>': spsc_queue_stage6: T must be copy assignable
+   60 |     static_assert(std::is_copy_assignable_v<T>,
       |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/not_copy_assignable.cpp:5:71: note: in instantiation of template class 'staticflow::spsc_queue<std::unique_ptr<int>, staticflow::capacity<8>>' requested here
-    5 | staticflow::spsc_queue<std::unique_ptr<int>, staticflow::capacity<8>> queue;
-      |                                                                       ^
+/Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/not_copy_assignable.cpp:5:78: note: in instantiation of template class 'staticflow::spsc_queue_stage6<std::unique_ptr<int>, staticflow::capacity<8>>' requested here
+    5 | staticflow::spsc_queue_stage6<std::unique_ptr<int>, staticflow::capacity<8>> queue;
+      |                                                                              ^
 1 error generated.
 <end of output>
-Test time =   0.23 sec
+Test time =  13.46 sec
 ----------------------------------------------------------
 Test Passed.
-"reject_not_copy_assignable" end time: Dec 27 01:07 AEDT
-"reject_not_copy_assignable" time elapsed: 00:00:00
+"reject_not_copy_assignable" end time: Dec 27 20:09 AEDT
+"reject_not_copy_assignable" time elapsed: 00:00:13
 ----------------------------------------------------------
 
-12/18 Testing: ring_buffer
-12/18 Test: ring_buffer
+12/29 Testing: reject_throwing_destructor
+12/29 Test: reject_throwing_destructor
+Command: "/usr/bin/c++" "-std=c++20" "-fsyntax-only" "-I/Users/joshareshua/Documents/projects/static-flow/include" "/Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/throwing_destructor.cpp"
+Directory: /Users/joshareshua/Documents/projects/static-flow/build-ubsan
+"reject_throwing_destructor" start time: Dec 27 20:09 AEDT
+Output:
+----------------------------------------------------------
+In file included from /Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/throwing_destructor.cpp:1:
+/Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue.hpp:79:19: error: static assertion failed due to requirement 'std::is_nothrow_destructible_v<Bad>': spsc_queue: T must have a non-throwing destructor
+   79 |     static_assert(std::is_nothrow_destructible_v<T>,
+      |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/throwing_destructor.cpp:7:54: note: in instantiation of template class 'staticflow::spsc_queue<Bad, staticflow::capacity<4>>' requested here
+    7 | staticflow::spsc_queue<Bad, staticflow::capacity<4>> queue;
+      |                                                      ^
+1 error generated.
+<end of output>
+Test time =   1.21 sec
+----------------------------------------------------------
+Test Passed.
+"reject_throwing_destructor" end time: Dec 27 20:09 AEDT
+"reject_throwing_destructor" time elapsed: 00:00:01
+----------------------------------------------------------
+
+13/29 Testing: reject_copy_push_move_only
+13/29 Test: reject_copy_push_move_only
+Command: "/usr/bin/c++" "-std=c++20" "-fsyntax-only" "-I/Users/joshareshua/Documents/projects/static-flow/include" "/Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/copy_push_move_only.cpp"
+Directory: /Users/joshareshua/Documents/projects/static-flow/build-ubsan
+"reject_copy_push_move_only" start time: Dec 27 20:09 AEDT
+Output:
+----------------------------------------------------------
+/Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/copy_push_move_only.cpp:8:11: error: no matching member function for call to 'try_push'
+    8 |     queue.try_push(value);
+      |     ~~~~~~^~~~~~~~
+/Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue.hpp:287:10: note: candidate function not viable: expects an rvalue for 1st argument
+  287 |     bool try_push(T&& value)
+      |          ^        ~~~~~~~~~
+/Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue.hpp:281:10: note: candidate function not viable: constraints not satisfied
+  281 |     bool try_push(const T& value)
+      |          ^
+/Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue.hpp:282:18: note: because 'std::unique_ptr<int>' does not satisfy 'copy_constructible'
+  282 |         requires std::copy_constructible<T>
+      |                  ^
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__concepts/constructible.h:46:5: note: because 'constructible_from<std::unique_ptr<int>, std::unique_ptr<int> &>' evaluated to false
+   46 |     constructible_from<_Tp, _Tp&> && convertible_to<_Tp&, _Tp> &&
+      |     ^
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__concepts/constructible.h:27:51: note: because 'is_constructible_v<std::unique_ptr<int>, std::unique_ptr<int> &>' evaluated to false
+   27 | concept constructible_from = destructible<_Tp> && is_constructible_v<_Tp, _Args...>;
+      |                                                   ^
+1 error generated.
+<end of output>
+Test time =   1.19 sec
+----------------------------------------------------------
+Test Passed.
+"reject_copy_push_move_only" end time: Dec 27 20:10 AEDT
+"reject_copy_push_move_only" time elapsed: 00:00:01
+----------------------------------------------------------
+
+14/29 Testing: reject_batch_zero
+14/29 Test: reject_batch_zero
+Command: "/usr/bin/c++" "-std=c++20" "-fsyntax-only" "-I/Users/joshareshua/Documents/projects/static-flow/include" "/Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/batch_zero.cpp"
+Directory: /Users/joshareshua/Documents/projects/static-flow/build-ubsan
+"reject_batch_zero" start time: Dec 27 20:10 AEDT
+Output:
+----------------------------------------------------------
+In file included from /Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/batch_zero.cpp:1:
+/Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue.hpp:66:19: error: static assertion failed due to requirement 'policy_traits<staticflow::batch<0>>::batch >= 1': spsc_queue: batch size must be at least 1
+   66 |     static_assert(traits::batch >= 1,
+      |                   ^~~~~~~~~~~~~~~~~~
+/Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/batch_zero.cpp:3:51: note: in instantiation of template class 'staticflow::spsc_queue<int, staticflow::batch<0>>' requested here
+    3 | staticflow::spsc_queue<int, staticflow::batch<0>> queue;
+      |                                                   ^
+/Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue.hpp:66:33: note: expression evaluates to '0 >= 1'
+   66 |     static_assert(traits::batch >= 1,
+      |                   ~~~~~~~~~~~~~~^~~~
+1 error generated.
+<end of output>
+Test time =   1.60 sec
+----------------------------------------------------------
+Test Passed.
+"reject_batch_zero" end time: Dec 27 20:10 AEDT
+"reject_batch_zero" time elapsed: 00:00:01
+----------------------------------------------------------
+
+15/29 Testing: reject_duplicate_batch
+15/29 Test: reject_duplicate_batch
+Command: "/usr/bin/c++" "-std=c++20" "-fsyntax-only" "-I/Users/joshareshua/Documents/projects/static-flow/include" "/Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/duplicate_batch.cpp"
+Directory: /Users/joshareshua/Documents/projects/static-flow/build-ubsan
+"reject_duplicate_batch" start time: Dec 27 20:10 AEDT
+Output:
+----------------------------------------------------------
+In file included from /Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/duplicate_batch.cpp:1:
+/Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue.hpp:64:19: error: static assertion failed due to requirement 'policy_traits<staticflow::batch<8>, staticflow::batch<16>>::batch_count <= 1': spsc_queue: duplicate batch policy
+   64 |     static_assert(traits::batch_count <= 1,
+      |                   ^~~~~~~~~~~~~~~~~~~~~~~~
+/Users/joshareshua/Documents/projects/static-flow/tests/compile_fail/duplicate_batch.cpp:3:74: note: in instantiation of template class 'staticflow::spsc_queue<int, staticflow::batch<8>, staticflow::batch<16>>' requested here
+    3 | staticflow::spsc_queue<int, staticflow::batch<8>, staticflow::batch<16>> queue;
+      |                                                                          ^
+/Users/joshareshua/Documents/projects/static-flow/include/staticflow/spsc_queue.hpp:64:39: note: expression evaluates to '2 <= 1'
+   64 |     static_assert(traits::batch_count <= 1,
+      |                   ~~~~~~~~~~~~~~~~~~~~^~~~
+1 error generated.
+<end of output>
+Test time =   1.17 sec
+----------------------------------------------------------
+Test Passed.
+"reject_duplicate_batch" end time: Dec 27 20:10 AEDT
+"reject_duplicate_batch" time elapsed: 00:00:01
+----------------------------------------------------------
+
+16/29 Testing: ring_buffer
+16/29 Test: ring_buffer
 Command: "/Users/joshareshua/Documents/projects/static-flow/build-ubsan/test_ring_buffer"
 Directory: /Users/joshareshua/Documents/projects/static-flow/build-ubsan
-"ring_buffer" start time: Dec 27 01:07 AEDT
+"ring_buffer" start time: Dec 27 20:10 AEDT
 Output:
 ----------------------------------------------------------
 all ring_buffer tests passed
 <end of output>
-Test time =   0.01 sec
+Test time =   0.19 sec
 ----------------------------------------------------------
 Test Passed.
-"ring_buffer" end time: Dec 27 01:07 AEDT
+"ring_buffer" end time: Dec 27 20:10 AEDT
 "ring_buffer" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-13/18 Testing: mutex_queue
-13/18 Test: mutex_queue
+17/29 Testing: mutex_queue
+17/29 Test: mutex_queue
 Command: "/Users/joshareshua/Documents/projects/static-flow/build-ubsan/test_mutex_queue"
 Directory: /Users/joshareshua/Documents/projects/static-flow/build-ubsan
-"mutex_queue" start time: Dec 27 01:07 AEDT
+"mutex_queue" start time: Dec 27 20:10 AEDT
 Output:
 ----------------------------------------------------------
-spsc storage 2 usable 1 transferred 1000000 in 3042 ms
-spsc storage 64 usable 63 transferred 1000000 in 342 ms
+spsc storage 2 usable 1 transferred 1000000 in 42562 ms
+spsc storage 64 usable 63 transferred 1000000 in 1082 ms
 all mutex_queue tests passed
 <end of output>
-Test time =   3.39 sec
+Test time =  43.73 sec
 ----------------------------------------------------------
 Test Passed.
-"mutex_queue" end time: Dec 27 01:07 AEDT
-"mutex_queue" time elapsed: 00:00:03
+"mutex_queue" end time: Dec 27 20:10 AEDT
+"mutex_queue" time elapsed: 00:00:43
 ----------------------------------------------------------
 
-14/18 Testing: spsc_queue_seq_cst
-14/18 Test: spsc_queue_seq_cst
+18/29 Testing: spsc_queue_seq_cst
+18/29 Test: spsc_queue_seq_cst
 Command: "/Users/joshareshua/Documents/projects/static-flow/build-ubsan/test_spsc_queue_seq_cst"
 Directory: /Users/joshareshua/Documents/projects/static-flow/build-ubsan
-"spsc_queue_seq_cst" start time: Dec 27 01:07 AEDT
+"spsc_queue_seq_cst" start time: Dec 27 20:10 AEDT
 Output:
 ----------------------------------------------------------
 atomic<size_t> is_always_lock_free=1 is_lock_free=1
-spsc seq_cst ints storage 2 usable 1 transferred 1000000 in 3256 ms
-spsc seq_cst ints storage 2 usable 1 transferred 1000000 in 3226 ms
-spsc seq_cst ints storage 2 usable 1 transferred 1000000 in 3213 ms
-spsc seq_cst ints storage 3 usable 2 transferred 1000000 in 2341 ms
-spsc seq_cst ints storage 5 usable 4 transferred 1000000 in 454 ms
-spsc seq_cst ints storage 64 usable 63 transferred 1000000 in 88 ms
-spsc seq_cst ints storage 1024 usable 1023 transferred 1000000 in 70 ms
-spsc seq_cst payload storage 64 transferred 1000000 in 86 ms
+spsc seq_cst ints storage 2 usable 1 transferred 1000000 in 50371 ms
+spsc seq_cst ints storage 2 usable 1 transferred 1000000 in 30358 ms
+spsc seq_cst ints storage 2 usable 1 transferred 1000000 in 12586 ms
+spsc seq_cst ints storage 3 usable 2 transferred 1000000 in 8840 ms
+spsc seq_cst ints storage 5 usable 4 transferred 1000000 in 1817 ms
+spsc seq_cst ints storage 64 usable 63 transferred 1000000 in 254 ms
+spsc seq_cst ints storage 1024 usable 1023 transferred 1000000 in 182 ms
+spsc seq_cst payload storage 64 transferred 1000000 in 229 ms
 spsc seq_cst strings transferred 100000
 all spsc_queue_seq_cst tests passed
 <end of output>
-Test time =  12.82 sec
+Test time = 104.91 sec
 ----------------------------------------------------------
 Test Passed.
-"spsc_queue_seq_cst" end time: Dec 27 01:08 AEDT
-"spsc_queue_seq_cst" time elapsed: 00:00:12
+"spsc_queue_seq_cst" end time: Dec 27 20:12 AEDT
+"spsc_queue_seq_cst" time elapsed: 00:01:44
 ----------------------------------------------------------
 
-15/18 Testing: spsc_queue_acq_rel
-15/18 Test: spsc_queue_acq_rel
+19/29 Testing: spsc_queue_acq_rel
+19/29 Test: spsc_queue_acq_rel
 Command: "/Users/joshareshua/Documents/projects/static-flow/build-ubsan/test_spsc_queue_acq_rel"
 Directory: /Users/joshareshua/Documents/projects/static-flow/build-ubsan
-"spsc_queue_acq_rel" start time: Dec 27 01:08 AEDT
+"spsc_queue_acq_rel" start time: Dec 27 20:12 AEDT
 Output:
 ----------------------------------------------------------
 atomic<size_t> is_always_lock_free=1 is_lock_free=1
-spsc acq_rel ints storage 2 usable 1 transferred 1000000 in 1130 ms
-spsc acq_rel ints storage 2 usable 1 transferred 1000000 in 1207 ms
-spsc acq_rel ints storage 2 usable 1 transferred 1000000 in 1167 ms
-spsc acq_rel ints storage 3 usable 2 transferred 1000000 in 565 ms
-spsc acq_rel ints storage 5 usable 4 transferred 1000000 in 290 ms
-spsc acq_rel ints storage 64 usable 63 transferred 1000000 in 142 ms
-spsc acq_rel ints storage 1024 usable 1023 transferred 1000000 in 95 ms
-spsc acq_rel payload storage 64 transferred 1000000 in 142 ms
+spsc acq_rel ints storage 2 usable 1 transferred 1000000 in 7402 ms
+spsc acq_rel ints storage 2 usable 1 transferred 1000000 in 7715 ms
+spsc acq_rel ints storage 2 usable 1 transferred 1000000 in 8212 ms
+spsc acq_rel ints storage 3 usable 2 transferred 1000000 in 3548 ms
+spsc acq_rel ints storage 5 usable 4 transferred 1000000 in 1613 ms
+spsc acq_rel ints storage 64 usable 63 transferred 1000000 in 226 ms
+spsc acq_rel ints storage 1024 usable 1023 transferred 1000000 in 194 ms
+spsc acq_rel payload storage 64 transferred 1000000 in 249 ms
 spsc acq_rel strings transferred 100000
 all spsc_queue_acq_rel tests passed
 <end of output>
-Test time =   4.85 sec
+Test time =  29.42 sec
 ----------------------------------------------------------
 Test Passed.
-"spsc_queue_acq_rel" end time: Dec 27 01:08 AEDT
-"spsc_queue_acq_rel" time elapsed: 00:00:04
+"spsc_queue_acq_rel" end time: Dec 27 20:13 AEDT
+"spsc_queue_acq_rel" time elapsed: 00:00:29
 ----------------------------------------------------------
 
-16/18 Testing: spsc_queue_padded
-16/18 Test: spsc_queue_padded
+20/29 Testing: spsc_queue_padded
+20/29 Test: spsc_queue_padded
 Command: "/Users/joshareshua/Documents/projects/static-flow/build-ubsan/test_spsc_queue_padded"
 Directory: /Users/joshareshua/Documents/projects/static-flow/build-ubsan
-"spsc_queue_padded" start time: Dec 27 01:08 AEDT
+"spsc_queue_padded" start time: Dec 27 20:13 AEDT
 Output:
 ----------------------------------------------------------
-padded layout alignof=128 sizeof=512 buffer=0 head=256 tail=384 head_addr=6127849216 tail_addr=6127849344 default_align=128 library_interference=64
+padded layout alignof=128 sizeof=512 buffer=0 head=256 tail=384 head_addr=6165991040 tail_addr=6165991168 default_align=128 library_interference=64
 all spsc_queue_padded tests passed
 <end of output>
-Test time =   3.67 sec
+Test time =  27.13 sec
 ----------------------------------------------------------
 Test Passed.
-"spsc_queue_padded" end time: Dec 27 01:08 AEDT
-"spsc_queue_padded" time elapsed: 00:00:03
+"spsc_queue_padded" end time: Dec 27 20:13 AEDT
+"spsc_queue_padded" time elapsed: 00:00:27
 ----------------------------------------------------------
 
-17/18 Testing: spsc_queue_cached
-17/18 Test: spsc_queue_cached
+21/29 Testing: spsc_queue_cached
+21/29 Test: spsc_queue_cached
 Command: "/Users/joshareshua/Documents/projects/static-flow/build-ubsan/test_spsc_queue_cached"
 Directory: /Users/joshareshua/Documents/projects/static-flow/build-ubsan
-"spsc_queue_cached" start time: Dec 27 01:08 AEDT
+"spsc_queue_cached" start time: Dec 27 20:13 AEDT
 Output:
 ----------------------------------------------------------
-cached layout alignof=128 sizeof=512 buffer=0 head=256 cached_tail=264 tail=384 cached_head=392 head_addr=6157029120 tail_addr=6157029248 consumer_state_size=128 producer_state_size=128 default_align=128 library_interference=64
+cached layout alignof=128 sizeof=512 buffer=0 head=256 cached_tail=264 tail=384 cached_head=392 head_addr=6101192320 tail_addr=6101192448 consumer_state_size=128 producer_state_size=128 default_align=128 library_interference=64
 all spsc_queue_cached tests passed
 <end of output>
-Test time =   3.74 sec
+Test time =  22.53 sec
 ----------------------------------------------------------
 Test Passed.
-"spsc_queue_cached" end time: Dec 27 01:08 AEDT
-"spsc_queue_cached" time elapsed: 00:00:03
+"spsc_queue_cached" end time: Dec 27 20:13 AEDT
+"spsc_queue_cached" time elapsed: 00:00:22
 ----------------------------------------------------------
 
-18/18 Testing: spsc_queue
-18/18 Test: spsc_queue
-Command: "/Users/joshareshua/Documents/projects/static-flow/build-ubsan/test_spsc_queue"
+22/29 Testing: spsc_queue_stage6
+22/29 Test: spsc_queue_stage6
+Command: "/Users/joshareshua/Documents/projects/static-flow/build-ubsan/test_spsc_queue_stage6"
 Directory: /Users/joshareshua/Documents/projects/static-flow/build-ubsan
-"spsc_queue" start time: Dec 27 01:08 AEDT
+"spsc_queue_stage6" start time: Dec 27 20:13 AEDT
 Output:
 ----------------------------------------------------------
 sizeof acq_rel=272 policy_acq=272 seq_cst=272 policy_seq=272 padded=512 policy_padded=512 cached=512 policy_cached=512 default=272
@@ -417,13 +526,392 @@ testing cached unpadded
 testing default
 policy padded layout buffer=0 head=256 tail=384 alignof=128
 policy cached layout buffer=0 head=256 cached_tail=264 tail=384 cached_head=392 alignof=128
+all spsc_queue_stage6 tests passed
+<end of output>
+Test time =   8.21 sec
+----------------------------------------------------------
+Test Passed.
+"spsc_queue_stage6" end time: Dec 27 20:13 AEDT
+"spsc_queue_stage6" time elapsed: 00:00:08
+----------------------------------------------------------
+
+23/29 Testing: spsc_queue_stage7
+23/29 Test: spsc_queue_stage7
+Command: "/Users/joshareshua/Documents/projects/static-flow/build-ubsan/test_spsc_queue_stage7"
+Directory: /Users/joshareshua/Documents/projects/static-flow/build-ubsan
+"spsc_queue_stage7" start time: Dec 27 20:13 AEDT
+Output:
+----------------------------------------------------------
+sizeof default=272 padded=512 cached=512 slot_stride=4
+all spsc_queue_stage7 tests passed
+<end of output>
+Test time =   2.25 sec
+----------------------------------------------------------
+Test Passed.
+"spsc_queue_stage7" end time: Dec 27 20:14 AEDT
+"spsc_queue_stage7" time elapsed: 00:00:02
+----------------------------------------------------------
+
+24/29 Testing: spsc_queue_stage8
+24/29 Test: spsc_queue_stage8
+Command: "/Users/joshareshua/Documents/projects/static-flow/build-ubsan/test_spsc_queue_stage8"
+Directory: /Users/joshareshua/Documents/projects/static-flow/build-ubsan
+"spsc_queue_stage8" start time: Dec 27 20:14 AEDT
+Output:
+----------------------------------------------------------
+sizeof default=272 padded=512 cached=512 slot_stride=4
+all spsc_queue_stage8 tests passed
+<end of output>
+Test time =   1.93 sec
+----------------------------------------------------------
+Test Passed.
+"spsc_queue_stage8" end time: Dec 27 20:14 AEDT
+"spsc_queue_stage8" time elapsed: 00:00:01
+----------------------------------------------------------
+
+25/29 Testing: spsc_queue
+25/29 Test: spsc_queue
+Command: "/Users/joshareshua/Documents/projects/static-flow/build-ubsan/test_spsc_queue"
+Directory: /Users/joshareshua/Documents/projects/static-flow/build-ubsan
+"spsc_queue" start time: Dec 27 20:14 AEDT
+Output:
+----------------------------------------------------------
+sizeof default=272 padded=512 cached=512 slot_stride=4
 all spsc_queue tests passed
 <end of output>
 Test time =   1.67 sec
 ----------------------------------------------------------
 Test Passed.
-"spsc_queue" end time: Dec 27 01:08 AEDT
+"spsc_queue" end time: Dec 27 20:14 AEDT
 "spsc_queue" time elapsed: 00:00:01
 ----------------------------------------------------------
 
-End testing: Dec 27 01:08 AEDT
+26/29 Testing: spsc_randomized
+26/29 Test: spsc_randomized
+Command: "/Users/joshareshua/Documents/projects/static-flow/build-ubsan/test_spsc_randomized"
+Directory: /Users/joshareshua/Documents/projects/static-flow/build-ubsan
+"spsc_randomized" start time: Dec 27 20:14 AEDT
+Output:
+----------------------------------------------------------
+randomized seed=12648430 storage=2 cached=0 padded=0 seq=0 batch=4 steps=400
+randomized seed=12648431 storage=3 cached=0 padded=0 seq=0 batch=4 steps=400
+randomized seed=12648432 storage=5 cached=0 padded=0 seq=0 batch=4 steps=800
+randomized seed=12648433 storage=8 cached=0 padded=0 seq=0 batch=4 steps=800
+randomized seed=12648440 storage=2 cached=1 padded=0 seq=0 batch=4 steps=400
+randomized seed=12648441 storage=3 cached=1 padded=0 seq=0 batch=4 steps=400
+randomized seed=12648442 storage=5 cached=1 padded=0 seq=0 batch=4 steps=800
+randomized seed=12648443 storage=8 cached=1 padded=0 seq=0 batch=4 steps=800
+randomized seed=12648450 storage=2 cached=0 padded=1 seq=0 batch=4 steps=400
+randomized seed=12648451 storage=3 cached=0 padded=1 seq=0 batch=4 steps=400
+randomized seed=12648452 storage=5 cached=0 padded=1 seq=0 batch=4 steps=800
+randomized seed=12648453 storage=8 cached=0 padded=1 seq=0 batch=4 steps=800
+randomized seed=12648460 storage=2 cached=1 padded=1 seq=0 batch=4 steps=400
+randomized seed=12648461 storage=3 cached=1 padded=1 seq=0 batch=4 steps=400
+randomized seed=12648462 storage=5 cached=1 padded=1 seq=0 batch=4 steps=800
+randomized seed=12648463 storage=8 cached=1 padded=1 seq=0 batch=4 steps=800
+randomized seed=12648470 storage=2 cached=0 padded=0 seq=1 batch=4 steps=400
+randomized seed=12648471 storage=3 cached=0 padded=0 seq=1 batch=4 steps=400
+randomized seed=12648472 storage=5 cached=0 padded=0 seq=1 batch=4 steps=800
+randomized seed=12648473 storage=8 cached=0 padded=0 seq=1 batch=4 steps=800
+randomized seed=12648480 storage=2 cached=1 padded=0 seq=1 batch=4 steps=400
+randomized seed=12648481 storage=3 cached=1 padded=0 seq=1 batch=4 steps=400
+randomized seed=12648482 storage=5 cached=1 padded=0 seq=1 batch=4 steps=800
+randomized seed=12648483 storage=8 cached=1 padded=0 seq=1 batch=4 steps=800
+randomized seed=12648490 storage=2 cached=0 padded=1 seq=1 batch=4 steps=400
+randomized seed=12648491 storage=3 cached=0 padded=1 seq=1 batch=4 steps=400
+randomized seed=12648492 storage=5 cached=0 padded=1 seq=1 batch=4 steps=800
+randomized seed=12648493 storage=8 cached=0 padded=1 seq=1 batch=4 steps=800
+randomized seed=12648500 storage=2 cached=1 padded=1 seq=1 batch=4 steps=400
+randomized seed=12648501 storage=3 cached=1 padded=1 seq=1 batch=4 steps=400
+randomized seed=12648502 storage=5 cached=1 padded=1 seq=1 batch=4 steps=800
+randomized seed=12648503 storage=8 cached=1 padded=1 seq=1 batch=4 steps=800
+randomized seed=12648530 storage=2 cached=0 padded=0 seq=0 batch=32 steps=400
+randomized seed=12648531 storage=3 cached=0 padded=0 seq=0 batch=32 steps=400
+randomized seed=12648532 storage=5 cached=0 padded=0 seq=0 batch=32 steps=800
+randomized seed=12648533 storage=8 cached=0 padded=0 seq=0 batch=32 steps=800
+randomized seed=12648540 storage=2 cached=1 padded=0 seq=0 batch=32 steps=400
+randomized seed=12648541 storage=3 cached=1 padded=0 seq=0 batch=32 steps=400
+randomized seed=12648542 storage=5 cached=1 padded=0 seq=0 batch=32 steps=800
+randomized seed=12648543 storage=8 cached=1 padded=0 seq=0 batch=32 steps=800
+randomized seed=12648550 storage=2 cached=0 padded=1 seq=0 batch=32 steps=400
+randomized seed=12648551 storage=3 cached=0 padded=1 seq=0 batch=32 steps=400
+randomized seed=12648552 storage=5 cached=0 padded=1 seq=0 batch=32 steps=800
+randomized seed=12648553 storage=8 cached=0 padded=1 seq=0 batch=32 steps=800
+randomized seed=12648560 storage=2 cached=1 padded=1 seq=0 batch=32 steps=400
+randomized seed=12648561 storage=3 cached=1 padded=1 seq=0 batch=32 steps=400
+randomized seed=12648562 storage=5 cached=1 padded=1 seq=0 batch=32 steps=800
+randomized seed=12648563 storage=8 cached=1 padded=1 seq=0 batch=32 steps=800
+randomized seed=12648570 storage=2 cached=0 padded=0 seq=1 batch=32 steps=400
+randomized seed=12648571 storage=3 cached=0 padded=0 seq=1 batch=32 steps=400
+randomized seed=12648572 storage=5 cached=0 padded=0 seq=1 batch=32 steps=800
+randomized seed=12648573 storage=8 cached=0 padded=0 seq=1 batch=32 steps=800
+randomized seed=12648580 storage=2 cached=1 padded=0 seq=1 batch=32 steps=400
+randomized seed=12648581 storage=3 cached=1 padded=0 seq=1 batch=32 steps=400
+randomized seed=12648582 storage=5 cached=1 padded=0 seq=1 batch=32 steps=800
+randomized seed=12648583 storage=8 cached=1 padded=0 seq=1 batch=32 steps=800
+randomized seed=12648590 storage=2 cached=0 padded=1 seq=1 batch=32 steps=400
+randomized seed=12648591 storage=3 cached=0 padded=1 seq=1 batch=32 steps=400
+randomized seed=12648592 storage=5 cached=0 padded=1 seq=1 batch=32 steps=800
+randomized seed=12648593 storage=8 cached=0 padded=1 seq=1 batch=32 steps=800
+randomized seed=12648600 storage=2 cached=1 padded=1 seq=1 batch=32 steps=400
+randomized seed=12648601 storage=3 cached=1 padded=1 seq=1 batch=32 steps=400
+randomized seed=12648602 storage=5 cached=1 padded=1 seq=1 batch=32 steps=800
+randomized seed=12648603 storage=8 cached=1 padded=1 seq=1 batch=32 steps=800
+lifetime seed=12648630 steps=2000
+exception seed=12648730 steps=800
+all randomized differential tests passed
+<end of output>
+Test time =   0.26 sec
+----------------------------------------------------------
+Test Passed.
+"spsc_randomized" end time: Dec 27 20:14 AEDT
+"spsc_randomized" time elapsed: 00:00:00
+----------------------------------------------------------
+
+27/29 Testing: spsc_stress
+27/29 Test: spsc_stress
+Command: "/Users/joshareshua/Documents/projects/static-flow/build-ubsan/test_spsc_stress"
+Directory: /Users/joshareshua/Documents/projects/static-flow/build-ubsan
+"spsc_stress" start time: Dec 27 20:14 AEDT
+Output:
+----------------------------------------------------------
+stress single-element 2000000 passed
+stress batch 2000000 passed
+stress mixed 1000000 passed
+stress random yields 500000 passed
+stress speed asymmetry passed
+stress correlated payload 1000000 passed
+stress move-only 500000 passed
+stress rebuild passed
+all concurrent stress tests passed
+<end of output>
+Test time =   6.98 sec
+----------------------------------------------------------
+Test Passed.
+"spsc_stress" end time: Dec 27 20:14 AEDT
+"spsc_stress" time elapsed: 00:00:06
+----------------------------------------------------------
+
+28/29 Testing: spsc_litmus
+28/29 Test: spsc_litmus
+Command: "/Users/joshareshua/Documents/projects/static-flow/build-ubsan/test_spsc_litmus"
+Directory: /Users/joshareshua/Documents/projects/static-flow/build-ubsan
+"spsc_litmus" start time: Dec 27 20:14 AEDT
+Output:
+----------------------------------------------------------
+litmus iterations=200000
+relaxed publication stale observations=0
+release/acquire publication stale observations=0
+relaxed reclamation stale observations=0
+release/acquire reclamation stale observations=0
+hardware litmus completed; absence of a weak outcome is not a proof
+all litmus checks passed
+<end of output>
+Test time =   0.69 sec
+----------------------------------------------------------
+Test Passed.
+"spsc_litmus" end time: Dec 27 20:14 AEDT
+"spsc_litmus" time elapsed: 00:00:00
+----------------------------------------------------------
+
+29/29 Testing: relacy_spsc_model
+29/29 Test: relacy_spsc_model
+Command: "/Users/joshareshua/Documents/projects/static-flow/build-ubsan/test_relacy_spsc_model"
+Directory: /Users/joshareshua/Documents/projects/static-flow/build-ubsan
+"relacy_spsc_model" start time: Dec 27 20:14 AEDT
+Output:
+----------------------------------------------------------
+N12_GLOBAL__N_114SingleTransferILb0ELb1ELb1EEE
+iterations: 4018
+total time: 70
+throughput: 57400
+
+relacy full search passed
+N12_GLOBAL__N_114SingleTransferILb1ELb1ELb1EEE
+iterations: 909
+total time: 20
+throughput: 45450
+
+relacy full search passed
+N12_GLOBAL__N_18SpscWrapILb0EEE
+65% (65536/100000)
+iterations: 100000
+total time: 4020
+throughput: 24875
+
+relacy random search 100000 passed
+N12_GLOBAL__N_18SpscWrapILb1EEE
+65% (65536/100000)
+iterations: 100000
+total time: 2120
+throughput: 47169
+
+relacy random search 100000 passed
+N12_GLOBAL__N_112BatchPublishILb0EEE
+65% (65536/100000)
+iterations: 100000
+total time: 2650
+throughput: 37735
+
+relacy random search 100000 passed
+N12_GLOBAL__N_112BatchPublishILb1EEE
+65% (65536/100000)
+iterations: 100000
+total time: 1920
+throughput: 52083
+
+relacy random search 100000 passed
+N12_GLOBAL__N_112ReclaimReuseILb1EEE
+65% (65536/100000)
+iterations: 100000
+total time: 5450
+throughput: 18348
+
+relacy random search 100000 passed
+N12_GLOBAL__N_113ReclaimLitmusILb1ELb1EEE
+iterations: 9
+total time: 10
+throughput: 900
+
+relacy full search passed
+N12_GLOBAL__N_114SingleTransferILb0ELb0ELb1EEE
+DATA RACE (data race detected)
+iteration: 1
+
+execution history (23):
+[0] 0: [CTOR BEGIN], in fiber_proc_impl, /Users/joshareshua/Documents/projects/static-flow/third_party/relacy/context.hpp(457)
+[1] 0: [CTOR END], in fiber_proc_impl, /Users/joshareshua/Documents/projects/static-flow/third_party/relacy/context.hpp(457)
+[2] 0: [BEFORE BEGIN], in fiber_proc_impl, /Users/joshareshua/Documents/projects/static-flow/third_party/relacy/context.hpp(457)
+[3] 0: <0x7fc9c4004080> atomic store, value=0, (prev value=0), order=relaxed, in void (anonymous namespace)::ReducedQueue<false, false, true>::init() [Cached = false, PublishRelease = false, ReclaimRelease = true], /Users/joshareshua/Documents/projects/static-flow/tests/relacy_spsc_model.cpp(19)
+[4] 0: <0x7fc9c40040b8> atomic store, value=0, (prev value=0), order=relaxed, in void (anonymous namespace)::ReducedQueue<false, false, true>::init() [Cached = false, PublishRelease = false, ReclaimRelease = true], /Users/joshareshua/Documents/projects/static-flow/tests/relacy_spsc_model.cpp(20)
+[5] 0: <0x7fc9c4004100> store, value=0, in init, /Users/joshareshua/Documents/projects/static-flow/tests/relacy_spsc_model.cpp(24)
+[6] 0: <0x7fc9c4004118> store, value=0, in init, /Users/joshareshua/Documents/projects/static-flow/tests/relacy_spsc_model.cpp(24)
+[7] 0: <0x7fc9c4004130> store, value=0, in init, /Users/joshareshua/Documents/projects/static-flow/tests/relacy_spsc_model.cpp(24)
+[8] 0: <0x7fc9c4004148> store, value=0, in init, /Users/joshareshua/Documents/projects/static-flow/tests/relacy_spsc_model.cpp(24)
+[9] 0: [BEFORE END], in fiber_proc_impl, /Users/joshareshua/Documents/projects/static-flow/third_party/relacy/context.hpp(457)
+[10] 0: <0x7fc9c40040b8> atomic load, value=0, order=relaxed, in bool (anonymous namespace)::ReducedQueue<false, false, true>::try_push(int) [Cached = false, PublishRelease = false, ReclaimRelease = true], /Users/joshareshua/Documents/projects/static-flow/tests/relacy_spsc_model.cpp(29)
+[11] 0: <0x7fc9c4004080> atomic load, value=0, order=acquire, in bool (anonymous namespace)::ReducedQueue<false, false, true>::try_push(int) [Cached = false, PublishRelease = false, ReclaimRelease = true], /Users/joshareshua/Documents/projects/static-flow/tests/relacy_spsc_model.cpp(40)
+[12] 0: <0x7fc9c4004100> store, value=11, in try_push, /Users/joshareshua/Documents/projects/static-flow/tests/relacy_spsc_model.cpp(45)
+[13] 0: <0x7fc9c40040b8> atomic store, value=1, (prev value=0), order=relaxed, in bool (anonymous namespace)::ReducedQueue<false, false, true>::try_push(int) [Cached = false, PublishRelease = false, ReclaimRelease = true], /Users/joshareshua/Documents/projects/static-flow/tests/relacy_spsc_model.cpp(46)
+[14] 0: <0x7fc9c40040b8> atomic load, value=1, order=relaxed, in bool (anonymous namespace)::ReducedQueue<false, false, true>::try_push(int) [Cached = false, PublishRelease = false, ReclaimRelease = true], /Users/joshareshua/Documents/projects/static-flow/tests/relacy_spsc_model.cpp(29)
+[15] 0: <0x7fc9c4004080> atomic load, value=0, order=acquire, in bool (anonymous namespace)::ReducedQueue<false, false, true>::try_push(int) [Cached = false, PublishRelease = false, ReclaimRelease = true], /Users/joshareshua/Documents/projects/static-flow/tests/relacy_spsc_model.cpp(40)
+[16] 0: <0x7fc9c4004118> store, value=22, in try_push, /Users/joshareshua/Documents/projects/static-flow/tests/relacy_spsc_model.cpp(45)
+[17] 0: <0x7fc9c40040b8> atomic store, value=2, (prev value=1), order=relaxed, in bool (anonymous namespace)::ReducedQueue<false, false, true>::try_push(int) [Cached = false, PublishRelease = false, ReclaimRelease = true], /Users/joshareshua/Documents/projects/static-flow/tests/relacy_spsc_model.cpp(46)
+[18] 0: [THREAD FINISHED], in fiber_proc_impl, /Users/joshareshua/Documents/projects/static-flow/third_party/relacy/context.hpp(457)
+[19] 1: <0x7fc9c4004080> atomic load, value=0, order=relaxed, in bool (anonymous namespace)::ReducedQueue<false, false, true>::try_pop(int &) [Cached = false, PublishRelease = false, ReclaimRelease = true], /Users/joshareshua/Documents/projects/static-flow/tests/relacy_spsc_model.cpp(53)
+[20] 1: <0x7fc9c40040b8> atomic load, value=2, order=relaxed, in bool (anonymous namespace)::ReducedQueue<false, false, true>::try_pop(int &) [Cached = false, PublishRelease = false, ReclaimRelease = true], /Users/joshareshua/Documents/projects/static-flow/tests/relacy_spsc_model.cpp(63)
+[21] 1: <0x7fc9c4004100> load, value=0, in try_pop, /Users/joshareshua/Documents/projects/static-flow/tests/relacy_spsc_model.cpp(68)
+[22] 1: DATA RACE (data race detected), in try_pop, /Users/joshareshua/Documents/projects/static-flow/tests/relacy_spsc_model.cpp(68)
+
+thread 0:
+[0] 0: [CTOR BEGIN], in fiber_proc_impl, /Users/joshareshua/Documents/projects/static-flow/third_party/relacy/context.hpp(457)
+[1] 0: [CTOR END], in fiber_proc_impl, /Users/joshareshua/Documents/projects/static-flow/third_party/relacy/context.hpp(457)
+[2] 0: [BEFORE BEGIN], in fiber_proc_impl, /Users/joshareshua/Documents/projects/static-flow/third_party/relacy/context.hpp(457)
+[3] 0: <0x7fc9c4004080> atomic store, value=0, (prev value=0), order=relaxed, in void (anonymous namespace)::ReducedQueue<false, false, true>::init() [Cached = false, PublishRelease = false, ReclaimRelease = true], /Users/joshareshua/Documents/projects/static-flow/tests/relacy_spsc_model.cpp(19)
+[4] 0: <0x7fc9c40040b8> atomic store, value=0, (prev value=0), order=relaxed, in void (anonymous namespace)::ReducedQueue<false, false, true>::init() [Cached = false, PublishRelease = false, ReclaimRelease = true], /Users/joshareshua/Documents/projects/static-flow/tests/relacy_spsc_model.cpp(20)
+[5] 0: <0x7fc9c4004100> store, value=0, in init, /Users/joshareshua/Documents/projects/static-flow/tests/relacy_spsc_model.cpp(24)
+[6] 0: <0x7fc9c4004118> store, value=0, in init, /Users/joshareshua/Documents/projects/static-flow/tests/relacy_spsc_model.cpp(24)
+[7] 0: <0x7fc9c4004130> store, value=0, in init, /Users/joshareshua/Documents/projects/static-flow/tests/relacy_spsc_model.cpp(24)
+[8] 0: <0x7fc9c4004148> store, value=0, in init, /Users/joshareshua/Documents/projects/static-flow/tests/relacy_spsc_model.cpp(24)
+[9] 0: [BEFORE END], in fiber_proc_impl, /Users/joshareshua/Documents/projects/static-flow/third_party/relacy/context.hpp(457)
+[10] 0: <0x7fc9c40040b8> atomic load, value=0, order=relaxed, in bool (anonymous namespace)::ReducedQueue<false, false, true>::try_push(int) [Cached = false, PublishRelease = false, ReclaimRelease = true], /Users/joshareshua/Documents/projects/static-flow/tests/relacy_spsc_model.cpp(29)
+[11] 0: <0x7fc9c4004080> atomic load, value=0, order=acquire, in bool (anonymous namespace)::ReducedQueue<false, false, true>::try_push(int) [Cached = false, PublishRelease = false, ReclaimRelease = true], /Users/joshareshua/Documents/projects/static-flow/tests/relacy_spsc_model.cpp(40)
+[12] 0: <0x7fc9c4004100> store, value=11, in try_push, /Users/joshareshua/Documents/projects/static-flow/tests/relacy_spsc_model.cpp(45)
+[13] 0: <0x7fc9c40040b8> atomic store, value=1, (prev value=0), order=relaxed, in bool (anonymous namespace)::ReducedQueue<false, false, true>::try_push(int) [Cached = false, PublishRelease = false, ReclaimRelease = true], /Users/joshareshua/Documents/projects/static-flow/tests/relacy_spsc_model.cpp(46)
+[14] 0: <0x7fc9c40040b8> atomic load, value=1, order=relaxed, in bool (anonymous namespace)::ReducedQueue<false, false, true>::try_push(int) [Cached = false, PublishRelease = false, ReclaimRelease = true], /Users/joshareshua/Documents/projects/static-flow/tests/relacy_spsc_model.cpp(29)
+[15] 0: <0x7fc9c4004080> atomic load, value=0, order=acquire, in bool (anonymous namespace)::ReducedQueue<false, false, true>::try_push(int) [Cached = false, PublishRelease = false, ReclaimRelease = true], /Users/joshareshua/Documents/projects/static-flow/tests/relacy_spsc_model.cpp(40)
+[16] 0: <0x7fc9c4004118> store, value=22, in try_push, /Users/joshareshua/Documents/projects/static-flow/tests/relacy_spsc_model.cpp(45)
+[17] 0: <0x7fc9c40040b8> atomic store, value=2, (prev value=1), order=relaxed, in bool (anonymous namespace)::ReducedQueue<false, false, true>::try_push(int) [Cached = false, PublishRelease = false, ReclaimRelease = true], /Users/joshareshua/Documents/projects/static-flow/tests/relacy_spsc_model.cpp(46)
+[18] 0: [THREAD FINISHED], in fiber_proc_impl, /Users/joshareshua/Documents/projects/static-flow/third_party/relacy/context.hpp(457)
+
+thread 1:
+[19] 1: <0x7fc9c4004080> atomic load, value=0, order=relaxed, in bool (anonymous namespace)::ReducedQueue<false, false, true>::try_pop(int &) [Cached = false, PublishRelease = false, ReclaimRelease = true], /Users/joshareshua/Documents/projects/static-flow/tests/relacy_spsc_model.cpp(53)
+[20] 1: <0x7fc9c40040b8> atomic load, value=2, order=relaxed, in bool (anonymous namespace)::ReducedQueue<false, false, true>::try_pop(int &) [Cached = false, PublishRelease = false, ReclaimRelease = true], /Users/joshareshua/Documents/projects/static-flow/tests/relacy_spsc_model.cpp(63)
+[21] 1: <0x7fc9c4004100> load, value=0, in try_pop, /Users/joshareshua/Documents/projects/static-flow/tests/relacy_spsc_model.cpp(68)
+[22] 1: DATA RACE (data race detected), in try_pop, /Users/joshareshua/Documents/projects/static-flow/tests/relacy_spsc_model.cpp(68)
+
+relacy full search failed
+N12_GLOBAL__N_113ReclaimLitmusILb0ELb1EEE
+DATA RACE (data race detected)
+iteration: 1
+
+execution history (12):
+[0] 0: [CTOR BEGIN], in fiber_proc_impl, /Users/joshareshua/Documents/projects/static-flow/third_party/relacy/context.hpp(457)
+[1] 0: [CTOR END], in fiber_proc_impl, /Users/joshareshua/Documents/projects/static-flow/third_party/relacy/context.hpp(457)
+[2] 0: [BEFORE BEGIN], in fiber_proc_impl, /Users/joshareshua/Documents/projects/static-flow/third_party/relacy/context.hpp(457)
+[3] 0: <0x7fca13706010> store, value=1, in before, /Users/joshareshua/Documents/projects/static-flow/tests/relacy_spsc_model.cpp(315)
+[4] 0: <0x7fca13706028> atomic store, value=0, (prev value=0), order=relaxed, in void (anonymous namespace)::ReclaimLitmus<false, true>::before() [ReleaseReclaim = false, AcquireObserve = true], /Users/joshareshua/Documents/projects/static-flow/tests/relacy_spsc_model.cpp(316)
+[5] 0: [BEFORE END], in fiber_proc_impl, /Users/joshareshua/Documents/projects/static-flow/third_party/relacy/context.hpp(457)
+[6] 0: <0x7fca13706010> load, value=1, in thread, /Users/joshareshua/Documents/projects/static-flow/tests/relacy_spsc_model.cpp(321)
+[7] 0: <0x7fca13706028> atomic store, value=1, (prev value=0), order=relaxed, in void (anonymous namespace)::ReclaimLitmus<false, true>::thread(unsigned int) [ReleaseReclaim = false, AcquireObserve = true], /Users/joshareshua/Documents/projects/static-flow/tests/relacy_spsc_model.cpp(322)
+[8] 0: [THREAD FINISHED], in fiber_proc_impl, /Users/joshareshua/Documents/projects/static-flow/third_party/relacy/context.hpp(457)
+[9] 1: <0x7fca13706028> atomic load, value=1, order=acquire, in void (anonymous namespace)::ReclaimLitmus<false, true>::thread(unsigned int) [ReleaseReclaim = false, AcquireObserve = true], /Users/joshareshua/Documents/projects/static-flow/tests/relacy_spsc_model.cpp(325)
+[10] 1: <0x7fca13706010> store, value=0, in thread, /Users/joshareshua/Documents/projects/static-flow/tests/relacy_spsc_model.cpp(328)
+[11] 1: DATA RACE (data race detected), in thread, /Users/joshareshua/Documents/projects/static-flow/tests/relacy_spsc_model.cpp(328)
+
+thread 0:
+[0] 0: [CTOR BEGIN], in fiber_proc_impl, /Users/joshareshua/Documents/projects/static-flow/third_party/relacy/context.hpp(457)
+[1] 0: [CTOR END], in fiber_proc_impl, /Users/joshareshua/Documents/projects/static-flow/third_party/relacy/context.hpp(457)
+[2] 0: [BEFORE BEGIN], in fiber_proc_impl, /Users/joshareshua/Documents/projects/static-flow/third_party/relacy/context.hpp(457)
+[3] 0: <0x7fca13706010> store, value=1, in before, /Users/joshareshua/Documents/projects/static-flow/tests/relacy_spsc_model.cpp(315)
+[4] 0: <0x7fca13706028> atomic store, value=0, (prev value=0), order=relaxed, in void (anonymous namespace)::ReclaimLitmus<false, true>::before() [ReleaseReclaim = false, AcquireObserve = true], /Users/joshareshua/Documents/projects/static-flow/tests/relacy_spsc_model.cpp(316)
+[5] 0: [BEFORE END], in fiber_proc_impl, /Users/joshareshua/Documents/projects/static-flow/third_party/relacy/context.hpp(457)
+[6] 0: <0x7fca13706010> load, value=1, in thread, /Users/joshareshua/Documents/projects/static-flow/tests/relacy_spsc_model.cpp(321)
+[7] 0: <0x7fca13706028> atomic store, value=1, (prev value=0), order=relaxed, in void (anonymous namespace)::ReclaimLitmus<false, true>::thread(unsigned int) [ReleaseReclaim = false, AcquireObserve = true], /Users/joshareshua/Documents/projects/static-flow/tests/relacy_spsc_model.cpp(322)
+[8] 0: [THREAD FINISHED], in fiber_proc_impl, /Users/joshareshua/Documents/projects/static-flow/third_party/relacy/context.hpp(457)
+
+thread 1:
+[9] 1: <0x7fca13706028> atomic load, value=1, order=acquire, in void (anonymous namespace)::ReclaimLitmus<false, true>::thread(unsigned int) [ReleaseReclaim = false, AcquireObserve = true], /Users/joshareshua/Documents/projects/static-flow/tests/relacy_spsc_model.cpp(325)
+[10] 1: <0x7fca13706010> store, value=0, in thread, /Users/joshareshua/Documents/projects/static-flow/tests/relacy_spsc_model.cpp(328)
+[11] 1: DATA RACE (data race detected), in thread, /Users/joshareshua/Documents/projects/static-flow/tests/relacy_spsc_model.cpp(328)
+
+relacy full search failed
+N12_GLOBAL__N_118MessagePassingWeakE
+DATA RACE (data race detected)
+iteration: 1
+
+execution history (12):
+[0] 0: [CTOR BEGIN], in fiber_proc_impl, /Users/joshareshua/Documents/projects/static-flow/third_party/relacy/context.hpp(457)
+[1] 0: [CTOR END], in fiber_proc_impl, /Users/joshareshua/Documents/projects/static-flow/third_party/relacy/context.hpp(457)
+[2] 0: [BEFORE BEGIN], in fiber_proc_impl, /Users/joshareshua/Documents/projects/static-flow/third_party/relacy/context.hpp(457)
+[3] 0: <0x7fca14104340> store, value=0, in before, /Users/joshareshua/Documents/projects/static-flow/tests/relacy_spsc_model.cpp(338)
+[4] 0: <0x7fca14104358> atomic store, value=0, (prev value=0), order=relaxed, in void (anonymous namespace)::MessagePassingWeak::before(), /Users/joshareshua/Documents/projects/static-flow/tests/relacy_spsc_model.cpp(339)
+[5] 0: [BEFORE END], in fiber_proc_impl, /Users/joshareshua/Documents/projects/static-flow/third_party/relacy/context.hpp(457)
+[6] 0: <0x7fca14104340> store, value=1, in thread, /Users/joshareshua/Documents/projects/static-flow/tests/relacy_spsc_model.cpp(344)
+[7] 0: <0x7fca14104358> atomic store, value=1, (prev value=0), order=relaxed, in void (anonymous namespace)::MessagePassingWeak::thread(unsigned int), /Users/joshareshua/Documents/projects/static-flow/tests/relacy_spsc_model.cpp(345)
+[8] 0: [THREAD FINISHED], in fiber_proc_impl, /Users/joshareshua/Documents/projects/static-flow/third_party/relacy/context.hpp(457)
+[9] 1: <0x7fca14104358> atomic load, value=1, order=relaxed, in void (anonymous namespace)::MessagePassingWeak::thread(unsigned int), /Users/joshareshua/Documents/projects/static-flow/tests/relacy_spsc_model.cpp(346)
+[10] 1: <0x7fca14104340> load, value=0, in thread, /Users/joshareshua/Documents/projects/static-flow/tests/relacy_spsc_model.cpp(347)
+[11] 1: DATA RACE (data race detected), in thread, /Users/joshareshua/Documents/projects/static-flow/tests/relacy_spsc_model.cpp(347)
+
+thread 0:
+[0] 0: [CTOR BEGIN], in fiber_proc_impl, /Users/joshareshua/Documents/projects/static-flow/third_party/relacy/context.hpp(457)
+[1] 0: [CTOR END], in fiber_proc_impl, /Users/joshareshua/Documents/projects/static-flow/third_party/relacy/context.hpp(457)
+[2] 0: [BEFORE BEGIN], in fiber_proc_impl, /Users/joshareshua/Documents/projects/static-flow/third_party/relacy/context.hpp(457)
+[3] 0: <0x7fca14104340> store, value=0, in before, /Users/joshareshua/Documents/projects/static-flow/tests/relacy_spsc_model.cpp(338)
+[4] 0: <0x7fca14104358> atomic store, value=0, (prev value=0), order=relaxed, in void (anonymous namespace)::MessagePassingWeak::before(), /Users/joshareshua/Documents/projects/static-flow/tests/relacy_spsc_model.cpp(339)
+[5] 0: [BEFORE END], in fiber_proc_impl, /Users/joshareshua/Documents/projects/static-flow/third_party/relacy/context.hpp(457)
+[6] 0: <0x7fca14104340> store, value=1, in thread, /Users/joshareshua/Documents/projects/static-flow/tests/relacy_spsc_model.cpp(344)
+[7] 0: <0x7fca14104358> atomic store, value=1, (prev value=0), order=relaxed, in void (anonymous namespace)::MessagePassingWeak::thread(unsigned int), /Users/joshareshua/Documents/projects/static-flow/tests/relacy_spsc_model.cpp(345)
+[8] 0: [THREAD FINISHED], in fiber_proc_impl, /Users/joshareshua/Documents/projects/static-flow/third_party/relacy/context.hpp(457)
+
+thread 1:
+[9] 1: <0x7fca14104358> atomic load, value=1, order=relaxed, in void (anonymous namespace)::MessagePassingWeak::thread(unsigned int), /Users/joshareshua/Documents/projects/static-flow/tests/relacy_spsc_model.cpp(346)
+[10] 1: <0x7fca14104340> load, value=0, in thread, /Users/joshareshua/Documents/projects/static-flow/tests/relacy_spsc_model.cpp(347)
+[11] 1: DATA RACE (data race detected), in thread, /Users/joshareshua/Documents/projects/static-flow/tests/relacy_spsc_model.cpp(347)
+
+relacy full search failed
+negative relaxed publication detected=1
+negative relaxed reclamation detected=1
+negative relaxed message-passing detected=1
+Relacy verified bounded reduced models only
+all Relacy model checks passed
+<end of output>
+Test time =  17.30 sec
+----------------------------------------------------------
+Test Passed.
+"relacy_spsc_model" end time: Dec 27 20:14 AEDT
+"relacy_spsc_model" time elapsed: 00:00:17
+----------------------------------------------------------
+
+End testing: Dec 27 20:14 AEDT

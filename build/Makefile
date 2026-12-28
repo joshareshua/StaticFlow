@@ -205,6 +205,45 @@ test_spsc_queue_cached/fast:
 .PHONY : test_spsc_queue_cached/fast
 
 #=============================================================================
+# Target rules for targets named test_spsc_queue_stage6
+
+# Build rule for target.
+test_spsc_queue_stage6: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_spsc_queue_stage6
+.PHONY : test_spsc_queue_stage6
+
+# fast build rule for target.
+test_spsc_queue_stage6/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_queue_stage6.dir/build.make CMakeFiles/test_spsc_queue_stage6.dir/build
+.PHONY : test_spsc_queue_stage6/fast
+
+#=============================================================================
+# Target rules for targets named test_spsc_queue_stage7
+
+# Build rule for target.
+test_spsc_queue_stage7: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_spsc_queue_stage7
+.PHONY : test_spsc_queue_stage7
+
+# fast build rule for target.
+test_spsc_queue_stage7/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_queue_stage7.dir/build.make CMakeFiles/test_spsc_queue_stage7.dir/build
+.PHONY : test_spsc_queue_stage7/fast
+
+#=============================================================================
+# Target rules for targets named test_spsc_queue_stage8
+
+# Build rule for target.
+test_spsc_queue_stage8: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_spsc_queue_stage8
+.PHONY : test_spsc_queue_stage8
+
+# fast build rule for target.
+test_spsc_queue_stage8/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_queue_stage8.dir/build.make CMakeFiles/test_spsc_queue_stage8.dir/build
+.PHONY : test_spsc_queue_stage8/fast
+
+#=============================================================================
 # Target rules for targets named test_spsc_queue
 
 # Build rule for target.
@@ -216,6 +255,82 @@ test_spsc_queue: cmake_check_build_system
 test_spsc_queue/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_queue.dir/build.make CMakeFiles/test_spsc_queue.dir/build
 .PHONY : test_spsc_queue/fast
+
+#=============================================================================
+# Target rules for targets named test_spsc_randomized
+
+# Build rule for target.
+test_spsc_randomized: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_spsc_randomized
+.PHONY : test_spsc_randomized
+
+# fast build rule for target.
+test_spsc_randomized/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_randomized.dir/build.make CMakeFiles/test_spsc_randomized.dir/build
+.PHONY : test_spsc_randomized/fast
+
+#=============================================================================
+# Target rules for targets named test_spsc_stress
+
+# Build rule for target.
+test_spsc_stress: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_spsc_stress
+.PHONY : test_spsc_stress
+
+# fast build rule for target.
+test_spsc_stress/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_stress.dir/build.make CMakeFiles/test_spsc_stress.dir/build
+.PHONY : test_spsc_stress/fast
+
+#=============================================================================
+# Target rules for targets named test_spsc_litmus
+
+# Build rule for target.
+test_spsc_litmus: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_spsc_litmus
+.PHONY : test_spsc_litmus
+
+# fast build rule for target.
+test_spsc_litmus/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_litmus.dir/build.make CMakeFiles/test_spsc_litmus.dir/build
+.PHONY : test_spsc_litmus/fast
+
+#=============================================================================
+# Target rules for targets named test_relacy_spsc_model
+
+# Build rule for target.
+test_relacy_spsc_model: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_relacy_spsc_model
+.PHONY : test_relacy_spsc_model
+
+# fast build rule for target.
+test_relacy_spsc_model/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_relacy_spsc_model.dir/build.make CMakeFiles/test_relacy_spsc_model.dir/build
+.PHONY : test_relacy_spsc_model/fast
+
+tests/relacy_spsc_model.o: tests/relacy_spsc_model.cpp.o
+.PHONY : tests/relacy_spsc_model.o
+
+# target to build an object file
+tests/relacy_spsc_model.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_relacy_spsc_model.dir/build.make CMakeFiles/test_relacy_spsc_model.dir/tests/relacy_spsc_model.cpp.o
+.PHONY : tests/relacy_spsc_model.cpp.o
+
+tests/relacy_spsc_model.i: tests/relacy_spsc_model.cpp.i
+.PHONY : tests/relacy_spsc_model.i
+
+# target to preprocess a source file
+tests/relacy_spsc_model.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_relacy_spsc_model.dir/build.make CMakeFiles/test_relacy_spsc_model.dir/tests/relacy_spsc_model.cpp.i
+.PHONY : tests/relacy_spsc_model.cpp.i
+
+tests/relacy_spsc_model.s: tests/relacy_spsc_model.cpp.s
+.PHONY : tests/relacy_spsc_model.s
+
+# target to generate assembly for a file
+tests/relacy_spsc_model.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_relacy_spsc_model.dir/build.make CMakeFiles/test_relacy_spsc_model.dir/tests/relacy_spsc_model.cpp.s
+.PHONY : tests/relacy_spsc_model.cpp.s
 
 tests/test_mutex_queue.o: tests/test_mutex_queue.cpp.o
 .PHONY : tests/test_mutex_queue.o
@@ -264,6 +379,30 @@ tests/test_ring_buffer.s: tests/test_ring_buffer.cpp.s
 tests/test_ring_buffer.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_ring_buffer.dir/build.make CMakeFiles/test_ring_buffer.dir/tests/test_ring_buffer.cpp.s
 .PHONY : tests/test_ring_buffer.cpp.s
+
+tests/test_spsc_litmus.o: tests/test_spsc_litmus.cpp.o
+.PHONY : tests/test_spsc_litmus.o
+
+# target to build an object file
+tests/test_spsc_litmus.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_litmus.dir/build.make CMakeFiles/test_spsc_litmus.dir/tests/test_spsc_litmus.cpp.o
+.PHONY : tests/test_spsc_litmus.cpp.o
+
+tests/test_spsc_litmus.i: tests/test_spsc_litmus.cpp.i
+.PHONY : tests/test_spsc_litmus.i
+
+# target to preprocess a source file
+tests/test_spsc_litmus.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_litmus.dir/build.make CMakeFiles/test_spsc_litmus.dir/tests/test_spsc_litmus.cpp.i
+.PHONY : tests/test_spsc_litmus.cpp.i
+
+tests/test_spsc_litmus.s: tests/test_spsc_litmus.cpp.s
+.PHONY : tests/test_spsc_litmus.s
+
+# target to generate assembly for a file
+tests/test_spsc_litmus.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_litmus.dir/build.make CMakeFiles/test_spsc_litmus.dir/tests/test_spsc_litmus.cpp.s
+.PHONY : tests/test_spsc_litmus.cpp.s
 
 tests/test_spsc_queue.o: tests/test_spsc_queue.cpp.o
 .PHONY : tests/test_spsc_queue.o
@@ -385,6 +524,126 @@ tests/test_spsc_queue_seq_cst.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_queue_seq_cst.dir/build.make CMakeFiles/test_spsc_queue_seq_cst.dir/tests/test_spsc_queue_seq_cst.cpp.s
 .PHONY : tests/test_spsc_queue_seq_cst.cpp.s
 
+tests/test_spsc_queue_stage6.o: tests/test_spsc_queue_stage6.cpp.o
+.PHONY : tests/test_spsc_queue_stage6.o
+
+# target to build an object file
+tests/test_spsc_queue_stage6.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_queue_stage6.dir/build.make CMakeFiles/test_spsc_queue_stage6.dir/tests/test_spsc_queue_stage6.cpp.o
+.PHONY : tests/test_spsc_queue_stage6.cpp.o
+
+tests/test_spsc_queue_stage6.i: tests/test_spsc_queue_stage6.cpp.i
+.PHONY : tests/test_spsc_queue_stage6.i
+
+# target to preprocess a source file
+tests/test_spsc_queue_stage6.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_queue_stage6.dir/build.make CMakeFiles/test_spsc_queue_stage6.dir/tests/test_spsc_queue_stage6.cpp.i
+.PHONY : tests/test_spsc_queue_stage6.cpp.i
+
+tests/test_spsc_queue_stage6.s: tests/test_spsc_queue_stage6.cpp.s
+.PHONY : tests/test_spsc_queue_stage6.s
+
+# target to generate assembly for a file
+tests/test_spsc_queue_stage6.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_queue_stage6.dir/build.make CMakeFiles/test_spsc_queue_stage6.dir/tests/test_spsc_queue_stage6.cpp.s
+.PHONY : tests/test_spsc_queue_stage6.cpp.s
+
+tests/test_spsc_queue_stage7.o: tests/test_spsc_queue_stage7.cpp.o
+.PHONY : tests/test_spsc_queue_stage7.o
+
+# target to build an object file
+tests/test_spsc_queue_stage7.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_queue_stage7.dir/build.make CMakeFiles/test_spsc_queue_stage7.dir/tests/test_spsc_queue_stage7.cpp.o
+.PHONY : tests/test_spsc_queue_stage7.cpp.o
+
+tests/test_spsc_queue_stage7.i: tests/test_spsc_queue_stage7.cpp.i
+.PHONY : tests/test_spsc_queue_stage7.i
+
+# target to preprocess a source file
+tests/test_spsc_queue_stage7.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_queue_stage7.dir/build.make CMakeFiles/test_spsc_queue_stage7.dir/tests/test_spsc_queue_stage7.cpp.i
+.PHONY : tests/test_spsc_queue_stage7.cpp.i
+
+tests/test_spsc_queue_stage7.s: tests/test_spsc_queue_stage7.cpp.s
+.PHONY : tests/test_spsc_queue_stage7.s
+
+# target to generate assembly for a file
+tests/test_spsc_queue_stage7.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_queue_stage7.dir/build.make CMakeFiles/test_spsc_queue_stage7.dir/tests/test_spsc_queue_stage7.cpp.s
+.PHONY : tests/test_spsc_queue_stage7.cpp.s
+
+tests/test_spsc_queue_stage8.o: tests/test_spsc_queue_stage8.cpp.o
+.PHONY : tests/test_spsc_queue_stage8.o
+
+# target to build an object file
+tests/test_spsc_queue_stage8.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_queue_stage8.dir/build.make CMakeFiles/test_spsc_queue_stage8.dir/tests/test_spsc_queue_stage8.cpp.o
+.PHONY : tests/test_spsc_queue_stage8.cpp.o
+
+tests/test_spsc_queue_stage8.i: tests/test_spsc_queue_stage8.cpp.i
+.PHONY : tests/test_spsc_queue_stage8.i
+
+# target to preprocess a source file
+tests/test_spsc_queue_stage8.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_queue_stage8.dir/build.make CMakeFiles/test_spsc_queue_stage8.dir/tests/test_spsc_queue_stage8.cpp.i
+.PHONY : tests/test_spsc_queue_stage8.cpp.i
+
+tests/test_spsc_queue_stage8.s: tests/test_spsc_queue_stage8.cpp.s
+.PHONY : tests/test_spsc_queue_stage8.s
+
+# target to generate assembly for a file
+tests/test_spsc_queue_stage8.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_queue_stage8.dir/build.make CMakeFiles/test_spsc_queue_stage8.dir/tests/test_spsc_queue_stage8.cpp.s
+.PHONY : tests/test_spsc_queue_stage8.cpp.s
+
+tests/test_spsc_randomized.o: tests/test_spsc_randomized.cpp.o
+.PHONY : tests/test_spsc_randomized.o
+
+# target to build an object file
+tests/test_spsc_randomized.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_randomized.dir/build.make CMakeFiles/test_spsc_randomized.dir/tests/test_spsc_randomized.cpp.o
+.PHONY : tests/test_spsc_randomized.cpp.o
+
+tests/test_spsc_randomized.i: tests/test_spsc_randomized.cpp.i
+.PHONY : tests/test_spsc_randomized.i
+
+# target to preprocess a source file
+tests/test_spsc_randomized.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_randomized.dir/build.make CMakeFiles/test_spsc_randomized.dir/tests/test_spsc_randomized.cpp.i
+.PHONY : tests/test_spsc_randomized.cpp.i
+
+tests/test_spsc_randomized.s: tests/test_spsc_randomized.cpp.s
+.PHONY : tests/test_spsc_randomized.s
+
+# target to generate assembly for a file
+tests/test_spsc_randomized.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_randomized.dir/build.make CMakeFiles/test_spsc_randomized.dir/tests/test_spsc_randomized.cpp.s
+.PHONY : tests/test_spsc_randomized.cpp.s
+
+tests/test_spsc_stress.o: tests/test_spsc_stress.cpp.o
+.PHONY : tests/test_spsc_stress.o
+
+# target to build an object file
+tests/test_spsc_stress.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_stress.dir/build.make CMakeFiles/test_spsc_stress.dir/tests/test_spsc_stress.cpp.o
+.PHONY : tests/test_spsc_stress.cpp.o
+
+tests/test_spsc_stress.i: tests/test_spsc_stress.cpp.i
+.PHONY : tests/test_spsc_stress.i
+
+# target to preprocess a source file
+tests/test_spsc_stress.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_stress.dir/build.make CMakeFiles/test_spsc_stress.dir/tests/test_spsc_stress.cpp.i
+.PHONY : tests/test_spsc_stress.cpp.i
+
+tests/test_spsc_stress.s: tests/test_spsc_stress.cpp.s
+.PHONY : tests/test_spsc_stress.s
+
+# target to generate assembly for a file
+tests/test_spsc_stress.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_stress.dir/build.make CMakeFiles/test_spsc_stress.dir/tests/test_spsc_stress.cpp.s
+.PHONY : tests/test_spsc_stress.cpp.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -395,18 +654,31 @@ help:
 	@echo "... rebuild_cache"
 	@echo "... test"
 	@echo "... test_mutex_queue"
+	@echo "... test_relacy_spsc_model"
 	@echo "... test_ring_buffer"
+	@echo "... test_spsc_litmus"
 	@echo "... test_spsc_queue"
 	@echo "... test_spsc_queue_acq_rel"
 	@echo "... test_spsc_queue_cached"
 	@echo "... test_spsc_queue_padded"
 	@echo "... test_spsc_queue_seq_cst"
+	@echo "... test_spsc_queue_stage6"
+	@echo "... test_spsc_queue_stage7"
+	@echo "... test_spsc_queue_stage8"
+	@echo "... test_spsc_randomized"
+	@echo "... test_spsc_stress"
+	@echo "... tests/relacy_spsc_model.o"
+	@echo "... tests/relacy_spsc_model.i"
+	@echo "... tests/relacy_spsc_model.s"
 	@echo "... tests/test_mutex_queue.o"
 	@echo "... tests/test_mutex_queue.i"
 	@echo "... tests/test_mutex_queue.s"
 	@echo "... tests/test_ring_buffer.o"
 	@echo "... tests/test_ring_buffer.i"
 	@echo "... tests/test_ring_buffer.s"
+	@echo "... tests/test_spsc_litmus.o"
+	@echo "... tests/test_spsc_litmus.i"
+	@echo "... tests/test_spsc_litmus.s"
 	@echo "... tests/test_spsc_queue.o"
 	@echo "... tests/test_spsc_queue.i"
 	@echo "... tests/test_spsc_queue.s"
@@ -422,6 +694,21 @@ help:
 	@echo "... tests/test_spsc_queue_seq_cst.o"
 	@echo "... tests/test_spsc_queue_seq_cst.i"
 	@echo "... tests/test_spsc_queue_seq_cst.s"
+	@echo "... tests/test_spsc_queue_stage6.o"
+	@echo "... tests/test_spsc_queue_stage6.i"
+	@echo "... tests/test_spsc_queue_stage6.s"
+	@echo "... tests/test_spsc_queue_stage7.o"
+	@echo "... tests/test_spsc_queue_stage7.i"
+	@echo "... tests/test_spsc_queue_stage7.s"
+	@echo "... tests/test_spsc_queue_stage8.o"
+	@echo "... tests/test_spsc_queue_stage8.i"
+	@echo "... tests/test_spsc_queue_stage8.s"
+	@echo "... tests/test_spsc_randomized.o"
+	@echo "... tests/test_spsc_randomized.i"
+	@echo "... tests/test_spsc_randomized.s"
+	@echo "... tests/test_spsc_stress.o"
+	@echo "... tests/test_spsc_stress.i"
+	@echo "... tests/test_spsc_stress.s"
 .PHONY : help
 
 

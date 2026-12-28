@@ -62,5 +62,12 @@ set(CMAKE_DEPEND_INFO_FILES
   "CMakeFiles/test_spsc_queue_acq_rel.dir/DependInfo.cmake"
   "CMakeFiles/test_spsc_queue_padded.dir/DependInfo.cmake"
   "CMakeFiles/test_spsc_queue_cached.dir/DependInfo.cmake"
+  "CMakeFiles/test_spsc_queue_stage6.dir/DependInfo.cmake"
+  "CMakeFiles/test_spsc_queue_stage7.dir/DependInfo.cmake"
+  "CMakeFiles/test_spsc_queue_stage8.dir/DependInfo.cmake"
   "CMakeFiles/test_spsc_queue.dir/DependInfo.cmake"
+  "CMakeFiles/test_spsc_randomized.dir/DependInfo.cmake"
+  "CMakeFiles/test_spsc_stress.dir/DependInfo.cmake"
+  "CMakeFiles/test_spsc_litmus.dir/DependInfo.cmake"
+  "CMakeFiles/test_relacy_spsc_model.dir/DependInfo.cmake"
   )
