@@ -84,6 +84,43 @@ add_executable(test_spsc_litmus tests/test_spsc_litmus.cpp)
 target_link_libraries(test_spsc_litmus PRIVATE Threads::Threads)
 target_compile_options(test_spsc_litmus PRIVATE ${STATICFLOW_WARNINGS})
 
+add_executable(test_external_queues tests/test_external_queues.cpp)
+target_link_libraries(test_external_queues PRIVATE staticflow Threads::Threads)
+target_compile_options(test_external_queues PRIVATE -UNDEBUG -Wno-deprecated-declarations)
+target_include_directories(test_external_queues PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/benchmarks
+    ${CMAKE_CURRENT_SOURCE_DIR}/third_party
+    ${CMAKE_CURRENT_SOURCE_DIR}/third_party/rigtorp/..
+    ${CMAKE_CURRENT_SOURCE_DIR}/third_party/moodycamel
+    ${CMAKE_CURRENT_SOURCE_DIR}/third_party/atomic_queue_vendor
+    ${CMAKE_CURRENT_SOURCE_DIR}/third_party/drogalis
+    ${CMAKE_CURRENT_SOURCE_DIR}/third_party/folly_vendor
+    /opt/homebrew/include)
+
+add_executable(spsc_bench benchmarks/spsc_bench.cpp)
+target_link_libraries(spsc_bench PRIVATE staticflow Threads::Threads)
+target_compile_options(spsc_bench PRIVATE -O3 -UNDEBUG -Wno-deprecated-declarations)
+target_include_directories(spsc_bench PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/benchmarks
+    ${CMAKE_CURRENT_SOURCE_DIR}/third_party
+    ${CMAKE_CURRENT_SOURCE_DIR}/third_party/moodycamel
+    ${CMAKE_CURRENT_SOURCE_DIR}/third_party/atomic_queue_vendor
+    ${CMAKE_CURRENT_SOURCE_DIR}/third_party/drogalis
+    ${CMAKE_CURRENT_SOURCE_DIR}/third_party/folly_vendor
+    /opt/homebrew/include)
+
+add_executable(spsc_autotune tools/autotune/autotune.cpp)
+target_link_libraries(spsc_autotune PRIVATE staticflow Threads::Threads)
+target_compile_options(spsc_autotune PRIVATE -O3 -UNDEBUG -Wno-deprecated-declarations)
+target_include_directories(spsc_autotune PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/benchmarks
+    ${CMAKE_CURRENT_SOURCE_DIR}/third_party
+    ${CMAKE_CURRENT_SOURCE_DIR}/third_party/moodycamel
+    ${CMAKE_CURRENT_SOURCE_DIR}/third_party/atomic_queue_vendor
+    ${CMAKE_CURRENT_SOURCE_DIR}/third_party/drogalis
+    ${CMAKE_CURRENT_SOURCE_DIR}/third_party/folly_vendor
+    /opt/homebrew/include)
+
 add_executable(test_relacy_spsc_model tests/relacy_spsc_model.cpp)
 target_include_directories(test_relacy_spsc_model PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/third_party)
 target_compile_options(test_relacy_spsc_model PRIVATE -UNDEBUG -Wno-deprecated-declarations)
@@ -133,6 +170,7 @@ add_test(NAME spsc_randomized COMMAND test_spsc_randomized)
 add_test(NAME spsc_stress COMMAND test_spsc_stress)
 add_test(NAME spsc_litmus COMMAND test_spsc_litmus)
 add_test(NAME relacy_spsc_model COMMAND test_relacy_spsc_model)
+add_test(NAME external_queues COMMAND test_external_queues)
 set_tests_properties(mutex_queue PROPERTIES TIMEOUT 180)
 set_tests_properties(spsc_queue_seq_cst PROPERTIES TIMEOUT 300)
 set_tests_properties(spsc_queue_acq_rel PROPERTIES TIMEOUT 300)
@@ -146,3 +184,4 @@ set_tests_properties(spsc_randomized PROPERTIES TIMEOUT 300)
 set_tests_properties(spsc_stress PROPERTIES TIMEOUT 600)
 set_tests_properties(spsc_litmus PROPERTIES TIMEOUT 180)
 set_tests_properties(relacy_spsc_model PROPERTIES TIMEOUT 300)
+set_tests_properties(external_queues PROPERTIES TIMEOUT 60)

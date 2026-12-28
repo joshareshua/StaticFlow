@@ -296,6 +296,45 @@ test_spsc_litmus/fast:
 .PHONY : test_spsc_litmus/fast
 
 #=============================================================================
+# Target rules for targets named test_external_queues
+
+# Build rule for target.
+test_external_queues: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_external_queues
+.PHONY : test_external_queues
+
+# fast build rule for target.
+test_external_queues/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_external_queues.dir/build.make CMakeFiles/test_external_queues.dir/build
+.PHONY : test_external_queues/fast
+
+#=============================================================================
+# Target rules for targets named spsc_bench
+
+# Build rule for target.
+spsc_bench: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 spsc_bench
+.PHONY : spsc_bench
+
+# fast build rule for target.
+spsc_bench/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/spsc_bench.dir/build.make CMakeFiles/spsc_bench.dir/build
+.PHONY : spsc_bench/fast
+
+#=============================================================================
+# Target rules for targets named spsc_autotune
+
+# Build rule for target.
+spsc_autotune: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 spsc_autotune
+.PHONY : spsc_autotune
+
+# fast build rule for target.
+spsc_autotune/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/spsc_autotune.dir/build.make CMakeFiles/spsc_autotune.dir/build
+.PHONY : spsc_autotune/fast
+
+#=============================================================================
 # Target rules for targets named test_relacy_spsc_model
 
 # Build rule for target.
@@ -307,6 +346,30 @@ test_relacy_spsc_model: cmake_check_build_system
 test_relacy_spsc_model/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_relacy_spsc_model.dir/build.make CMakeFiles/test_relacy_spsc_model.dir/build
 .PHONY : test_relacy_spsc_model/fast
+
+benchmarks/spsc_bench.o: benchmarks/spsc_bench.cpp.o
+.PHONY : benchmarks/spsc_bench.o
+
+# target to build an object file
+benchmarks/spsc_bench.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/spsc_bench.dir/build.make CMakeFiles/spsc_bench.dir/benchmarks/spsc_bench.cpp.o
+.PHONY : benchmarks/spsc_bench.cpp.o
+
+benchmarks/spsc_bench.i: benchmarks/spsc_bench.cpp.i
+.PHONY : benchmarks/spsc_bench.i
+
+# target to preprocess a source file
+benchmarks/spsc_bench.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/spsc_bench.dir/build.make CMakeFiles/spsc_bench.dir/benchmarks/spsc_bench.cpp.i
+.PHONY : benchmarks/spsc_bench.cpp.i
+
+benchmarks/spsc_bench.s: benchmarks/spsc_bench.cpp.s
+.PHONY : benchmarks/spsc_bench.s
+
+# target to generate assembly for a file
+benchmarks/spsc_bench.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/spsc_bench.dir/build.make CMakeFiles/spsc_bench.dir/benchmarks/spsc_bench.cpp.s
+.PHONY : benchmarks/spsc_bench.cpp.s
 
 tests/relacy_spsc_model.o: tests/relacy_spsc_model.cpp.o
 .PHONY : tests/relacy_spsc_model.o
@@ -331,6 +394,30 @@ tests/relacy_spsc_model.s: tests/relacy_spsc_model.cpp.s
 tests/relacy_spsc_model.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_relacy_spsc_model.dir/build.make CMakeFiles/test_relacy_spsc_model.dir/tests/relacy_spsc_model.cpp.s
 .PHONY : tests/relacy_spsc_model.cpp.s
+
+tests/test_external_queues.o: tests/test_external_queues.cpp.o
+.PHONY : tests/test_external_queues.o
+
+# target to build an object file
+tests/test_external_queues.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_external_queues.dir/build.make CMakeFiles/test_external_queues.dir/tests/test_external_queues.cpp.o
+.PHONY : tests/test_external_queues.cpp.o
+
+tests/test_external_queues.i: tests/test_external_queues.cpp.i
+.PHONY : tests/test_external_queues.i
+
+# target to preprocess a source file
+tests/test_external_queues.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_external_queues.dir/build.make CMakeFiles/test_external_queues.dir/tests/test_external_queues.cpp.i
+.PHONY : tests/test_external_queues.cpp.i
+
+tests/test_external_queues.s: tests/test_external_queues.cpp.s
+.PHONY : tests/test_external_queues.s
+
+# target to generate assembly for a file
+tests/test_external_queues.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_external_queues.dir/build.make CMakeFiles/test_external_queues.dir/tests/test_external_queues.cpp.s
+.PHONY : tests/test_external_queues.cpp.s
 
 tests/test_mutex_queue.o: tests/test_mutex_queue.cpp.o
 .PHONY : tests/test_mutex_queue.o
@@ -644,6 +731,30 @@ tests/test_spsc_stress.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_stress.dir/build.make CMakeFiles/test_spsc_stress.dir/tests/test_spsc_stress.cpp.s
 .PHONY : tests/test_spsc_stress.cpp.s
 
+tools/autotune/autotune.o: tools/autotune/autotune.cpp.o
+.PHONY : tools/autotune/autotune.o
+
+# target to build an object file
+tools/autotune/autotune.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/spsc_autotune.dir/build.make CMakeFiles/spsc_autotune.dir/tools/autotune/autotune.cpp.o
+.PHONY : tools/autotune/autotune.cpp.o
+
+tools/autotune/autotune.i: tools/autotune/autotune.cpp.i
+.PHONY : tools/autotune/autotune.i
+
+# target to preprocess a source file
+tools/autotune/autotune.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/spsc_autotune.dir/build.make CMakeFiles/spsc_autotune.dir/tools/autotune/autotune.cpp.i
+.PHONY : tools/autotune/autotune.cpp.i
+
+tools/autotune/autotune.s: tools/autotune/autotune.cpp.s
+.PHONY : tools/autotune/autotune.s
+
+# target to generate assembly for a file
+tools/autotune/autotune.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/spsc_autotune.dir/build.make CMakeFiles/spsc_autotune.dir/tools/autotune/autotune.cpp.s
+.PHONY : tools/autotune/autotune.cpp.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -653,6 +764,9 @@ help:
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
 	@echo "... test"
+	@echo "... spsc_autotune"
+	@echo "... spsc_bench"
+	@echo "... test_external_queues"
 	@echo "... test_mutex_queue"
 	@echo "... test_relacy_spsc_model"
 	@echo "... test_ring_buffer"
@@ -667,9 +781,15 @@ help:
 	@echo "... test_spsc_queue_stage8"
 	@echo "... test_spsc_randomized"
 	@echo "... test_spsc_stress"
+	@echo "... benchmarks/spsc_bench.o"
+	@echo "... benchmarks/spsc_bench.i"
+	@echo "... benchmarks/spsc_bench.s"
 	@echo "... tests/relacy_spsc_model.o"
 	@echo "... tests/relacy_spsc_model.i"
 	@echo "... tests/relacy_spsc_model.s"
+	@echo "... tests/test_external_queues.o"
+	@echo "... tests/test_external_queues.i"
+	@echo "... tests/test_external_queues.s"
 	@echo "... tests/test_mutex_queue.o"
 	@echo "... tests/test_mutex_queue.i"
 	@echo "... tests/test_mutex_queue.s"
@@ -709,6 +829,9 @@ help:
 	@echo "... tests/test_spsc_stress.o"
 	@echo "... tests/test_spsc_stress.i"
 	@echo "... tests/test_spsc_stress.s"
+	@echo "... tools/autotune/autotune.o"
+	@echo "... tools/autotune/autotune.i"
+	@echo "... tools/autotune/autotune.s"
 .PHONY : help
 
 

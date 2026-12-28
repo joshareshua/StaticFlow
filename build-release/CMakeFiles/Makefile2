@@ -76,6 +76,9 @@ all: CMakeFiles/test_spsc_queue.dir/all
 all: CMakeFiles/test_spsc_randomized.dir/all
 all: CMakeFiles/test_spsc_stress.dir/all
 all: CMakeFiles/test_spsc_litmus.dir/all
+all: CMakeFiles/test_external_queues.dir/all
+all: CMakeFiles/spsc_bench.dir/all
+all: CMakeFiles/spsc_autotune.dir/all
 all: CMakeFiles/test_relacy_spsc_model.dir/all
 .PHONY : all
 
@@ -93,6 +96,9 @@ codegen: CMakeFiles/test_spsc_queue.dir/codegen
 codegen: CMakeFiles/test_spsc_randomized.dir/codegen
 codegen: CMakeFiles/test_spsc_stress.dir/codegen
 codegen: CMakeFiles/test_spsc_litmus.dir/codegen
+codegen: CMakeFiles/test_external_queues.dir/codegen
+codegen: CMakeFiles/spsc_bench.dir/codegen
+codegen: CMakeFiles/spsc_autotune.dir/codegen
 codegen: CMakeFiles/test_relacy_spsc_model.dir/codegen
 .PHONY : codegen
 
@@ -114,6 +120,9 @@ clean: CMakeFiles/test_spsc_queue.dir/clean
 clean: CMakeFiles/test_spsc_randomized.dir/clean
 clean: CMakeFiles/test_spsc_stress.dir/clean
 clean: CMakeFiles/test_spsc_litmus.dir/clean
+clean: CMakeFiles/test_external_queues.dir/clean
+clean: CMakeFiles/spsc_bench.dir/clean
+clean: CMakeFiles/spsc_autotune.dir/clean
 clean: CMakeFiles/test_relacy_spsc_model.dir/clean
 .PHONY : clean
 
@@ -124,7 +133,7 @@ clean: CMakeFiles/test_relacy_spsc_model.dir/clean
 CMakeFiles/test_ring_buffer.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_ring_buffer.dir/build.make CMakeFiles/test_ring_buffer.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_ring_buffer.dir/build.make CMakeFiles/test_ring_buffer.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/joshareshua/Documents/projects/static-flow/build-release/CMakeFiles --progress-num=5,6 "Built target test_ring_buffer"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/joshareshua/Documents/projects/static-flow/build-release/CMakeFiles --progress-num=11,12 "Built target test_ring_buffer"
 .PHONY : CMakeFiles/test_ring_buffer.dir/all
 
 # Build rule for subdir invocation for target.
@@ -141,7 +150,7 @@ test_ring_buffer: CMakeFiles/test_ring_buffer.dir/rule
 # codegen rule for target.
 CMakeFiles/test_ring_buffer.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_ring_buffer.dir/build.make CMakeFiles/test_ring_buffer.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/joshareshua/Documents/projects/static-flow/build-release/CMakeFiles --progress-num=5,6 "Finished codegen for target test_ring_buffer"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/joshareshua/Documents/projects/static-flow/build-release/CMakeFiles --progress-num=11,12 "Finished codegen for target test_ring_buffer"
 .PHONY : CMakeFiles/test_ring_buffer.dir/codegen
 
 # clean rule for target.
@@ -156,7 +165,7 @@ CMakeFiles/test_ring_buffer.dir/clean:
 CMakeFiles/test_mutex_queue.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_mutex_queue.dir/build.make CMakeFiles/test_mutex_queue.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_mutex_queue.dir/build.make CMakeFiles/test_mutex_queue.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/joshareshua/Documents/projects/static-flow/build-release/CMakeFiles --progress-num=1,2 "Built target test_mutex_queue"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/joshareshua/Documents/projects/static-flow/build-release/CMakeFiles --progress-num=7,8 "Built target test_mutex_queue"
 .PHONY : CMakeFiles/test_mutex_queue.dir/all
 
 # Build rule for subdir invocation for target.
@@ -173,7 +182,7 @@ test_mutex_queue: CMakeFiles/test_mutex_queue.dir/rule
 # codegen rule for target.
 CMakeFiles/test_mutex_queue.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_mutex_queue.dir/build.make CMakeFiles/test_mutex_queue.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/joshareshua/Documents/projects/static-flow/build-release/CMakeFiles --progress-num=1,2 "Finished codegen for target test_mutex_queue"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/joshareshua/Documents/projects/static-flow/build-release/CMakeFiles --progress-num=7,8 "Finished codegen for target test_mutex_queue"
 .PHONY : CMakeFiles/test_mutex_queue.dir/codegen
 
 # clean rule for target.
@@ -188,7 +197,7 @@ CMakeFiles/test_mutex_queue.dir/clean:
 CMakeFiles/test_spsc_queue_seq_cst.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_queue_seq_cst.dir/build.make CMakeFiles/test_spsc_queue_seq_cst.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_queue_seq_cst.dir/build.make CMakeFiles/test_spsc_queue_seq_cst.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/joshareshua/Documents/projects/static-flow/build-release/CMakeFiles --progress-num=17,18 "Built target test_spsc_queue_seq_cst"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/joshareshua/Documents/projects/static-flow/build-release/CMakeFiles --progress-num=23,24 "Built target test_spsc_queue_seq_cst"
 .PHONY : CMakeFiles/test_spsc_queue_seq_cst.dir/all
 
 # Build rule for subdir invocation for target.
@@ -205,7 +214,7 @@ test_spsc_queue_seq_cst: CMakeFiles/test_spsc_queue_seq_cst.dir/rule
 # codegen rule for target.
 CMakeFiles/test_spsc_queue_seq_cst.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_queue_seq_cst.dir/build.make CMakeFiles/test_spsc_queue_seq_cst.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/joshareshua/Documents/projects/static-flow/build-release/CMakeFiles --progress-num=17,18 "Finished codegen for target test_spsc_queue_seq_cst"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/joshareshua/Documents/projects/static-flow/build-release/CMakeFiles --progress-num=23,24 "Finished codegen for target test_spsc_queue_seq_cst"
 .PHONY : CMakeFiles/test_spsc_queue_seq_cst.dir/codegen
 
 # clean rule for target.
@@ -220,7 +229,7 @@ CMakeFiles/test_spsc_queue_seq_cst.dir/clean:
 CMakeFiles/test_spsc_queue_acq_rel.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_queue_acq_rel.dir/build.make CMakeFiles/test_spsc_queue_acq_rel.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_queue_acq_rel.dir/build.make CMakeFiles/test_spsc_queue_acq_rel.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/joshareshua/Documents/projects/static-flow/build-release/CMakeFiles --progress-num=11,12 "Built target test_spsc_queue_acq_rel"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/joshareshua/Documents/projects/static-flow/build-release/CMakeFiles --progress-num=17,18 "Built target test_spsc_queue_acq_rel"
 .PHONY : CMakeFiles/test_spsc_queue_acq_rel.dir/all
 
 # Build rule for subdir invocation for target.
@@ -237,7 +246,7 @@ test_spsc_queue_acq_rel: CMakeFiles/test_spsc_queue_acq_rel.dir/rule
 # codegen rule for target.
 CMakeFiles/test_spsc_queue_acq_rel.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_queue_acq_rel.dir/build.make CMakeFiles/test_spsc_queue_acq_rel.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/joshareshua/Documents/projects/static-flow/build-release/CMakeFiles --progress-num=11,12 "Finished codegen for target test_spsc_queue_acq_rel"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/joshareshua/Documents/projects/static-flow/build-release/CMakeFiles --progress-num=17,18 "Finished codegen for target test_spsc_queue_acq_rel"
 .PHONY : CMakeFiles/test_spsc_queue_acq_rel.dir/codegen
 
 # clean rule for target.
@@ -252,7 +261,7 @@ CMakeFiles/test_spsc_queue_acq_rel.dir/clean:
 CMakeFiles/test_spsc_queue_padded.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_queue_padded.dir/build.make CMakeFiles/test_spsc_queue_padded.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_queue_padded.dir/build.make CMakeFiles/test_spsc_queue_padded.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/joshareshua/Documents/projects/static-flow/build-release/CMakeFiles --progress-num=15,16 "Built target test_spsc_queue_padded"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/joshareshua/Documents/projects/static-flow/build-release/CMakeFiles --progress-num=21,22 "Built target test_spsc_queue_padded"
 .PHONY : CMakeFiles/test_spsc_queue_padded.dir/all
 
 # Build rule for subdir invocation for target.
@@ -269,7 +278,7 @@ test_spsc_queue_padded: CMakeFiles/test_spsc_queue_padded.dir/rule
 # codegen rule for target.
 CMakeFiles/test_spsc_queue_padded.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_queue_padded.dir/build.make CMakeFiles/test_spsc_queue_padded.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/joshareshua/Documents/projects/static-flow/build-release/CMakeFiles --progress-num=15,16 "Finished codegen for target test_spsc_queue_padded"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/joshareshua/Documents/projects/static-flow/build-release/CMakeFiles --progress-num=21,22 "Finished codegen for target test_spsc_queue_padded"
 .PHONY : CMakeFiles/test_spsc_queue_padded.dir/codegen
 
 # clean rule for target.
@@ -284,7 +293,7 @@ CMakeFiles/test_spsc_queue_padded.dir/clean:
 CMakeFiles/test_spsc_queue_cached.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_queue_cached.dir/build.make CMakeFiles/test_spsc_queue_cached.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_queue_cached.dir/build.make CMakeFiles/test_spsc_queue_cached.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/joshareshua/Documents/projects/static-flow/build-release/CMakeFiles --progress-num=13,14 "Built target test_spsc_queue_cached"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/joshareshua/Documents/projects/static-flow/build-release/CMakeFiles --progress-num=19,20 "Built target test_spsc_queue_cached"
 .PHONY : CMakeFiles/test_spsc_queue_cached.dir/all
 
 # Build rule for subdir invocation for target.
@@ -301,7 +310,7 @@ test_spsc_queue_cached: CMakeFiles/test_spsc_queue_cached.dir/rule
 # codegen rule for target.
 CMakeFiles/test_spsc_queue_cached.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_queue_cached.dir/build.make CMakeFiles/test_spsc_queue_cached.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/joshareshua/Documents/projects/static-flow/build-release/CMakeFiles --progress-num=13,14 "Finished codegen for target test_spsc_queue_cached"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/joshareshua/Documents/projects/static-flow/build-release/CMakeFiles --progress-num=19,20 "Finished codegen for target test_spsc_queue_cached"
 .PHONY : CMakeFiles/test_spsc_queue_cached.dir/codegen
 
 # clean rule for target.
@@ -316,7 +325,7 @@ CMakeFiles/test_spsc_queue_cached.dir/clean:
 CMakeFiles/test_spsc_queue_stage6.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_queue_stage6.dir/build.make CMakeFiles/test_spsc_queue_stage6.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_queue_stage6.dir/build.make CMakeFiles/test_spsc_queue_stage6.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/joshareshua/Documents/projects/static-flow/build-release/CMakeFiles --progress-num=19,20 "Built target test_spsc_queue_stage6"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/joshareshua/Documents/projects/static-flow/build-release/CMakeFiles --progress-num=25,26 "Built target test_spsc_queue_stage6"
 .PHONY : CMakeFiles/test_spsc_queue_stage6.dir/all
 
 # Build rule for subdir invocation for target.
@@ -333,7 +342,7 @@ test_spsc_queue_stage6: CMakeFiles/test_spsc_queue_stage6.dir/rule
 # codegen rule for target.
 CMakeFiles/test_spsc_queue_stage6.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_queue_stage6.dir/build.make CMakeFiles/test_spsc_queue_stage6.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/joshareshua/Documents/projects/static-flow/build-release/CMakeFiles --progress-num=19,20 "Finished codegen for target test_spsc_queue_stage6"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/joshareshua/Documents/projects/static-flow/build-release/CMakeFiles --progress-num=25,26 "Finished codegen for target test_spsc_queue_stage6"
 .PHONY : CMakeFiles/test_spsc_queue_stage6.dir/codegen
 
 # clean rule for target.
@@ -348,7 +357,7 @@ CMakeFiles/test_spsc_queue_stage6.dir/clean:
 CMakeFiles/test_spsc_queue_stage7.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_queue_stage7.dir/build.make CMakeFiles/test_spsc_queue_stage7.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_queue_stage7.dir/build.make CMakeFiles/test_spsc_queue_stage7.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/joshareshua/Documents/projects/static-flow/build-release/CMakeFiles --progress-num=21,22 "Built target test_spsc_queue_stage7"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/joshareshua/Documents/projects/static-flow/build-release/CMakeFiles --progress-num=27,28 "Built target test_spsc_queue_stage7"
 .PHONY : CMakeFiles/test_spsc_queue_stage7.dir/all
 
 # Build rule for subdir invocation for target.
@@ -365,7 +374,7 @@ test_spsc_queue_stage7: CMakeFiles/test_spsc_queue_stage7.dir/rule
 # codegen rule for target.
 CMakeFiles/test_spsc_queue_stage7.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_queue_stage7.dir/build.make CMakeFiles/test_spsc_queue_stage7.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/joshareshua/Documents/projects/static-flow/build-release/CMakeFiles --progress-num=21,22 "Finished codegen for target test_spsc_queue_stage7"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/joshareshua/Documents/projects/static-flow/build-release/CMakeFiles --progress-num=27,28 "Finished codegen for target test_spsc_queue_stage7"
 .PHONY : CMakeFiles/test_spsc_queue_stage7.dir/codegen
 
 # clean rule for target.
@@ -380,7 +389,7 @@ CMakeFiles/test_spsc_queue_stage7.dir/clean:
 CMakeFiles/test_spsc_queue_stage8.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_queue_stage8.dir/build.make CMakeFiles/test_spsc_queue_stage8.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_queue_stage8.dir/build.make CMakeFiles/test_spsc_queue_stage8.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/joshareshua/Documents/projects/static-flow/build-release/CMakeFiles --progress-num=23,24 "Built target test_spsc_queue_stage8"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/joshareshua/Documents/projects/static-flow/build-release/CMakeFiles --progress-num=29,30 "Built target test_spsc_queue_stage8"
 .PHONY : CMakeFiles/test_spsc_queue_stage8.dir/all
 
 # Build rule for subdir invocation for target.
@@ -397,7 +406,7 @@ test_spsc_queue_stage8: CMakeFiles/test_spsc_queue_stage8.dir/rule
 # codegen rule for target.
 CMakeFiles/test_spsc_queue_stage8.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_queue_stage8.dir/build.make CMakeFiles/test_spsc_queue_stage8.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/joshareshua/Documents/projects/static-flow/build-release/CMakeFiles --progress-num=23,24 "Finished codegen for target test_spsc_queue_stage8"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/joshareshua/Documents/projects/static-flow/build-release/CMakeFiles --progress-num=29,30 "Finished codegen for target test_spsc_queue_stage8"
 .PHONY : CMakeFiles/test_spsc_queue_stage8.dir/codegen
 
 # clean rule for target.
@@ -412,7 +421,7 @@ CMakeFiles/test_spsc_queue_stage8.dir/clean:
 CMakeFiles/test_spsc_queue.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_queue.dir/build.make CMakeFiles/test_spsc_queue.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_queue.dir/build.make CMakeFiles/test_spsc_queue.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/joshareshua/Documents/projects/static-flow/build-release/CMakeFiles --progress-num=9,10 "Built target test_spsc_queue"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/joshareshua/Documents/projects/static-flow/build-release/CMakeFiles --progress-num=15,16 "Built target test_spsc_queue"
 .PHONY : CMakeFiles/test_spsc_queue.dir/all
 
 # Build rule for subdir invocation for target.
@@ -429,7 +438,7 @@ test_spsc_queue: CMakeFiles/test_spsc_queue.dir/rule
 # codegen rule for target.
 CMakeFiles/test_spsc_queue.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_queue.dir/build.make CMakeFiles/test_spsc_queue.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/joshareshua/Documents/projects/static-flow/build-release/CMakeFiles --progress-num=9,10 "Finished codegen for target test_spsc_queue"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/joshareshua/Documents/projects/static-flow/build-release/CMakeFiles --progress-num=15,16 "Finished codegen for target test_spsc_queue"
 .PHONY : CMakeFiles/test_spsc_queue.dir/codegen
 
 # clean rule for target.
@@ -444,7 +453,7 @@ CMakeFiles/test_spsc_queue.dir/clean:
 CMakeFiles/test_spsc_randomized.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_randomized.dir/build.make CMakeFiles/test_spsc_randomized.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_randomized.dir/build.make CMakeFiles/test_spsc_randomized.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/joshareshua/Documents/projects/static-flow/build-release/CMakeFiles --progress-num=25,26 "Built target test_spsc_randomized"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/joshareshua/Documents/projects/static-flow/build-release/CMakeFiles --progress-num=31,32 "Built target test_spsc_randomized"
 .PHONY : CMakeFiles/test_spsc_randomized.dir/all
 
 # Build rule for subdir invocation for target.
@@ -461,7 +470,7 @@ test_spsc_randomized: CMakeFiles/test_spsc_randomized.dir/rule
 # codegen rule for target.
 CMakeFiles/test_spsc_randomized.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_randomized.dir/build.make CMakeFiles/test_spsc_randomized.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/joshareshua/Documents/projects/static-flow/build-release/CMakeFiles --progress-num=25,26 "Finished codegen for target test_spsc_randomized"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/joshareshua/Documents/projects/static-flow/build-release/CMakeFiles --progress-num=31,32 "Finished codegen for target test_spsc_randomized"
 .PHONY : CMakeFiles/test_spsc_randomized.dir/codegen
 
 # clean rule for target.
@@ -476,7 +485,7 @@ CMakeFiles/test_spsc_randomized.dir/clean:
 CMakeFiles/test_spsc_stress.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_stress.dir/build.make CMakeFiles/test_spsc_stress.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_stress.dir/build.make CMakeFiles/test_spsc_stress.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/joshareshua/Documents/projects/static-flow/build-release/CMakeFiles --progress-num=27,28 "Built target test_spsc_stress"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/joshareshua/Documents/projects/static-flow/build-release/CMakeFiles --progress-num=33,34 "Built target test_spsc_stress"
 .PHONY : CMakeFiles/test_spsc_stress.dir/all
 
 # Build rule for subdir invocation for target.
@@ -493,7 +502,7 @@ test_spsc_stress: CMakeFiles/test_spsc_stress.dir/rule
 # codegen rule for target.
 CMakeFiles/test_spsc_stress.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_stress.dir/build.make CMakeFiles/test_spsc_stress.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/joshareshua/Documents/projects/static-flow/build-release/CMakeFiles --progress-num=27,28 "Finished codegen for target test_spsc_stress"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/joshareshua/Documents/projects/static-flow/build-release/CMakeFiles --progress-num=33,34 "Finished codegen for target test_spsc_stress"
 .PHONY : CMakeFiles/test_spsc_stress.dir/codegen
 
 # clean rule for target.
@@ -508,7 +517,7 @@ CMakeFiles/test_spsc_stress.dir/clean:
 CMakeFiles/test_spsc_litmus.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_litmus.dir/build.make CMakeFiles/test_spsc_litmus.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_litmus.dir/build.make CMakeFiles/test_spsc_litmus.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/joshareshua/Documents/projects/static-flow/build-release/CMakeFiles --progress-num=7,8 "Built target test_spsc_litmus"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/joshareshua/Documents/projects/static-flow/build-release/CMakeFiles --progress-num=13,14 "Built target test_spsc_litmus"
 .PHONY : CMakeFiles/test_spsc_litmus.dir/all
 
 # Build rule for subdir invocation for target.
@@ -525,7 +534,7 @@ test_spsc_litmus: CMakeFiles/test_spsc_litmus.dir/rule
 # codegen rule for target.
 CMakeFiles/test_spsc_litmus.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_spsc_litmus.dir/build.make CMakeFiles/test_spsc_litmus.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/joshareshua/Documents/projects/static-flow/build-release/CMakeFiles --progress-num=7,8 "Finished codegen for target test_spsc_litmus"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/joshareshua/Documents/projects/static-flow/build-release/CMakeFiles --progress-num=13,14 "Finished codegen for target test_spsc_litmus"
 .PHONY : CMakeFiles/test_spsc_litmus.dir/codegen
 
 # clean rule for target.
@@ -534,13 +543,109 @@ CMakeFiles/test_spsc_litmus.dir/clean:
 .PHONY : CMakeFiles/test_spsc_litmus.dir/clean
 
 #=============================================================================
+# Target rules for target CMakeFiles/test_external_queues.dir
+
+# All Build rule for target.
+CMakeFiles/test_external_queues.dir/all:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_external_queues.dir/build.make CMakeFiles/test_external_queues.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_external_queues.dir/build.make CMakeFiles/test_external_queues.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/joshareshua/Documents/projects/static-flow/build-release/CMakeFiles --progress-num=5,6 "Built target test_external_queues"
+.PHONY : CMakeFiles/test_external_queues.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/test_external_queues.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/joshareshua/Documents/projects/static-flow/build-release/CMakeFiles 2
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/test_external_queues.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/joshareshua/Documents/projects/static-flow/build-release/CMakeFiles 0
+.PHONY : CMakeFiles/test_external_queues.dir/rule
+
+# Convenience name for target.
+test_external_queues: CMakeFiles/test_external_queues.dir/rule
+.PHONY : test_external_queues
+
+# codegen rule for target.
+CMakeFiles/test_external_queues.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_external_queues.dir/build.make CMakeFiles/test_external_queues.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/joshareshua/Documents/projects/static-flow/build-release/CMakeFiles --progress-num=5,6 "Finished codegen for target test_external_queues"
+.PHONY : CMakeFiles/test_external_queues.dir/codegen
+
+# clean rule for target.
+CMakeFiles/test_external_queues.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_external_queues.dir/build.make CMakeFiles/test_external_queues.dir/clean
+.PHONY : CMakeFiles/test_external_queues.dir/clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/spsc_bench.dir
+
+# All Build rule for target.
+CMakeFiles/spsc_bench.dir/all:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/spsc_bench.dir/build.make CMakeFiles/spsc_bench.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/spsc_bench.dir/build.make CMakeFiles/spsc_bench.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/joshareshua/Documents/projects/static-flow/build-release/CMakeFiles --progress-num=3,4 "Built target spsc_bench"
+.PHONY : CMakeFiles/spsc_bench.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/spsc_bench.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/joshareshua/Documents/projects/static-flow/build-release/CMakeFiles 2
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/spsc_bench.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/joshareshua/Documents/projects/static-flow/build-release/CMakeFiles 0
+.PHONY : CMakeFiles/spsc_bench.dir/rule
+
+# Convenience name for target.
+spsc_bench: CMakeFiles/spsc_bench.dir/rule
+.PHONY : spsc_bench
+
+# codegen rule for target.
+CMakeFiles/spsc_bench.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/spsc_bench.dir/build.make CMakeFiles/spsc_bench.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/joshareshua/Documents/projects/static-flow/build-release/CMakeFiles --progress-num=3,4 "Finished codegen for target spsc_bench"
+.PHONY : CMakeFiles/spsc_bench.dir/codegen
+
+# clean rule for target.
+CMakeFiles/spsc_bench.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/spsc_bench.dir/build.make CMakeFiles/spsc_bench.dir/clean
+.PHONY : CMakeFiles/spsc_bench.dir/clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/spsc_autotune.dir
+
+# All Build rule for target.
+CMakeFiles/spsc_autotune.dir/all:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/spsc_autotune.dir/build.make CMakeFiles/spsc_autotune.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/spsc_autotune.dir/build.make CMakeFiles/spsc_autotune.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/joshareshua/Documents/projects/static-flow/build-release/CMakeFiles --progress-num=1,2 "Built target spsc_autotune"
+.PHONY : CMakeFiles/spsc_autotune.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/spsc_autotune.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/joshareshua/Documents/projects/static-flow/build-release/CMakeFiles 2
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/spsc_autotune.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/joshareshua/Documents/projects/static-flow/build-release/CMakeFiles 0
+.PHONY : CMakeFiles/spsc_autotune.dir/rule
+
+# Convenience name for target.
+spsc_autotune: CMakeFiles/spsc_autotune.dir/rule
+.PHONY : spsc_autotune
+
+# codegen rule for target.
+CMakeFiles/spsc_autotune.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/spsc_autotune.dir/build.make CMakeFiles/spsc_autotune.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/joshareshua/Documents/projects/static-flow/build-release/CMakeFiles --progress-num=1,2 "Finished codegen for target spsc_autotune"
+.PHONY : CMakeFiles/spsc_autotune.dir/codegen
+
+# clean rule for target.
+CMakeFiles/spsc_autotune.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/spsc_autotune.dir/build.make CMakeFiles/spsc_autotune.dir/clean
+.PHONY : CMakeFiles/spsc_autotune.dir/clean
+
+#=============================================================================
 # Target rules for target CMakeFiles/test_relacy_spsc_model.dir
 
 # All Build rule for target.
 CMakeFiles/test_relacy_spsc_model.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_relacy_spsc_model.dir/build.make CMakeFiles/test_relacy_spsc_model.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_relacy_spsc_model.dir/build.make CMakeFiles/test_relacy_spsc_model.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/joshareshua/Documents/projects/static-flow/build-release/CMakeFiles --progress-num=3,4 "Built target test_relacy_spsc_model"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/joshareshua/Documents/projects/static-flow/build-release/CMakeFiles --progress-num=9,10 "Built target test_relacy_spsc_model"
 .PHONY : CMakeFiles/test_relacy_spsc_model.dir/all
 
 # Build rule for subdir invocation for target.
@@ -557,7 +662,7 @@ test_relacy_spsc_model: CMakeFiles/test_relacy_spsc_model.dir/rule
 # codegen rule for target.
 CMakeFiles/test_relacy_spsc_model.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_relacy_spsc_model.dir/build.make CMakeFiles/test_relacy_spsc_model.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/joshareshua/Documents/projects/static-flow/build-release/CMakeFiles --progress-num=3,4 "Finished codegen for target test_relacy_spsc_model"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/joshareshua/Documents/projects/static-flow/build-release/CMakeFiles --progress-num=9,10 "Finished codegen for target test_relacy_spsc_model"
 .PHONY : CMakeFiles/test_relacy_spsc_model.dir/codegen
 
 # clean rule for target.

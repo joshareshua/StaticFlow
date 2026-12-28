@@ -6,5 +6,7 @@ CXX_DEFINES =
 
 CXX_INCLUDES = -I/Users/joshareshua/Documents/projects/static-flow/include
 
-CXX_FLAGS = -O3  -std=c++20 -Wall -Wextra -Wpedantic -Werror -UNDEBUG
+CXX_FLAGSarm64 = -O3  -std=c++20 -arch arm64 -Wall -Wextra -Wpedantic -Werror -UNDEBUG
+
+CXX_FLAGS = -O3  -std=c++20 -arch arm64 -Wall -Wextra -Wpedantic -Werror -UNDEBUG
 
